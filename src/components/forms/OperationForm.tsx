@@ -1,4 +1,4 @@
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   operationSchema,
@@ -8,6 +8,7 @@ import type { Appointment } from '../../types/appointment.types'
 import type { OperationRequest } from '../../types/operation.types'
 import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypes } from '../../utils/operationTypes'
+import { SearchableSelect } from '../common/SearchableSelect'
 
 interface OperationFormProps {
   patientId: number
@@ -26,6 +27,7 @@ export function OperationForm({
 }: OperationFormProps) {
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<OperationFormValues>({
@@ -98,29 +100,24 @@ export function OperationForm({
         )}
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="operationType"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            Operation Type
-          </label>
-          <select
-            id="operationType"
-            {...register('operationType')}
-            className={inputClassName}
-          >
-            <option value="">Select operation type</option>
-            {operationTypes.map((operationType, index) => (
-              <option key={`${index}-${operationType}`} value={operationType}>
-                {operationType}
-              </option>
-            ))}
-          </select>
-          {errors.operationType && (
-            <p className="mt-1 text-xs text-red-600">
-              {errors.operationType.message}
-            </p>
-          )}
+          <Controller
+            control={control}
+            name="operationType"
+            render={({ field }) => (
+              <SearchableSelect
+                id="operationType"
+                label="Operation Type"
+                options={operationTypes}
+                value={field.value ? field.value : null}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                getOptionLabel={(operationType) => operationType}
+                placeholder="Select operation type"
+                errorMessage={errors.operationType?.message}
+                disabled={isSubmitting}
+              />
+            )}
+          />
         </div>
 
         <div>

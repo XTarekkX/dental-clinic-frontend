@@ -1,10 +1,13 @@
-import { useForm } from 'react-hook-form'
+import { useMemo } from 'react'
+import { useWatch, useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { operationSchema } from '../../validation/operationSchema'
 import type { Appointment } from '../../types/appointment.types'
 import type { Operation, OperationRequest } from '../../types/operation.types'
 import { formatDate, formatTime } from '../../utils/formatters'
+import { operationTypeOptions } from '../../utils/operationTypes'
+import { SearchableSelect } from '../common/SearchableSelect'
 
 const editOperationSchema = operationSchema.extend({
   appointmentId: z.string().optional(),
@@ -27,7 +30,10 @@ export function EditOperationForm({
 }: EditOperationFormProps) {
   const {
     register,
+    control,
     handleSubmit,
+    setValue,
+    trigger,
     formState: { errors },
   } = useForm<EditOperationFormValues>({
     resolver: zodResolver(editOperationSchema),
@@ -43,6 +49,15 @@ export function EditOperationForm({
         : '',
     },
   })
+
+  const watchOperationType = useWatch({ control, name: 'operationType' })
+  const typeOptions = useMemo(
+    () =>
+      operationTypeOptions(
+        watchOperationType || operation.operationType,
+      ),
+    [watchOperationType, operation.operationType],
+  )
 
   const inputClassName =
     'w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50'
@@ -100,24 +115,24 @@ export function EditOperationForm({
           </p>
         </div>
 
-        <div>
-          <label
-            htmlFor="operationType"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            Operation Type
-          </label>
-          <input
+        <div className="sm:col-span-2">
+          <SearchableSelect
             id="operationType"
-            {...register('operationType')}
-            className={inputClassName}
-            placeholder="Root Canal, Extraction, Implant..."
+            label="Operation Type"
+            options={typeOptions}
+            value={watchOperationType || null}
+            onChange={(operationType) =>
+              setValue('operationType', operationType, {
+                shouldValidate: true,
+                shouldDirty: true,
+              })
+            }
+            onBlur={() => trigger('operationType')}
+            getOptionLabel={(operationType) => operationType}
+            placeholder="Search operation type..."
+            errorMessage={errors.operationType?.message}
+            disabled={isSubmitting}
           />
-          {errors.operationType && (
-            <p className="mt-1 text-xs text-red-600">
-              {errors.operationType.message}
-            </p>
-          )}
         </div>
 
         <div>

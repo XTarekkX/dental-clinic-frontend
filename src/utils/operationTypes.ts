@@ -140,3 +140,18 @@ export const operationTypes = [
   'Full arch implant Prosthesis (Zirconia)',
   'Full arch implant Prosthesis with ti_bar',
 ] as const
+
+/**
+ * Catalog options for a dropdown, with the currently stored value prepended
+ * when it is not in the catalog so records created before the catalog existed
+ * can still be edited without losing their original value.
+ */
+export function operationTypeOptions(
+  currentValue?: string | null,
+): string[] {
+  const current = currentValue?.trim() ?? ''
+  if (current === '') return [...operationTypes]
+  return operationTypes.includes(current as (typeof operationTypes)[number])
+    ? [...operationTypes]
+    : [current, ...operationTypes]
+}

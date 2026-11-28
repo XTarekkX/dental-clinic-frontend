@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useFieldArray, useForm, useWatch } from 'react-hook-form'
+import { Controller, useFieldArray, useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Plus, Trash2 } from 'lucide-react'
 import { usePatientAppointments } from '../../hooks/usePatientAppointments'
@@ -8,6 +8,8 @@ import {
   type InvoiceFormValues,
 } from '../../validation/invoiceSchema'
 import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
+import { operationTypeOptions } from '../../utils/operationTypes'
+import { SearchableSelect } from '../common/SearchableSelect'
 import type { Patient } from '../../types/patient.types'
 import type { Invoice, InvoiceRequest } from '../../types/invoice.types'
 
@@ -49,6 +51,7 @@ export function InvoiceForm({
     register,
     control,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<InvoiceFormValues>({
     resolver: zodResolver(invoiceSchema),
@@ -94,29 +97,33 @@ export function InvoiceForm({
     <form onSubmit={handleSubmit(submitHandler)}>
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
-          <label
-            htmlFor="patientId"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            Patient
-          </label>
-          <select
-            id="patientId"
-            {...register('patientId', { valueAsNumber: true })}
-            className={inputClassName}
-          >
-            <option value={0}>Select patient</option>
-            {patients.map((patient) => (
-              <option key={patient.id} value={patient.id}>
-                {patient.firstName} {patient.lastName}
-              </option>
-            ))}
-          </select>
-          {errors.patientId && (
-            <p className="mt-1 text-xs text-red-600">
-              {errors.patientId.message}
-            </p>
-          )}
+          <Controller
+            control={control}
+            name="patientId"
+            render={({ field, fieldState }) => (
+              <SearchableSelect
+                id="patientId"
+                label="Patient"
+                options={patients}
+                value={
+                  patients.find((patient) => patient.id === field.value) ?? null
+                }
+                onChange={(patient) => {
+                  field.onChange(patient.id)
+                  // The linked appointment belongs to the previous patient.
+                  setValue('appointmentId', '')
+                }}
+                onBlur={field.onBlur}
+                getOptionLabel={(patient) =>
+                  `${patient.firstName} ${patient.lastName}`
+                }
+                placeholder="Search patient..."
+                emptyMessage="No matching patient."
+                errorMessage={fieldState.error?.message}
+                disabled={isSubmitting}
+              />
+            )}
+          />
         </div>
 
         <div>
@@ -191,17 +198,27 @@ export function InvoiceForm({
                 className="grid grid-cols-1 gap-3 rounded-2xl border border-emerald-100 bg-slate-50/50 p-3 sm:grid-cols-[1fr_96px_140px_44px]"
               >
                 <div>
-                  <input
-                    aria-label="Item description"
-                    {...register(`items.${index}.description`)}
-                    className={inputClassName}
-                    placeholder="Consultation, filling, crown..."
+                  <Controller
+                    control={control}
+                    name={`items.${index}.description`}
+                    render={({ field, fieldState }) => (
+                      <SearchableSelect
+                        id={`item-description-${index}`}
+                        ariaLabel="Item description"
+                        options={operationTypeOptions(
+                          watchedItems[index]?.description,
+                        )}
+                        value={field.value || null}
+                        onChange={field.onChange}
+                        onBlur={field.onBlur}
+                        getOptionLabel={(description) => description}
+                        placeholder="Search: consultation, filling, crown..."
+                        emptyMessage="No matching item in the catalog."
+                        errorMessage={fieldState.error?.message}
+                        disabled={isSubmitting}
+                      />
+                    )}
                   />
-                  {errors.items?.[index]?.description && (
-                    <p className="mt-1 text-xs text-red-600">
-                      {errors.items[index]?.description?.message}
-                    </p>
-                  )}
                 </div>
 
                 <div>
