@@ -1,9 +1,11 @@
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
   expenseSchema,
   type ExpenseFormValues,
 } from '../../validation/expenseSchema'
+import { expenseCategoryOptions } from '../../utils/expenseCategories'
+import { SearchableSelect } from '../common/SearchableSelect'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
 
 interface ExpenseFormProps {
@@ -22,6 +24,7 @@ export function ExpenseForm({
 }: ExpenseFormProps) {
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<ExpenseFormValues>({
@@ -47,23 +50,27 @@ export function ExpenseForm({
     <form onSubmit={handleSubmit(submitHandler)}>
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
-          <label
-            htmlFor="category"
-            className="mb-2 block text-sm font-medium text-slate-700"
-          >
-            Category
-          </label>
-          <input
-            id="category"
-            {...register('category')}
-            className={inputClassName}
-            placeholder="Supplies, rent, lab fees..."
+          <Controller
+            control={control}
+            name="category"
+            render={({ field, fieldState }) => (
+              <SearchableSelect
+                id="category"
+                label="Category"
+                options={expenseCategoryOptions(
+                  field.value || expense?.category,
+                )}
+                value={field.value || null}
+                onChange={field.onChange}
+                onBlur={field.onBlur}
+                getOptionLabel={(category) => category}
+                placeholder="Search category..."
+                emptyMessage="No matching category."
+                errorMessage={fieldState.error?.message}
+                disabled={isSubmitting}
+              />
+            )}
           />
-          {errors.category && (
-            <p className="mt-1 text-xs text-red-600">
-              {errors.category.message}
-            </p>
-          )}
         </div>
 
         <div>
