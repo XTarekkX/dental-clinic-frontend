@@ -219,3 +219,209 @@ img {
     font-size: 9px;
   }
 }
+/* ---------------------------------------------------------------------------
+   Login page decorations & micro-interactions
+   (scoped classes only — no Tailwind utility shadowing)
+   --------------------------------------------------------------------------- */
+
+/* Subtle dot backdrop repeating the clinic motif */
+.diamond-pattern {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(#009b86 0.75px, transparent 0.75px),
+    radial-gradient(#009b86 0.75px, #f8fafc 0.75px);
+  background-size: 30px 30px;
+  background-position:
+    0 0,
+    15px 15px;
+  animation: backdropFloat 25s ease-in-out infinite alternate;
+}
+
+.hero-glow-blob {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(20, 184, 166, 0.28) 0%,
+    rgba(20, 184, 166, 0) 70%
+  );
+}
+
+/* Floating translucent bubbles on the showcase panel */
+.bubble {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.55),
+    rgba(255, 255, 255, 0.08) 55%,
+    rgba(45, 212, 191, 0.22) 90%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(2px);
+  box-shadow:
+    0 4px 16px rgba(0, 155, 134, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.4),
+    inset -2px -2px 6px rgba(0, 78, 74, 0.35);
+  opacity: 0;
+  animation-name: bubbleRise;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 18%;
+  left: 22%;
+  width: 25%;
+  height: 25%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  filter: blur(0.5px);
+}
+
+@keyframes backdropFloat {
+  0% {
+    background-position:
+      0 0,
+      15px 15px;
+  }
+  100% {
+    background-position:
+      30px 20px,
+      45px 35px;
+  }
+}
+
+@keyframes floatOrb1 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(18px, -22px) scale(1.1);
+  }
+}
+
+@keyframes floatOrb2 {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-20px, 16px) scale(1.08);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmerMove {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(150%);
+  }
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translateY(110%) translateX(0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(50%) translateX(16px) scale(1);
+    opacity: 0.85;
+  }
+  75% {
+    transform: translateY(20%) translateX(-12px) scale(1.04);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-20%) translateX(8px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.animate-float-orb-1 {
+  animation: floatOrb1 9s ease-in-out infinite;
+}
+
+.animate-float-orb-2 {
+  animation: floatOrb2 11s ease-in-out infinite;
+}
+
+.motion-fade-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Entrance delays */
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Button shimmer sweep on hover */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    60deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 70%
+  );
+  transform: translateX(-150%);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  animation: shimmerMove 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .diamond-pattern,
+  .bubble {
+    animation: none !important;
+  }
+}
