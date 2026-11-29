@@ -9,6 +9,7 @@ import {
 } from '../../validation/invoiceSchema'
 import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
 import { operationTypeOptions } from '../../utils/operationTypes'
+import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 import type { Patient } from '../../types/patient.types'
 import type { Invoice, InvoiceRequest } from '../../types/invoice.types'
@@ -52,11 +53,15 @@ export function InvoiceForm({
     control,
     handleSubmit,
     setValue,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<InvoiceFormValues>({
     resolver: zodResolver(invoiceSchema),
     defaultValues,
   })
+
+  const { summary } = useApplyServerErrors(setError, clearErrors)
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -95,6 +100,14 @@ export function InvoiceForm({
 
   return (
     <form onSubmit={handleSubmit(submitHandler)}>
+      {summary && (
+        <p
+          role="alert"
+          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+        >
+          {summary}
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
           <Controller
@@ -161,6 +174,11 @@ export function InvoiceForm({
                 This patient has no appointments yet.
               </p>
             )}
+          {errors.appointmentId?.message && (
+            <p className="mt-1 text-xs text-red-600">
+              {errors.appointmentId.message}
+            </p>
+          )}
         </div>
 
         <div>
@@ -176,6 +194,9 @@ export function InvoiceForm({
             {...register('dueDate')}
             className={inputClassName}
           />
+          {errors.dueDate?.message && (
+            <p className="mt-1 text-xs text-red-600">{errors.dueDate.message}</p>
+          )}
         </div>
 
         <div className="sm:col-span-2">

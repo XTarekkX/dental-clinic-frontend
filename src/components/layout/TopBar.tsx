@@ -1,21 +1,16 @@
 import { Menu, Bell, Search } from 'lucide-react'
-import { useLocation } from 'react-router-dom'
 import { useAuthStore } from '../../store/authStore'
-import { navigationItems } from './navigation'
+import type { Crumb } from '../../router/routeMeta'
+import { Breadcrumbs } from './Breadcrumbs'
 
 interface TopBarProps {
+  title: string
+  crumbs: Crumb[]
   onOpenMobileMenu: () => void
 }
 
-export function TopBar({ onOpenMobileMenu }: TopBarProps) {
-  const location = useLocation()
+export function TopBar({ title, crumbs, onOpenMobileMenu }: TopBarProps) {
   const user = useAuthStore((state) => state.user)
-
-  const currentItem = navigationItems.find(
-    (item) => item.path === location.pathname,
-  )
-
-  const pageTitle = currentItem?.label ?? 'Dashboard'
 
   return (
     <header className="sticky top-0 z-30 border-b border-emerald-100 bg-white/85 backdrop-blur">
@@ -31,11 +26,12 @@ export function TopBar({ onOpenMobileMenu }: TopBarProps) {
 
           <div className="min-w-0">
             <h1 className="truncate text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
-              {pageTitle}
+              {title}
             </h1>
             <p className="mt-1 hidden text-sm text-slate-500 sm:block">
               Welcome back, Dr. {user?.firstName ?? 'Doctor'}
             </p>
+            <Breadcrumbs crumbs={crumbs} />
           </div>
         </div>
 

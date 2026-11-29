@@ -1,28 +1,31 @@
 import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Plus, Phone, Mail, UserRound } from 'lucide-react'
 import { usePatients } from '../../hooks/usePatients'
 import { useDebounce } from '../../hooks/useDebounce'
 import { useCreatePatient } from '../../hooks/useCreatePatient'
 import { SearchInput } from '../../components/common/SearchInput'
 import { Pagination } from '../../components/common/Pagination'
-import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { Skeleton, SkeletonRows } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ErrorState } from '../../components/common/ErrorState'
 import { Modal } from '../../components/common/Modal'
 import { PatientForm } from '../../components/forms/PatientForm'
 import { formatDate, formatFullName } from '../../utils/formatters'
+import { parsePageParam, setPageParam } from '../../utils/urlParams'
 import type { PatientRequest } from '../../types/patient.types'
 
 const PAGE_SIZE = 10
 
 export function PatientsListPage() {
-  const [search, setSearch] = useState('')
-  const [page, setPage] = useState(0)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const search = searchParams.get('search') ?? ''
+  const page = parsePageParam(searchParams.get('page'))
   const [isCreateOpen, setIsCreateOpen] = useState(false)
 
   const debouncedSearch = useDebounce(search, 400)
 
-  const { data, isLoading, isError, error, isFetching } = usePatients({
+  const { data, isLoading, isError, error, isFetching, refetch } = usePatients({
     page,
     size: PAGE_SIZE,
     search: debouncedSearch,
@@ -37,8 +40,24 @@ export function PatientsListPage() {
   const patients = useMemo(() => data?.content ?? [], [data])
 
   const handleSearchChange = (value: string) => {
-    setSearch(value)
-    setPage(0)
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (value) next.set('search', value)
+        else next.delete('search')
+        next.delete('page')
+        return next
+      },
+      { replace: true },
+    )
+  }
+
+  const handlePageChange = (value: number) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      setPageParam(next, value)
+      return next
+    })
   }
 
   const handleCreatePatient = (values: PatientRequest) => {
@@ -46,20 +65,24 @@ export function PatientsListPage() {
   }
 
   if (isLoading) {
-    return <LoadingSpinner />
+    return (
+      <div className="space-y-6" role="status" aria-label="Loading patients">
+        <Skeleton className="h-9 w-64" />
+        <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+          <SkeletonRows rows={6} />
+        </div>
+      </div>
+    )
   }
 
   if (isError) {
     return (
-      <div className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Failed to load patients
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          {error instanceof Error
-            ? error.message
-            : 'Something went wrong while loading patients.'}
-        </p>
+      <div className="p-5">
+        <ErrorState
+          error={error}
+          title="We couldn't load patients"
+          onRetry={() => void refetch()}
+        />
       </div>
     )
   }
@@ -110,6 +133,12 @@ export function PatientsListPage() {
                   debouncedSearch
                     ? 'No patients matched your current search.'
                     : 'There are no patient records to display yet.'
+                }
+                actionLabel={debouncedSearch ? 'Clear search' : 'Add your first patient'}
+                onAction={
+                  debouncedSearch
+                    ? () => handleSearchChange('')
+                    : () => setIsCreateOpen(true)
                 }
               />
             </div>
@@ -213,7 +242,7 @@ export function PatientsListPage() {
                 page={data?.page ?? 0}
                 totalPages={data?.totalPages ?? 0}
                 totalElements={data?.totalElements ?? 0}
-                onPageChange={setPage}
+                onPageChange={handlePageChange}
               />
             </>
           )}

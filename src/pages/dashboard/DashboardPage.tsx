@@ -6,32 +6,46 @@ import {
   Clock3,
   UserRoundPlus,
 } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useDashboard } from '../../hooks/useDashboard'
 import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
 import { StatusBadge } from '../../components/common/StatusBadge'
-import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { Skeleton, SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ErrorState } from '../../components/common/ErrorState'
+import { DataFreshness } from '../../components/common/DataFreshness'
 import { APP_ROUTES } from '../../utils/constants'
 
 export function DashboardPage() {
-  const { data, isLoading, isError, error } = useDashboard()
+  const navigate = useNavigate()
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+    dataUpdatedAt,
+  } = useDashboard()
 
   if (isLoading) {
-    return <LoadingSpinner />
+    return (
+      <div className="space-y-6" role="status" aria-label="Loading dashboard">
+        <Skeleton className="h-8 w-56" />
+        <SkeletonCards />
+        <SkeletonPanels count={1} />
+      </div>
+    )
   }
 
   if (isError || !data) {
     return (
-      <div className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Failed to load dashboard
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          {error instanceof Error
-            ? error.message
-            : 'Something went wrong while loading dashboard data.'}
-        </p>
+      <div className="p-5">
+        <ErrorState
+          error={error}
+          title="We couldn't load the dashboard"
+          onRetry={() => void refetch()}
+        />
       </div>
     )
   }
@@ -65,6 +79,14 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
+      <div className="flex justify-end">
+        <DataFreshness
+          updatedAt={dataUpdatedAt || null}
+          onRefresh={() => void refetch()}
+          isRefreshing={isFetching}
+        />
+      </div>
+
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         {statCards.map((card) => {
           const Icon = card.icon
@@ -120,6 +142,8 @@ export function DashboardPage() {
                 <EmptyState
                   title="No upcoming appointments"
                   description="There are no upcoming appointments to display right now."
+                  actionLabel="Open calendar"
+                  onAction={() => navigate(APP_ROUTES.appointments)}
                 />
               </div>
             ) : (
@@ -186,6 +210,8 @@ export function DashboardPage() {
                 <EmptyState
                   title="No recent patients"
                   description="Recent patient registrations will appear here."
+                  actionLabel="Open patients"
+                  onAction={() => navigate(APP_ROUTES.patients)}
                 />
               </div>
             ) : (

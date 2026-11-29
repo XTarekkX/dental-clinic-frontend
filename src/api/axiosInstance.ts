@@ -5,10 +5,22 @@ import axios, {
 } from 'axios'
 import { API_BASE_URL, API_ENDPOINTS } from '../utils/constants'
 import { useAuthStore } from '../store/authStore'
+import { toAppError, type AppAxiosError } from '../utils/apiErrors'
 import type { LoginResponse } from '../types/auth.types'
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean
+}
+
+/** Attach the normalized message/AppError to every rejected response. */
+const normalizeError = (error: unknown): unknown => {
+  if (!axios.isAxiosError(error)) return error
+
+  const appError = toAppError(error)
+  const enriched = error as AppAxiosError
+  enriched.message = appError.message
+  enriched.appError = appError
+  return enriched
 }
 
 export const axiosInstance = axios.create({
@@ -34,8 +46,12 @@ axiosInstance.interceptors.response.use(
   async (error: AxiosError) => {
     const originalRequest = error.config as RetryableRequestConfig | undefined
 
-    if (!originalRequest || error.response?.status !== 401 || originalRequest._retry) {
-      return Promise.reject(error)
+    if (
+      !originalRequest ||
+      error.response?.status !== 401 ||
+      originalRequest._retry
+    ) {
+      return Promise.reject(normalizeError(error))
     }
 
     originalRequest._retry = true
@@ -44,7 +60,7 @@ axiosInstance.interceptors.response.use(
 
     if (!refreshToken) {
       clearAuth()
-      return Promise.reject(error)
+      return Promise.reject(normalizeError(error))
     }
 
     try {
@@ -68,8 +84,10 @@ axiosInstance.interceptors.response.use(
 
       return axiosInstance(originalRequest)
     } catch (refreshError) {
+      // One-time signal for the login page to explain the redirect.
+      useAuthStore.getState().markSessionExpired()
       clearAuth()
-      return Promise.reject(refreshError)
+      return Promise.reject(normalizeError(refreshError))
     }
   },
 )

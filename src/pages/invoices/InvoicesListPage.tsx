@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import {
   Banknote,
   Edit3,
@@ -19,13 +20,16 @@ import { useUpdateInvoiceStatus } from '../../hooks/useUpdateInvoiceStatus'
 import { useDeleteInvoice } from '../../hooks/useDeleteInvoice'
 import { useCreatePayment } from '../../hooks/useCreatePayment'
 import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { Skeleton, SkeletonRows } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ErrorState } from '../../components/common/ErrorState'
 import { Modal } from '../../components/common/Modal'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { InvoiceForm } from '../../components/forms/InvoiceForm'
 import { PaymentForm } from '../../components/forms/PaymentForm'
 import { Pagination } from '../../components/common/Pagination'
 import { formatCurrency, formatDate, formatDateTime } from '../../utils/formatters'
+import { parsePageParam, setPageParam } from '../../utils/urlParams'
 import type {
   Invoice,
   InvoiceRequest,
@@ -73,8 +77,13 @@ function canRecordPayment(invoice: Invoice) {
 }
 
 export function InvoicesListPage() {
-  const [page, setPage] = useState(0)
-  const [status, setStatus] = useState<InvoiceStatus | ''>('')
+  const [searchParams, setSearchParams] = useSearchParams()
+  const page = parsePageParam(searchParams.get('page'))
+  const statusParam = searchParams.get('status')
+  const status: InvoiceStatus | '' =
+    statusParam && STATUS_OPTIONS.includes(statusParam as InvoiceStatus)
+      ? (statusParam as InvoiceStatus)
+      : ''
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [editingInvoice, setEditingInvoice] = useState<Invoice | null>(null)
   const [paymentInvoice, setPaymentInvoice] = useState<Invoice | null>(null)
@@ -83,7 +92,7 @@ export function InvoicesListPage() {
   )
   const [selectedInvoiceId, setSelectedInvoiceId] = useState<number | null>(null)
 
-  const { data, isLoading, isError, error, isFetching } = useInvoices({
+  const { data, isLoading, isError, error, isFetching, refetch } = useInvoices({
     page,
     size: PAGE_SIZE,
     status,
@@ -121,8 +130,24 @@ export function InvoicesListPage() {
   const totalPaid = invoices.reduce((sum, invoice) => sum + invoice.amountPaid, 0)
 
   const handleStatusChange = (nextStatus: InvoiceStatus | '') => {
-    setStatus(nextStatus)
-    setPage(0)
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (nextStatus) next.set('status', nextStatus)
+        else next.delete('status')
+        next.delete('page')
+        return next
+      },
+      { replace: true },
+    )
+  }
+
+  const handlePageChange = (value: number) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      setPageParam(next, value)
+      return next
+    })
   }
 
   const handleCreateInvoice = (values: InvoiceRequest) => {
@@ -139,20 +164,24 @@ export function InvoicesListPage() {
   }
 
   if (isLoading) {
-    return <LoadingSpinner />
+    return (
+      <div className="space-y-6" role="status" aria-label="Loading invoices">
+        <Skeleton className="h-9 w-64" />
+        <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+          <SkeletonRows rows={6} />
+        </div>
+      </div>
+    )
   }
 
   if (isError) {
     return (
-      <div className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Failed to load invoices
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          {error instanceof Error
-            ? error.message
-            : 'Something went wrong while loading invoices.'}
-        </p>
+      <div className="p-5">
+        <ErrorState
+          error={error}
+          title="We couldn't load invoices"
+          onRetry={() => void refetch()}
+        />
       </div>
     )
   }
@@ -247,6 +276,12 @@ export function InvoicesListPage() {
                   status
                     ? 'No invoices match the selected status.'
                     : 'There are no billing records to display yet.'
+                }
+                actionLabel={status ? 'Clear filter' : 'Create an invoice'}
+                onAction={
+                  status
+                    ? () => handleStatusChange('')
+                    : () => setIsCreateOpen(true)
                 }
               />
             </div>
@@ -392,7 +427,7 @@ export function InvoicesListPage() {
                 page={data?.page ?? 0}
                 totalPages={data?.totalPages ?? 0}
                 totalElements={data?.totalElements ?? 0}
-                onPageChange={setPage}
+                onPageChange={handlePageChange}
               />
             </>
           )}

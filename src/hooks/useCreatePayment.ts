@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useServerErrors } from './serverErrorsStore'
 import toast from 'react-hot-toast'
 import { createPayment } from '../api/invoices.api'
 import { queryKeys } from '../utils/queryKeys'
@@ -14,10 +15,12 @@ export const useCreatePayment = ({
   onSuccess,
 }: UseCreatePaymentOptions) => {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (payload: PaymentRequest) => createPayment(payload),
     onSuccess: (payment) => {
+      clear()
       queryClient.invalidateQueries({ queryKey: queryKeys.invoices.all })
       queryClient.invalidateQueries({
         queryKey: queryKeys.invoices.detail(payment.invoiceId),
@@ -34,9 +37,7 @@ export const useCreatePayment = ({
       onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error ? error.message : 'Failed to record payment'
-      toast.error(message)
+      report(error, 'Failed to record payment')
     },
   })
 }

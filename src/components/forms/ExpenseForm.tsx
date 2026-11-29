@@ -5,6 +5,7 @@ import {
   type ExpenseFormValues,
 } from '../../validation/expenseSchema'
 import { expenseCategoryOptions } from '../../utils/expenseCategories'
+import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
 
@@ -26,6 +27,8 @@ export function ExpenseForm({
     register,
     control,
     handleSubmit,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<ExpenseFormValues>({
     resolver: zodResolver(expenseSchema),
@@ -36,6 +39,8 @@ export function ExpenseForm({
       expenseDate: expense?.expenseDate ?? new Date().toISOString().slice(0, 10),
     },
   })
+
+  const { summary } = useApplyServerErrors(setError, clearErrors)
 
   const submitHandler = (values: ExpenseFormValues) => {
     onSubmit({
@@ -48,6 +53,14 @@ export function ExpenseForm({
 
   return (
     <form onSubmit={handleSubmit(submitHandler)}>
+      {summary && (
+        <p
+          role="alert"
+          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+        >
+          {summary}
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
           <Controller

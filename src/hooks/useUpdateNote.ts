@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useServerErrors } from './serverErrorsStore'
 import toast from 'react-hot-toast'
 import { updateNote } from '../api/notes.api'
 import { queryKeys } from '../utils/queryKeys'
@@ -13,11 +14,13 @@ export const useUpdateNote = ({
   onSuccess,
 }: UseUpdateNoteOptions) => {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: ({ noteId, content }: { noteId: number; content: string }) =>
       updateNote(noteId, content),
     onSuccess: () => {
+      clear()
       queryClient.invalidateQueries({
         queryKey: queryKeys.patients.notes(patientId),
       })
@@ -25,9 +28,7 @@ export const useUpdateNote = ({
       onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error ? error.message : 'Failed to update note'
-      toast.error(message)
+      report(error, 'Failed to update note')
     },
   })
 }

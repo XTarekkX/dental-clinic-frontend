@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useServerErrors } from './serverErrorsStore'
 import toast from 'react-hot-toast'
 import { deleteOperation } from '../api/operations.api'
 import { queryKeys } from '../utils/queryKeys'
@@ -16,11 +17,13 @@ export function useDeleteOperation({
   onSuccess,
 }: UseDeleteOperationOptions = {}) {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (operationId: number) => deleteOperation(operationId),
 
     onSuccess: async (_, deletedOperationId) => {
+      clear()
       toast.success('Operation deleted successfully')
 
       queryClient.removeQueries({
@@ -36,8 +39,8 @@ export function useDeleteOperation({
       onSuccess?.()
     },
 
-    onError: () => {
-      toast.error('Failed to delete operation')
+    onError: (error) => {
+      report(error, 'Failed to delete operation')
     },
   })
 }

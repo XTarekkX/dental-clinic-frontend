@@ -1,19 +1,43 @@
-import { useState } from 'react'
-import axios from 'axios'
+import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import toast from 'react-hot-toast'
 import { loginSchema, type LoginSchemaValues } from '../../validation/loginSchema'
 import { login } from '../../api/auth.api'
 import { useAuthStore } from '../../store/authStore'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { APP_ROUTES } from '../../utils/constants'
-import type { ApiErrorResponse } from '../../types/common.types'
+import { toAppError } from '../../utils/apiErrors'
+import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 
 export function LoginPage() {
+  useDocumentTitle('Sign in')
+
   const navigate = useNavigate()
+  const location = useLocation()
   const setAuth = useAuthStore((state) => state.setAuth)
+  const sessionExpired = useAuthStore((state) => state.sessionExpired)
+  const clearSessionExpired = useAuthStore(
+    (state) => state.clearSessionExpired,
+  )
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    if (sessionExpired) {
+      toast.error('Your session has expired. Please sign in again.')
+      clearSessionExpired()
+    }
+  }, [sessionExpired, clearSessionExpired])
+
+  const intended = (
+    location.state as {
+      from?: { pathname?: string; search?: string; hash?: string }
+    } | null
+  )?.from
+  const destination =
+    intended?.pathname && intended.pathname !== APP_ROUTES.login
+      ? `${intended.pathname}${intended.search ?? ''}${intended.hash ?? ''}`
+      : APP_ROUTES.dashboard
 
   const {
     register,
@@ -34,25 +58,10 @@ export function LoginPage() {
       const response = await login(values)
       setAuth(response, values.rememberMe)
       toast.success(`Welcome back, Dr. ${response.firstName}`)
-      navigate(APP_ROUTES.dashboard, { replace: true })
+      navigate(destination, { replace: true })
     } catch (error) {
       console.error('Login error:', error)
-
-      if (axios.isAxiosError<ApiErrorResponse>(error)) {
-        if (error.response) {
-          const message =
-            error.response.data?.message ||
-            `Request failed with status ${error.response.status}`
-
-          toast.error(message)
-        } else if (error.request) {
-          toast.error('Cannot reach backend server. Check backend and CORS.')
-        } else {
-          toast.error('Login request failed before being sent.')
-        }
-      } else {
-        toast.error('Unexpected error occurred during login.')
-      }
+      toast.error(toAppError(error).message)
     } finally {
       setIsSubmitting(false)
     }

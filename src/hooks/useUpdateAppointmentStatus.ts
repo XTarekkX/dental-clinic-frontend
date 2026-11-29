@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useServerErrors } from './serverErrorsStore'
 import toast from 'react-hot-toast'
 import { updateAppointmentStatus } from '../api/appointments.api'
 import { queryKeys } from '../utils/queryKeys'
@@ -15,6 +16,7 @@ export const useUpdateAppointmentStatus = (
   options?: UseUpdateAppointmentStatusOptions,
 ) => {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: ({
@@ -26,6 +28,7 @@ export const useUpdateAppointmentStatus = (
     }) => updateAppointmentStatus(appointmentId, status),
 
     onSuccess: () => {
+      clear()
       queryClient.invalidateQueries({
         queryKey: queryKeys.dashboard.stats,
       })
@@ -60,11 +63,7 @@ export const useUpdateAppointmentStatus = (
     },
 
     onError: (error) => {
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'Failed to update appointment status'
-      toast.error(message)
+      report(error, 'Failed to update appointment status')
     },
   })
 }

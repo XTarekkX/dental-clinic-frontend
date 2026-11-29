@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import { createOperation } from '../api/operations.api'
 import { queryKeys } from '../utils/queryKeys'
+import { useServerErrors } from './serverErrorsStore'
 import type { OperationRequest } from '../types/operation.types'
 
 interface UseCreateOperationOptions {
@@ -14,6 +15,7 @@ export const useCreateOperation = ({
   onSuccess,
 }: UseCreateOperationOptions) => {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (payload: OperationRequest) => createOperation(payload),
@@ -21,13 +23,12 @@ export const useCreateOperation = ({
       queryClient.invalidateQueries({
         queryKey: queryKeys.patients.operations(patientId),
       })
+      clear()
       toast.success('Operation created successfully')
       onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error ? error.message : 'Failed to create operation'
-      toast.error(message)
+      report(error, 'Failed to create operation')
     },
   })
 }

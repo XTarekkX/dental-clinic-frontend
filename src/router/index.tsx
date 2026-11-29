@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LoginPage } from '../pages/auth/LoginPage'
 import { DashboardPage } from '../pages/dashboard/DashboardPage'
 import { PrivateRoute } from '../components/layout/PrivateRoute'
@@ -12,6 +12,8 @@ import { PaymentsPage } from '../pages/payments/PaymentsPage'
 import { ExpensesPage } from '../pages/expenses/ExpensesPage'
 import { ReportsPage } from '../pages/reports/ReportsPage'
 import { ClinicReportsPage } from '../pages/reports/ClinicReportsPage'
+import { NotFoundPage } from '../pages/common/NotFoundPage'
+import { RoleGuard } from '../components/layout/RoleGuard'
 
 export function AppRouter() {
   return (
@@ -37,15 +39,16 @@ export function AppRouter() {
             <Route path={APP_ROUTES.reports} element={<ReportsPage />} />
             <Route
               path={APP_ROUTES.clinicReports}
-              element={<ClinicReportsPage />}
+              element={
+                <RoleGuard allow={['ADMIN']}>
+                  <ClinicReportsPage />
+                </RoleGuard>
+              }
             />
           </Route>
         </Route>
 
-        <Route
-          path="*"
-          element={<Navigate to={APP_ROUTES.dashboard} replace />}
-        />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </BrowserRouter>
   )

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useServerErrors } from './serverErrorsStore'
 import toast from 'react-hot-toast'
 import { createNote } from '../api/notes.api'
 import { queryKeys } from '../utils/queryKeys'
@@ -14,10 +15,12 @@ export const useCreateNote = ({
   onSuccess,
 }: UseCreateNoteOptions) => {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (payload: NoteRequest) => createNote(payload),
     onSuccess: () => {
+      clear()
       queryClient.invalidateQueries({
         queryKey: queryKeys.patients.notes(patientId),
       })
@@ -25,9 +28,7 @@ export const useCreateNote = ({
       onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error ? error.message : 'Failed to create note'
-      toast.error(message)
+      report(error, 'Failed to create note')
     },
   })
 }

@@ -1,17 +1,24 @@
 import { useMemo, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Edit3, Plus, ReceiptText, Trash2, WalletCards } from 'lucide-react'
 import { useInvoices } from '../../hooks/useInvoices'
 import { useExpenses } from '../../hooks/useExpenses'
 import { useCreateExpense } from '../../hooks/useCreateExpense'
 import { useUpdateExpense } from '../../hooks/useUpdateExpense'
 import { useDeleteExpense } from '../../hooks/useDeleteExpense'
-import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { SkeletonRows } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ErrorState } from '../../components/common/ErrorState'
 import { Modal } from '../../components/common/Modal'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Pagination } from '../../components/common/Pagination'
 import { ExpenseForm } from '../../components/forms/ExpenseForm'
 import { formatCurrency, formatDate, formatDateTime } from '../../utils/formatters'
+import {
+  parseDateParam,
+  parsePageParam,
+  setPageParam,
+} from '../../utils/urlParams'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
 
 const PAGE_SIZE = 10
@@ -26,9 +33,13 @@ const getMonthStart = () => {
 const getToday = () => new Date().toISOString().slice(0, 10)
 
 export function ExpensesPage() {
-  const [page, setPage] = useState(0)
-  const [startDate, setStartDate] = useState(getMonthStart)
-  const [endDate, setEndDate] = useState(getToday)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const page = parsePageParam(searchParams.get('page'))
+  const startDate = parseDateParam(
+    searchParams.get('startDate'),
+    getMonthStart(),
+  )
+  const endDate = parseDateParam(searchParams.get('endDate'), getToday())
   const [createdDoctorId, setCreatedDoctorId] = useState<number | null>(null)
   const [isCreateOpen, setIsCreateOpen] = useState(false)
   const [editingExpense, setEditingExpense] = useState<Expense | null>(null)
@@ -61,7 +72,7 @@ export function ExpensesPage() {
     onSuccess: (expense) => {
       setCreatedDoctorId(expense.doctorId)
       setIsCreateOpen(false)
-      setPage(0)
+      handlePageChange(0)
     },
   })
   const updateExpenseMutation = useUpdateExpense({
@@ -81,9 +92,37 @@ export function ExpensesPage() {
   )
   const categoryCount = new Set(expenses.map((expense) => expense.category)).size
 
-  const handleDateChange = (setter: (value: string) => void, value: string) => {
-    setter(value)
-    setPage(0)
+  const handleDateChange = (key: 'startDate' | 'endDate', value: string) => {
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        next.set(key, value)
+        next.delete('page')
+        return next
+      },
+      { replace: true },
+    )
+  }
+
+  const handleResetDates = () => {
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        next.set('startDate', getMonthStart())
+        next.set('endDate', getToday())
+        next.delete('page')
+        return next
+      },
+      { replace: true },
+    )
+  }
+
+  const handlePageChange = (value: number) => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current)
+      setPageParam(next, value)
+      return next
+    })
   }
 
   const handleCreateExpense = (values: ExpenseRequest) => {
@@ -152,7 +191,7 @@ export function ExpensesPage() {
                 type="date"
                 value={startDate}
                 onChange={(event) =>
-                  handleDateChange(setStartDate, event.target.value)
+                  handleDateChange('startDate', event.target.value)
                 }
                 className="w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
               />
@@ -170,7 +209,7 @@ export function ExpensesPage() {
                 type="date"
                 value={endDate}
                 onChange={(event) =>
-                  handleDateChange(setEndDate, event.target.value)
+                  handleDateChange('endDate', event.target.value)
                 }
                 className="w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
               />
@@ -191,7 +230,9 @@ export function ExpensesPage() {
           </div>
 
           {isWaitingForDoctorId ? (
-            <LoadingSpinner />
+            <div role="status" aria-label="Loading expenses">
+              <SkeletonRows rows={4} />
+            </div>
           ) : !doctorId ? (
             <div className="p-5">
               <EmptyState
@@ -200,16 +241,15 @@ export function ExpensesPage() {
               />
             </div>
           ) : expensesQuery.isLoading ? (
-            <LoadingSpinner />
+            <div role="status" aria-label="Loading expenses">
+              <SkeletonRows rows={5} />
+            </div>
           ) : expensesQuery.isError ? (
             <div className="p-5">
-              <EmptyState
-                title="Failed to load expenses"
-                description={
-                  expensesQuery.error instanceof Error
-                    ? expensesQuery.error.message
-                    : 'Something went wrong while loading expenses.'
-                }
+              <ErrorState
+                error={expensesQuery.error}
+                title="We couldn't load expenses"
+                onRetry={() => void expensesQuery.refetch()}
               />
             </div>
           ) : expenses.length === 0 ? (
@@ -217,6 +257,8 @@ export function ExpensesPage() {
               <EmptyState
                 title="No expenses found"
                 description="No expense records match this date range."
+                actionLabel="Reset dates"
+                onAction={handleResetDates}
               />
             </div>
           ) : (
@@ -299,7 +341,7 @@ export function ExpensesPage() {
                 page={expensesQuery.data?.page ?? 0}
                 totalPages={expensesQuery.data?.totalPages ?? 0}
                 totalElements={expensesQuery.data?.totalElements ?? 0}
-                onPageChange={setPage}
+                onPageChange={handlePageChange}
               />
             </>
           )}

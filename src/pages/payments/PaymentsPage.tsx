@@ -1,14 +1,34 @@
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { Banknote, CreditCard, ReceiptText } from 'lucide-react'
 import { usePatients } from '../../hooks/usePatients'
 import { usePatientPayments } from '../../hooks/usePatientPayments'
-import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { SkeletonRows } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ErrorState } from '../../components/common/ErrorState'
 import { formatCurrency, formatDateTime } from '../../utils/formatters'
 import type { Payment } from '../../types/invoice.types'
 
 export function PaymentsPage() {
-  const [selectedPatientId, setSelectedPatientId] = useState<number | null>(null)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const patientParam = searchParams.get('patient')
+  const parsedPatientId = Number(patientParam)
+  const selectedPatientId =
+    patientParam && Number.isInteger(parsedPatientId) && parsedPatientId > 0
+      ? parsedPatientId
+      : null
+
+  const handlePatientChange = (value: number | null) => {
+    setSearchParams(
+      (current) => {
+        const next = new URLSearchParams(current)
+        if (value) next.set('patient', String(value))
+        else next.delete('patient')
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   const { data: patientsData, isLoading: isLoadingPatients } = usePatients({
     page: 0,
@@ -59,7 +79,7 @@ export function PaymentsPage() {
             id="patientPaymentFilter"
             value={selectedPatientId ?? ''}
             onChange={(event) =>
-              setSelectedPatientId(
+              handlePatientChange(
                 event.target.value ? Number(event.target.value) : null,
               )
             }
@@ -117,16 +137,15 @@ export function PaymentsPage() {
               />
             </div>
           ) : paymentsQuery.isLoading ? (
-            <LoadingSpinner />
+            <div role="status" aria-label="Loading payments">
+              <SkeletonRows rows={5} />
+            </div>
           ) : paymentsQuery.isError ? (
             <div className="p-5">
-              <EmptyState
-                title="Failed to load payments"
-                description={
-                  paymentsQuery.error instanceof Error
-                    ? paymentsQuery.error.message
-                    : 'Something went wrong while loading payments.'
-                }
+              <ErrorState
+                error={paymentsQuery.error}
+                title="We couldn't load payments"
+                onRetry={() => void paymentsQuery.refetch()}
               />
             </div>
           ) : payments.length === 0 ? (
@@ -134,6 +153,8 @@ export function PaymentsPage() {
               <EmptyState
                 title="No payments found"
                 description="This patient has no recorded payments yet."
+                actionLabel="Choose another patient"
+                onAction={() => handlePatientChange(null)}
               />
             </div>
           ) : (

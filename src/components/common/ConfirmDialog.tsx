@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { AlertTriangle } from 'lucide-react'
 import { Modal } from './Modal'
 
@@ -20,8 +21,16 @@ export function ConfirmDialog({
   onConfirm,
   onClose,
 }: ConfirmDialogProps) {
+  const descriptionId = useId()
+
   return (
-    <Modal isOpen={isOpen} title={title} onClose={onClose}>
+    <Modal
+      isOpen={isOpen}
+      title={title}
+      onClose={onClose}
+      variant="alertdialog"
+      descriptionId={descriptionId}
+    >
       <div className="p-5 sm:p-6">
         <div className="flex items-start gap-4">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-red-50 text-red-600">
@@ -29,7 +38,12 @@ export function ConfirmDialog({
           </div>
 
           <div>
-            <p className="text-sm leading-7 text-slate-600">{description}</p>
+            <p
+              id={descriptionId}
+              className="text-sm leading-7 text-slate-600"
+            >
+              {description}
+            </p>
           </div>
         </div>
       </div>
@@ -49,7 +63,7 @@ export function ConfirmDialog({
           disabled={isConfirming}
           className="rounded-2xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-70"
         >
-          {isConfirming ? 'Deleting...' : confirmLabel}
+          {isConfirming ? 'Working...' : confirmLabel}
         </button>
       </div>
     </Modal>

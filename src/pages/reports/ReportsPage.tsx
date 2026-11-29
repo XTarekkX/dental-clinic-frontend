@@ -22,8 +22,9 @@ import {
   Users,
 } from 'lucide-react'
 import { useReports } from '../../hooks/useReports'
-import { LoadingSpinner } from '../../components/common/LoadingSpinner'
-import { EmptyState } from '../../components/common/EmptyState'
+import { SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
+import { ErrorState } from '../../components/common/ErrorState'
+import { DataFreshness } from '../../components/common/DataFreshness'
 import { formatCurrency, formatDate } from '../../utils/formatters'
 
 const CHART_COLORS = ['#059669', '#2563eb', '#f59e0b', '#ef4444', '#64748b']
@@ -105,6 +106,11 @@ export function ReportsPage() {
             Analyze finances, appointments, patients, and clinical operations.
           </p>
         </div>
+        <DataFreshness
+          updatedAt={reportsQuery.dataUpdatedAt || null}
+          onRefresh={() => void reportsQuery.refetch()}
+          isRefreshing={reportsQuery.isFetching}
+        />
       </div>
 
       <section className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
@@ -125,15 +131,15 @@ export function ReportsPage() {
       </section>
 
       {reportsQuery.isLoading ? (
-        <LoadingSpinner />
+        <div className="space-y-4" role="status" aria-label="Loading reports">
+          <SkeletonCards count={4} />
+          <SkeletonPanels />
+        </div>
       ) : reportsQuery.isError ? (
-        <EmptyState
-          title="Failed to load reports"
-          description={
-            reportsQuery.error instanceof Error
-              ? reportsQuery.error.message
-              : 'Something went wrong while loading reports.'
-          }
+        <ErrorState
+          error={reportsQuery.error}
+          title="We couldn't load reports"
+          onRetry={() => void reportsQuery.refetch()}
         />
       ) : reports ? (
         <>

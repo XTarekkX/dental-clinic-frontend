@@ -10,8 +10,9 @@ import {
 } from 'recharts'
 import { Banknote, CalendarCheck, ReceiptText, TrendingUp } from 'lucide-react'
 import { useClinicFinancialReport } from '../../hooks/useClinicFinancialReport'
-import { LoadingSpinner } from '../../components/common/LoadingSpinner'
-import { EmptyState } from '../../components/common/EmptyState'
+import { SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
+import { ErrorState } from '../../components/common/ErrorState'
+import { DataFreshness } from '../../components/common/DataFreshness'
 import { formatCurrency, formatDate, formatDateTime } from '../../utils/formatters'
 
 const getMonthStart = () => {
@@ -50,6 +51,11 @@ export function ClinicReportsPage() {
             Whole-clinic financials across all doctors, payments, expenses, and appointments.
           </p>
         </div>
+        <DataFreshness
+          updatedAt={reportQuery.dataUpdatedAt || null}
+          onRefresh={() => void reportQuery.refetch()}
+          isRefreshing={reportQuery.isFetching}
+        />
       </div>
 
       <section className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
@@ -70,15 +76,19 @@ export function ClinicReportsPage() {
       </section>
 
       {reportQuery.isLoading ? (
-        <LoadingSpinner />
+        <div
+          className="space-y-4"
+          role="status"
+          aria-label="Loading clinic reports"
+        >
+          <SkeletonCards count={3} />
+          <SkeletonPanels />
+        </div>
       ) : reportQuery.isError ? (
-        <EmptyState
-          title="Failed to load clinic reports"
-          description={
-            reportQuery.error instanceof Error
-              ? reportQuery.error.message
-              : 'Something went wrong while loading clinic-wide reports.'
-          }
+        <ErrorState
+          error={reportQuery.error}
+          title="We couldn't load clinic reports"
+          onRetry={() => void reportQuery.refetch()}
         />
       ) : report ? (
         <>

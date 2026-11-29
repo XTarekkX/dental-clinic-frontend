@@ -87,6 +87,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                 <NavLink
                   key={item.path}
                   to={item.path}
+                  end={item.path === APP_ROUTES.dashboard}
                   onClick={onCloseMobile}
                   className={({ isActive }) =>
                     [

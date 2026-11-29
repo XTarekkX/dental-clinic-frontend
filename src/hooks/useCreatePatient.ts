@@ -1,7 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import toast from 'react-hot-toast'
+import { useNavigate } from 'react-router-dom'
 import { createPatient } from '../api/patients.api'
 import { queryKeys } from '../utils/queryKeys'
+import { APP_ROUTES } from '../utils/constants'
+import { showActionToast } from '../utils/actionToast'
+import { useServerErrors } from './serverErrorsStore'
 import type { PatientRequest } from '../types/patient.types'
 
 interface UseCreatePatientOptions {
@@ -10,22 +13,21 @@ interface UseCreatePatientOptions {
 
 export const useCreatePatient = (options?: UseCreatePatientOptions) => {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (payload: PatientRequest) => createPatient(payload),
-    onSuccess: () => {
+    onSuccess: (patient) => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.patients.all,
       })
-      toast.success('Patient created successfully')
+      clear()
+      showActionToast('Patient created successfully', 'View patient', () => navigate(`${APP_ROUTES.patients}/${patient.id}`))
       options?.onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'Failed to create patient'
-      toast.error(message)
+      report(error, 'Failed to create patient')
     },
   })
 }

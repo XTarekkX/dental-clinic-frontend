@@ -1,0 +1,50 @@
+import { useEffect, useState } from 'react'
+import { RefreshCw } from 'lucide-react'
+
+interface DataFreshnessProps {
+  updatedAt: number | null
+  onRefresh: () => void
+  isRefreshing?: boolean
+}
+
+const describeAge = (updatedAt: number | null) => {
+  if (!updatedAt) return 'Waiting for first update'
+  const seconds = Math.max(0, Math.round((Date.now() - updatedAt) / 1000))
+  if (seconds < 45) return 'Updated just now'
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 60) return `Updated ${minutes} min ago`
+  const hours = Math.round(minutes / 60)
+  if (hours < 24) return `Updated ${hours} hr ago`
+  return `Updated ${Math.round(hours / 24)} d ago`
+}
+
+export function DataFreshness({
+  updatedAt,
+  onRefresh,
+  isRefreshing = false,
+}: DataFreshnessProps) {
+  const [, tick] = useState(0)
+
+  useEffect(() => {
+    if (!updatedAt) return
+    const timer = window.setInterval(() => tick((value) => value + 1), 30_000)
+    return () => window.clearInterval(timer)
+  }, [updatedAt])
+
+  return (
+    <div className="inline-flex items-center gap-3 text-xs text-slate-500">
+      <span>{describeAge(updatedAt)}</span>
+      <button
+        type="button"
+        onClick={onRefresh}
+        disabled={isRefreshing}
+        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-100 bg-white px-3 py-1.5 font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-60"
+      >
+        <RefreshCw
+          className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
+        />
+        {isRefreshing ? 'Refreshing...' : 'Refresh'}
+      </button>
+    </div>
+  )
+}
