@@ -192,7 +192,7 @@ export function LoginPage() {
           <div className="group flex items-center gap-3">
             <img
               alt="Dr. Tarek Fahmy Dental Clinic Logo"
-              className="h-11 w-auto rounded-md object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
+              className="h-14 w-auto rounded-md object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105"
               data-purpose="header-brand-logo"
               src={CLINIC_LOGO}
             />
@@ -212,7 +212,7 @@ export function LoginPage() {
             <div className="group mb-4 flex cursor-default items-center gap-3.5">
               <img
                 alt="Dr. Tarek Fahmy Dental Clinic"
-                className="h-16 w-14 rounded-xl border border-slate-100 bg-slate-50 p-1 object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
+                className="h-20 w-16 rounded-xl border border-slate-100 bg-slate-50 p-1 object-contain shadow-sm transition-transform duration-300 group-hover:scale-105"
                 data-purpose="form-clinic-logo"
                 src={CLINIC_LOGO}
               />
