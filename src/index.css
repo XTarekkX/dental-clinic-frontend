@@ -224,19 +224,6 @@ img {
    (scoped classes only — no Tailwind utility shadowing)
    --------------------------------------------------------------------------- */
 
-/* Subtle dot backdrop repeating the clinic motif */
-.diamond-pattern {
-  background-color: #f8fafc;
-  background-image:
-    radial-gradient(#009b86 0.75px, transparent 0.75px),
-    radial-gradient(#009b86 0.75px, #f8fafc 0.75px);
-  background-size: 30px 30px;
-  background-position:
-    0 0,
-    15px 15px;
-  animation: backdropFloat 25s ease-in-out infinite alternate;
-}
-
 .hero-glow-blob {
   background: radial-gradient(
     circle at 50% 50%,
@@ -278,19 +265,6 @@ img {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.85);
   filter: blur(0.5px);
-}
-
-@keyframes backdropFloat {
-  0% {
-    background-position:
-      0 0,
-      15px 15px;
-  }
-  100% {
-    background-position:
-      30px 20px,
-      45px 35px;
-  }
 }
 
 @keyframes floatOrb1 {
@@ -420,7 +394,6 @@ img {
     transition-duration: 0.01ms !important;
   }
 
-  .diamond-pattern,
   .bubble {
     animation: none !important;
   }
