@@ -8,7 +8,7 @@ import { OfflineBanner } from '../common/OfflineBanner'
 
 export function AppLayout() {
   const [mobileOpen, setMobileOpen] = useState(false)
-  const { title, crumbs } = useRouteMeta()
+  const { title } = useRouteMeta()
   useDocumentTitle(title)
 
   return (
@@ -21,7 +21,6 @@ export function AppLayout() {
       <div className="lg:pl-[290px]">
         <TopBar
           title={title}
-          crumbs={crumbs}
           onOpenMobileMenu={() => setMobileOpen(true)}
         />
 

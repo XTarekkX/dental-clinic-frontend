@@ -5,26 +5,15 @@ import { APP_ROUTES } from '../utils/constants'
 import { formatFullName } from '../utils/formatters'
 import { queryKeys } from '../utils/queryKeys'
 
-export interface Crumb {
-  label: string
-  to?: string
-}
-
 interface RouteMeta {
   label: string
-  parentPath?: string
-  parentLabel?: string
 }
 
 const ROUTE_META: Record<string, RouteMeta> = {
   [APP_ROUTES.login]: { label: 'Sign in' },
   [APP_ROUTES.dashboard]: { label: 'Dashboard' },
   [APP_ROUTES.patients]: { label: 'Patients' },
-  [APP_ROUTES.patientDetail]: {
-    label: 'Patient',
-    parentPath: APP_ROUTES.patients,
-    parentLabel: 'Patients',
-  },
+  [APP_ROUTES.patientDetail]: { label: 'Patient' },
   [APP_ROUTES.appointments]: { label: 'Calendar' },
   [APP_ROUTES.invoices]: { label: 'Invoices' },
   [APP_ROUTES.payments]: { label: 'Payments' },
@@ -52,22 +41,14 @@ export const getRouteMeta = (pathname: string): RouteMeta => {
   }
 
   const segments = pathname.split('/').filter(Boolean)
-  if (segments.length > 1) {
-    const parentPath = `/${segments[0]}`
-    const parent = ROUTE_META[parentPath]
-    if (parent) {
-      return {
-        label: titleCase(segments[1]),
-        parentPath,
-        parentLabel: parent.label,
-      }
-    }
+  if (segments.length > 1 && ROUTE_META[`/${segments[0]}`]) {
+    return { label: titleCase(segments[1]) }
   }
 
   return { label: 'Page not found' }
 }
 
-/** Page title plus breadcrumb trail; resolves patient names from the cache. */
+/** Page title; resolves patient names from the cache. */
 export const useRouteMeta = () => {
   const location = useLocation()
   const meta = getRouteMeta(location.pathname)
@@ -84,11 +65,5 @@ export const useRouteMeta = () => {
     ? formatFullName(patientQuery.data.firstName, patientQuery.data.lastName)
     : meta.label
 
-  const crumbs: Crumb[] = [{ label: 'Home', to: APP_ROUTES.dashboard }]
-  if (meta.parentPath) {
-    crumbs.push({ label: meta.parentLabel ?? 'Back', to: meta.parentPath })
-  }
-  crumbs.push({ label })
-
-  return { title: label, crumbs }
+  return { title: label }
 }
