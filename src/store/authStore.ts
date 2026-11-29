@@ -13,6 +13,10 @@ interface AuthState {
   refreshToken: string | null
   user: CurrentUser | null
   isAuthenticated: boolean
+  // One-time signal set when a refresh fails, consumed by the login page.
+  sessionExpired: boolean
+  markSessionExpired: () => void
+  clearSessionExpired: () => void
   setAuth: (payload: LoginResponse, rememberMe: boolean) => void
   clearAuth: () => void
   setAccessToken: (accessToken: string) => void
@@ -83,6 +87,10 @@ export const useAuthStore = create<AuthState>((set) => ({
   refreshToken: storedAuth?.refreshToken ?? null,
   user: storedAuth?.user ?? null,
   isAuthenticated: storedAuth?.isAuthenticated ?? false,
+  sessionExpired: false,
+
+  markSessionExpired: () => set({ sessionExpired: true }),
+  clearSessionExpired: () => set({ sessionExpired: false }),
 
   setAuth: (payload, rememberMe) => {
     const authState: StoredAuthState = {
@@ -99,7 +107,7 @@ export const useAuthStore = create<AuthState>((set) => ({
     }
 
     writeStoredAuth(authState, rememberMe)
-    set(authState)
+    set({ ...authState, sessionExpired: false })
   },
 
   clearAuth: () => {

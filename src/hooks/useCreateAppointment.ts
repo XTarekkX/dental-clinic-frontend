@@ -1,7 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import toast from 'react-hot-toast'
+import { useNavigate } from 'react-router-dom'
 import { createAppointment } from '../api/appointments.api'
 import { queryKeys } from '../utils/queryKeys'
+import { APP_ROUTES } from '../utils/constants'
+import { showActionToast } from '../utils/actionToast'
+import { useServerErrors } from './serverErrorsStore'
 import type { AppointmentRequest } from '../types/appointment.types'
 
 interface UseCreateAppointmentOptions {
@@ -13,6 +16,8 @@ export const useCreateAppointment = (
   options?: UseCreateAppointmentOptions,
 ) => {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (payload: AppointmentRequest) => createAppointment(payload),
@@ -31,15 +36,12 @@ export const useCreateAppointment = (
         queryKey: queryKeys.appointments.all,
       })
 
-      toast.success('Appointment created successfully')
+      clear()
+      showActionToast('Appointment created successfully', 'View calendar', () => navigate(APP_ROUTES.appointments))
       options?.onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'Failed to create appointment'
-      toast.error(message)
+      report(error, 'Failed to create appointment')
     },
   })
 }

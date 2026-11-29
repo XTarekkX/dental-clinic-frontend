@@ -8,6 +8,7 @@ import type { Appointment } from '../../types/appointment.types'
 import type { OperationRequest } from '../../types/operation.types'
 import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypes } from '../../utils/operationTypes'
+import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 
 interface OperationFormProps {
@@ -29,6 +30,8 @@ export function OperationForm({
     register,
     control,
     handleSubmit,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<OperationFormValues>({
     resolver: zodResolver(operationSchema),
@@ -42,6 +45,8 @@ export function OperationForm({
       notes: '',
     },
   })
+
+  const { summary } = useApplyServerErrors(setError, clearErrors)
 
   const inputClassName =
     'w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50'
@@ -63,6 +68,14 @@ export function OperationForm({
 
   return (
     <form onSubmit={handleSubmit(submitHandler)}>
+      {summary && (
+        <p
+          role="alert"
+          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+        >
+          {summary}
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         {defaultAppointmentId === null && (
           <div className="sm:col-span-2">

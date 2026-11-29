@@ -313,7 +313,7 @@ export function OperationDetailsModal({
       <ConfirmDialog
         isOpen={canManageOperation && isDeleteOpen}
         title="Delete Operation"
-        description="This action will permanently remove this operation. If the backend rejects the action, an error toast will appear."
+        description="This operation will be permanently removed from the patient record. This cannot be undone."
         confirmLabel="Delete Operation"
         isConfirming={deleteOperationMutation.isPending}
         onClose={() => {

@@ -4,6 +4,7 @@ import { updateOperation } from '../api/operations.api'
 import type { OperationRequest } from '../types/operation.types'
 import { queryKeys } from '../utils/queryKeys'
 import { operationDetailQueryKey } from './useOperationDetail'
+import { useServerErrors } from './serverErrorsStore'
 
 interface UseUpdateOperationOptions {
   patientId?: number
@@ -22,12 +23,14 @@ export function useUpdateOperation({
   onSuccess,
 }: UseUpdateOperationOptions = {}) {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: ({ operationId, payload }: UpdateOperationVariables) =>
       updateOperation(operationId, payload),
 
     onSuccess: async (updatedOperation) => {
+      clear()
       toast.success('Operation updated successfully')
 
       queryClient.setQueryData(
@@ -50,8 +53,8 @@ export function useUpdateOperation({
       onSuccess?.()
     },
 
-    onError: () => {
-      toast.error('Failed to update operation')
+    onError: (error) => {
+      report(error, 'Failed to update operation')
     },
   })
 }

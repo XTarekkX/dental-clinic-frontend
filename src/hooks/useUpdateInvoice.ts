@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import toast from 'react-hot-toast'
 import { updateInvoice } from '../api/invoices.api'
 import { queryKeys } from '../utils/queryKeys'
+import { useServerErrors } from './serverErrorsStore'
 import type { InvoiceRequest } from '../types/invoice.types'
 
 interface UpdateInvoicePayload {
@@ -15,6 +16,7 @@ interface UseUpdateInvoiceOptions {
 
 export const useUpdateInvoice = ({ onSuccess }: UseUpdateInvoiceOptions = {}) => {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: ({ id, values }: UpdateInvoicePayload) =>
@@ -24,13 +26,12 @@ export const useUpdateInvoice = ({ onSuccess }: UseUpdateInvoiceOptions = {}) =>
       queryClient.invalidateQueries({
         queryKey: queryKeys.invoices.detail(invoice.id),
       })
+      clear()
       toast.success('Invoice updated successfully')
       onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error ? error.message : 'Failed to update invoice'
-      toast.error(message)
+      report(error, 'Failed to update invoice')
     },
   })
 }

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { useServerErrors } from './serverErrorsStore'
 import toast from 'react-hot-toast'
 import { updateOperationStatus } from '../api/operations.api'
 import type { OperationStatus } from '../types/operation.types'
@@ -20,12 +21,14 @@ export function useUpdateOperationStatus({
   operationId,
 }: UseUpdateOperationStatusOptions = {}) {
   const queryClient = useQueryClient()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: ({ operationId, status }: UpdateOperationStatusVariables) =>
       updateOperationStatus(operationId, status),
 
     onSuccess: async (updatedOperation) => {
+      clear()
       toast.success('Operation status updated')
 
       queryClient.setQueryData(
@@ -46,8 +49,8 @@ export function useUpdateOperationStatus({
       }
     },
 
-    onError: () => {
-      toast.error('Failed to update operation status')
+    onError: (error) => {
+      report(error, 'Failed to update operation status')
     },
   })
 }

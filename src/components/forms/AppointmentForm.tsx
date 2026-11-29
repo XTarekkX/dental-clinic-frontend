@@ -5,6 +5,7 @@ import {
   type AppointmentFormValues,
 } from '../../validation/appointmentSchema'
 import { appointmentReasons } from '../../utils/appointmentReasons'
+import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 
 interface AppointmentFormSubmitValues {
   scheduledAt: string
@@ -26,6 +27,8 @@ export function AppointmentForm({
   const {
     register,
     handleSubmit,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<AppointmentFormValues>({
     resolver: zodResolver(appointmentSchema),
@@ -35,6 +38,8 @@ export function AppointmentForm({
       reason: '',
     },
   })
+
+  const { summary } = useApplyServerErrors(setError, clearErrors)
 
   const inputClassName =
     'w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50'
@@ -49,6 +54,14 @@ export function AppointmentForm({
 
   return (
     <form onSubmit={handleSubmit(submitHandler)}>
+      {summary && (
+        <p
+          role="alert"
+          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+        >
+          {summary}
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 p-5 sm:p-6">
         <div>
           <label

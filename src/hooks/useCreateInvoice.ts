@@ -1,7 +1,10 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import toast from 'react-hot-toast'
+import { useNavigate } from 'react-router-dom'
 import { createInvoice } from '../api/invoices.api'
 import { queryKeys } from '../utils/queryKeys'
+import { APP_ROUTES } from '../utils/constants'
+import { showActionToast } from '../utils/actionToast'
+import { useServerErrors } from './serverErrorsStore'
 import type { InvoiceRequest } from '../types/invoice.types'
 
 interface UseCreateInvoiceOptions {
@@ -10,18 +13,19 @@ interface UseCreateInvoiceOptions {
 
 export const useCreateInvoice = ({ onSuccess }: UseCreateInvoiceOptions = {}) => {
   const queryClient = useQueryClient()
+  const navigate = useNavigate()
+  const { report, clear } = useServerErrors()
 
   return useMutation({
     mutationFn: (payload: InvoiceRequest) => createInvoice(payload),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: queryKeys.invoices.all })
-      toast.success('Invoice created successfully')
+      clear()
+      showActionToast('Invoice created successfully', 'View invoices', () => navigate(APP_ROUTES.invoices))
       onSuccess?.()
     },
     onError: (error) => {
-      const message =
-        error instanceof Error ? error.message : 'Failed to create invoice'
-      toast.error(message)
+      report(error, 'Failed to create invoice')
     },
   })
 }

@@ -13,6 +13,8 @@ import { useUpdateAppointmentStatus } from '../../hooks/useUpdateAppointmentStat
 import { useUpdateAppointment } from '../../hooks/useUpdateAppointment'
 import { useOperationDetail } from '../../hooks/useOperationDetail'
 import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { Skeleton, SkeletonRows } from '../../components/common/Skeleton'
+import { ErrorState } from '../../components/common/ErrorState'
 import { Tabs } from '../../components/common/Tabs'
 import { Modal } from '../../components/common/Modal'
 import { ConfirmDialog } from '../../components/common/ConfirmDialog'
@@ -122,17 +124,9 @@ export function PatientDetailPage() {
 
   const deleteNoteMutation = useDeleteNote({ patientId })
 
-  const isLoading =
-    patientQuery.isLoading ||
-    appointmentsQuery.isLoading ||
-    notesQuery.isLoading ||
-    operationsQuery.isLoading
-
-  const hasError =
-    patientQuery.isError ||
-    appointmentsQuery.isError ||
-    notesQuery.isError ||
-    operationsQuery.isError
+  // Only the profile is required to render the page. Other sections fail
+  // independently so one broken widget never blanks the whole record.
+  const isLoading = patientQuery.isLoading
 
   const patient = patientQuery.data
 
@@ -162,18 +156,24 @@ export function PatientDetailPage() {
   }
 
   if (isLoading) {
-    return <LoadingSpinner />
+    return (
+      <div className="space-y-6" role="status" aria-label="Loading patient">
+        <Skeleton className="h-8 w-72" />
+        <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+          <SkeletonRows rows={4} />
+        </div>
+      </div>
+    )
   }
 
-  if (hasError || !patient) {
+  if (patientQuery.isError || !patient) {
     return (
-      <div className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">
-          Failed to load patient details
-        </h2>
-        <p className="mt-2 text-sm text-slate-600">
-          Please try again or go back to the patients list.
-        </p>
+      <div className="p-5">
+        <ErrorState
+          error={patientQuery.error}
+          title="We couldn't load this patient"
+          onRetry={() => void patientQuery.refetch()}
+        />
       </div>
     )
   }
@@ -277,31 +277,67 @@ export function PatientDetailPage() {
 
         {activeTab === 'profile' && <PatientProfileTab patient={patient} />}
 
-        {activeTab === 'appointments' && (
-          <PatientAppointmentsTab
-            appointments={appointments}
-            onSelectAppointment={(appointmentId) =>
-              setSelectedAppointmentId(appointmentId)
-            }
-          />
-        )}
+        {activeTab === 'appointments' &&
+          (appointmentsQuery.isError ? (
+            <div className="p-5">
+              <ErrorState
+                error={appointmentsQuery.error}
+                title="We couldn't load appointments"
+                note="The patient profile and other sections are still available."
+                onRetry={() => void appointmentsQuery.refetch()}
+              />
+            </div>
+          ) : appointmentsQuery.isLoading ? (
+            <LoadingSpinner />
+          ) : (
+            <PatientAppointmentsTab
+              appointments={appointments}
+              onSelectAppointment={(appointmentId) =>
+                setSelectedAppointmentId(appointmentId)
+              }
+            />
+          ))}
 
-        {activeTab === 'notes' && (
-          <PatientNotesTab
-            notes={notes}
-            onEdit={(note) => setEditingNote(note)}
-            onDelete={(note) => setDeletingNote(note)}
-          />
-        )}
+        {activeTab === 'notes' &&
+          (notesQuery.isError ? (
+            <div className="p-5">
+              <ErrorState
+                error={notesQuery.error}
+                title="We couldn't load clinical notes"
+                note="The patient profile and appointments are still available."
+                onRetry={() => void notesQuery.refetch()}
+              />
+            </div>
+          ) : notesQuery.isLoading ? (
+            <LoadingSpinner />
+          ) : (
+            <PatientNotesTab
+              notes={notes}
+              onEdit={(note) => setEditingNote(note)}
+              onDelete={(note) => setDeletingNote(note)}
+            />
+          ))}
 
-        {activeTab === 'operations' && (
-          <PatientOperationsTab
-            operations={operations}
-            onSelectOperation={(operationId) =>
-              setSelectedOperationId(operationId)
-            }
-          />
-        )}
+        {activeTab === 'operations' &&
+          (operationsQuery.isError ? (
+            <div className="p-5">
+              <ErrorState
+                error={operationsQuery.error}
+                title="We couldn't load operations"
+                note="The patient profile and other sections are still available."
+                onRetry={() => void operationsQuery.refetch()}
+              />
+            </div>
+          ) : operationsQuery.isLoading ? (
+            <LoadingSpinner />
+          ) : (
+            <PatientOperationsTab
+              operations={operations}
+              onSelectOperation={(operationId) =>
+                setSelectedOperationId(operationId)
+              }
+            />
+          ))}
       </div>
 
       <Modal
@@ -393,7 +429,7 @@ export function PatientDetailPage() {
       <ConfirmDialog
         isOpen={Boolean(deletingNote)}
         title="Delete Clinical Note"
-        description="This action will permanently remove the selected note. If the note belongs to another doctor, the backend should reject the action and an error toast will appear."
+        description="This note will be permanently removed. If it was created by another doctor, the clinic will block this action and the note will stay in the record."
         confirmLabel="Delete Note"
         isConfirming={deleteNoteMutation.isPending}
         onClose={() => {

@@ -7,6 +7,7 @@ import type { Appointment } from '../../types/appointment.types'
 import type { Operation, OperationRequest } from '../../types/operation.types'
 import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypeOptions } from '../../utils/operationTypes'
+import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 
 const editOperationSchema = operationSchema.extend({
@@ -34,6 +35,8 @@ export function EditOperationForm({
     handleSubmit,
     setValue,
     trigger,
+    setError,
+    clearErrors,
     formState: { errors },
   } = useForm<EditOperationFormValues>({
     resolver: zodResolver(editOperationSchema),
@@ -49,6 +52,8 @@ export function EditOperationForm({
         : '',
     },
   })
+
+  const { summary } = useApplyServerErrors(setError, clearErrors)
 
   const watchOperationType = useWatch({ control, name: 'operationType' })
   const typeOptions = useMemo(
@@ -79,6 +84,14 @@ export function EditOperationForm({
 
   return (
     <form onSubmit={handleSubmit(submitHandler)}>
+      {summary && (
+        <p
+          role="alert"
+          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+        >
+          {summary}
+        </p>
+      )}
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div className="sm:col-span-2">
           <label

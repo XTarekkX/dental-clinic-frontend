@@ -27,7 +27,9 @@ import { useCreateNote } from '../../hooks/useCreateNote'
 import { useCreateOperation } from '../../hooks/useCreateOperation'
 import { Modal } from '../../components/common/Modal'
 import { LoadingSpinner } from '../../components/common/LoadingSpinner'
+import { SkeletonRows } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ErrorState } from '../../components/common/ErrorState'
 import { AppointmentDetailsModal } from '../../components/common/AppointmentDetailsModal'
 import { CalendarAppointmentForm } from '../../components/forms/CalendarAppointmentForm'
 import { EditAppointmentForm } from '../../components/forms/EditAppointmentForm'
@@ -134,7 +136,10 @@ export function AppointmentsPage() {
     },
   })
 
-  const appointments = appointmentsQuery.data ?? []
+  const appointments = useMemo(
+    () => appointmentsQuery.data ?? [],
+    [appointmentsQuery.data],
+  )
 
   const calendarEvents = useMemo<EventInput[]>(() => {
     return appointments.map((appointment) => ({
@@ -281,8 +286,12 @@ export function AppointmentsPage() {
           </div>
 
           {appointmentsQuery.isError && (
-            <div className="mb-4 rounded-2xl border border-red-100 bg-red-50 p-4 text-sm text-red-700">
-              Failed to load appointments.
+            <div className="mb-4">
+              <ErrorState
+                error={appointmentsQuery.error}
+                title="We couldn't load appointments"
+                onRetry={() => void appointmentsQuery.refetch()}
+              />
             </div>
           )}
 
@@ -333,7 +342,9 @@ export function AppointmentsPage() {
           </div>
 
           {appointmentsQuery.isLoading ? (
-            <LoadingSpinner />
+            <div role="status" aria-label="Loading appointments">
+              <SkeletonRows rows={5} />
+            </div>
           ) : sortedAppointments.length === 0 ? (
             <div className="p-5">
               <EmptyState
