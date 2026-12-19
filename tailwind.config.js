@@ -26,11 +26,7 @@ export default {
         sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
         heading: ['"Outfit"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
-      boxShadow: {
-        'glow-teal': '0 10px 30px -10px rgba(0, 155, 134, 0.4)',
-        premium:
-          '0 20px 50px -12px rgba(15, 23, 42, 0.08), 0 4px 16px -2px rgba(0, 155, 134, 0.06)',
-      },
+      boxShadow: {},
     },
   },
   plugins: [],

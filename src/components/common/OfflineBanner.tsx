@@ -45,7 +45,7 @@ export function OfflineBanner() {
   return (
     <div
       role="status"
-      className="mx-auto mb-4 flex max-w-7xl items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
+      className="mx-auto mb-4 flex max-w-7xl items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
     >
       <div className="flex items-center gap-2">
         <WifiOff className="h-4 w-4 shrink-0" />
@@ -60,7 +60,7 @@ export function OfflineBanner() {
         type="button"
         onClick={() => void retry()}
         disabled={isRetrying || isOffline}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-amber-700 disabled:opacity-60"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-amber-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-amber-700 disabled:opacity-60"
       >
         <RefreshCw className={`h-3.5 w-3.5 ${isRetrying ? 'animate-spin' : ''}`} />
         {isRetrying ? 'Retrying...' : 'Retry'}

@@ -10,13 +10,7 @@ import type {
   EventContentArg,
   EventInput,
 } from '@fullcalendar/core'
-import {
-  Plus,
-  CalendarDays,
-  Stethoscope,
-  Clock3,
-  UserRound,
-} from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useCalendarAppointments } from '../../hooks/useCalendarAppointments'
 import { useCreateAppointment } from '../../hooks/useCreateAppointment'
 import { useUpdateAppointmentStatus } from '../../hooks/useUpdateAppointmentStatus'
@@ -52,19 +46,19 @@ function toDateTimeLocal(value: Date) {
 function getStatusPillClass(status: AppointmentStatus) {
   switch (status) {
     case 'OPEN':
-      return 'bg-blue-50 text-blue-700 ring-blue-100'
+      return 'bg-blue-50 text-blue-700'
     case 'CHECKED_IN':
-      return 'bg-amber-50 text-amber-700 ring-amber-100'
+      return 'bg-amber-50 text-amber-700'
     case 'IN_PROGRESS':
-      return 'bg-orange-50 text-orange-700 ring-orange-100'
+      return 'bg-orange-50 text-orange-700'
     case 'COMPLETED':
-      return 'bg-emerald-50 text-emerald-700 ring-emerald-100'
+      return 'bg-emerald-50 text-emerald-700'
     case 'CANCELLED':
-      return 'bg-red-50 text-red-700 ring-red-100'
+      return 'bg-red-50 text-red-700'
     case 'NO_SHOW':
-      return 'bg-slate-100 text-slate-700 ring-slate-200'
+      return 'bg-slate-100 text-slate-700'
     default:
-      return 'bg-slate-100 text-slate-700 ring-slate-200'
+      return 'bg-slate-100 text-slate-700'
   }
 }
 
@@ -230,11 +224,11 @@ export function AppointmentsPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
               Calendar
             </h1>
             <p className="mt-1 text-sm text-slate-500">
-              View and manage all clinic appointments in one place.
+              View and manage clinic appointments.
             </p>
           </div>
 
@@ -244,24 +238,21 @@ export function AppointmentsPage() {
               setSelectedDateTime('')
               setIsCreateOpen(true)
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
-            New Appointment
+            New appointment
           </button>
         </div>
 
-        <section className="rounded-3xl border border-emerald-100 bg-white p-4 shadow-sm sm:p-5">
-          <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <section className="rounded-lg border border-slate-200 bg-white p-4 sm:p-5">
+          <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">
-                Appointment Calendar
+              <h2 className="text-base font-medium text-slate-900">
+                Appointment calendar
               </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Showing appointments for{' '}
-                <span className="font-semibold text-slate-700">
-                  {visibleTitle}
-                </span>
+              <p className="mt-0.5 text-sm text-slate-500">
+                {visibleTitle}
               </p>
             </div>
 
@@ -273,10 +264,10 @@ export function AppointmentsPage() {
               ).map(([status, color]) => (
                 <div
                   key={status}
-                  className="inline-flex items-center gap-2 rounded-xl bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700"
+                  className="inline-flex items-center gap-1.5 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600"
                 >
                   <span
-                    className="inline-block h-3 w-3 rounded-full"
+                    className="inline-block h-2.5 w-2.5 rounded-full"
                     style={{ backgroundColor: color }}
                   />
                   {status.replace('_', ' ')}
@@ -295,7 +286,7 @@ export function AppointmentsPage() {
             </div>
           )}
 
-          <div className="overflow-hidden rounded-2xl border border-emerald-100">
+          <div className="overflow-hidden rounded-lg border border-slate-200">
             <FullCalendar
               plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin]}
               initialView="dayGridMonth"
@@ -318,27 +309,17 @@ export function AppointmentsPage() {
           </div>
 
           {appointmentsQuery.isFetching && (
-            <div className="mt-3 text-xs font-medium text-emerald-700">
+            <div className="mt-3 text-xs text-slate-500">
               Updating calendar...
             </div>
           )}
         </section>
 
-        <section className="rounded-3xl border border-emerald-100 bg-white shadow-sm">
-          <div className="border-b border-emerald-100 px-5 py-5">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                <CalendarDays className="h-5 w-5" />
-              </div>
-              <div>
-                <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                  All Appointments This Month
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  This section updates with the calendar range you are viewing.
-                </p>
-              </div>
-            </div>
+        <section className="rounded-lg border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 px-5 py-4">
+            <h2 className="text-base font-medium text-slate-900">
+              All appointments this month
+            </h2>
           </div>
 
           {appointmentsQuery.isLoading ? (
@@ -353,23 +334,23 @@ export function AppointmentsPage() {
               />
             </div>
           ) : (
-            <div className="divide-y divide-emerald-100">
+            <div className="divide-y divide-slate-100">
               {sortedAppointments.map((appointment) => (
                 <button
                   key={appointment.id}
                   type="button"
                   onClick={() => setSelectedAppointmentId(appointment.id)}
-                  className="flex w-full flex-col gap-4 px-5 py-5 text-left transition hover:bg-emerald-50/40 lg:flex-row lg:items-center lg:justify-between"
+                  className="flex w-full flex-col gap-3 px-5 py-4 text-left transition hover:bg-slate-50 lg:flex-row lg:items-center lg:justify-between"
                 >
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                      <h3 className="truncate text-base font-semibold text-slate-900">
+                      <h3 className="truncate text-sm font-medium text-slate-900">
                         {appointment.patientFullName}
                       </h3>
 
                       <span
                         className={[
-                          'inline-flex w-fit items-center rounded-xl px-3 py-1 text-xs font-semibold ring-1',
+                          'inline-flex w-fit items-center rounded-md px-2 py-0.5 text-xs font-medium',
                           getStatusPillClass(appointment.status),
                         ].join(' ')}
                       >
@@ -377,26 +358,17 @@ export function AppointmentsPage() {
                       </span>
                     </div>
 
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-1 text-sm text-slate-500">
                       {appointment.reason}
                     </p>
 
-                    <div className="mt-3 flex flex-col gap-2 text-sm text-slate-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-                      <span className="inline-flex items-center gap-2">
-                        <Clock3 className="h-4 w-4 text-emerald-600" />
+                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
+                      <span>
                         {formatDate(appointment.scheduledAt)} at{' '}
                         {formatTime(appointment.scheduledAt)}
                       </span>
-
-                      <span className="inline-flex items-center gap-2">
-                        <Stethoscope className="h-4 w-4 text-emerald-600" />
-                        {appointment.doctorFullName}
-                      </span>
-
-                      <span className="inline-flex items-center gap-2">
-                        <UserRound className="h-4 w-4 text-emerald-600" />
-                        {appointment.durationMinutes} mins
-                      </span>
+                      <span>{appointment.doctorFullName}</span>
+                      <span>{appointment.durationMinutes} mins</span>
                     </div>
                   </div>
                 </button>
@@ -408,7 +380,7 @@ export function AppointmentsPage() {
 
       <Modal
         isOpen={isCreateOpen}
-        title="Create Appointment"
+        title="Create appointment"
         onClose={() => {
           if (!createAppointmentMutation.isPending) {
             setIsCreateOpen(false)
@@ -460,7 +432,7 @@ export function AppointmentsPage() {
 
       <Modal
         isOpen={isEditOpen && Boolean(appointmentDetailQuery.data)}
-        title="Edit Appointment"
+        title="Edit appointment"
         onClose={() => {
           if (!updateAppointmentMutation.isPending) {
             setIsEditOpen(false)
@@ -494,7 +466,7 @@ export function AppointmentsPage() {
           selectedAppointmentId !== null &&
           Boolean(appointmentDetailQuery.data)
         }
-        title="Add Appointment Note"
+        title="Add appointment note"
         onClose={() => {
           if (!createNoteMutation.isPending) {
             setIsCreateAppointmentNoteOpen(false)
@@ -521,7 +493,7 @@ export function AppointmentsPage() {
           selectedAppointmentId !== null &&
           Boolean(appointmentDetailQuery.data)
         }
-        title="Add Appointment Operation / Treatment"
+        title="Add appointment operation"
         onClose={() => {
           if (!createOperationMutation.isPending) {
             setIsCreateAppointmentOperationOpen(false)

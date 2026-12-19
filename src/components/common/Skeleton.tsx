@@ -6,7 +6,7 @@ export function Skeleton({ className = '' }: SkeletonProps) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-xl bg-slate-200/80 ${className}`}
+      className={`animate-pulse rounded bg-slate-200 ${className}`}
     />
   )
 }
@@ -17,11 +17,11 @@ export function SkeletonCards({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm"
+          className="rounded-lg border border-slate-200 bg-white p-5"
         >
           <Skeleton className="h-3 w-24" />
-          <Skeleton className="mt-5 h-8 w-16" />
-          <Skeleton className="mt-4 h-3 w-32" />
+          <Skeleton className="mt-3 h-7 w-16" />
+          <Skeleton className="mt-2 h-3 w-32" />
         </div>
       ))}
     </div>
@@ -30,7 +30,7 @@ export function SkeletonCards({ count = 4 }: { count?: number }) {
 
 export function SkeletonRows({ rows = 5 }: { rows?: number }) {
   return (
-    <div className="divide-y divide-emerald-100" aria-hidden="true">
+    <div className="divide-y divide-slate-100" aria-hidden="true">
       {Array.from({ length: rows }, (_, index) => (
         <div
           key={index}
@@ -40,7 +40,7 @@ export function SkeletonRows({ rows = 5 }: { rows?: number }) {
             <Skeleton className="h-4 w-1/3" />
             <Skeleton className="h-3 w-1/2" />
           </div>
-          <Skeleton className="h-8 w-16 rounded-2xl" />
+          <Skeleton className="h-7 w-16 rounded-md" />
         </div>
       ))}
     </div>
@@ -53,10 +53,10 @@ export function SkeletonPanels({ count = 2 }: { count?: number }) {
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm"
+          className="rounded-lg border border-slate-200 bg-white p-5"
         >
           <Skeleton className="h-4 w-40" />
-          <Skeleton className="mt-5 h-[220px] w-full rounded-2xl" />
+          <Skeleton className="mt-4 h-[220px] w-full rounded" />
         </div>
       ))}
     </div>

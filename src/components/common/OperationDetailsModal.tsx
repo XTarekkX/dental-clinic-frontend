@@ -1,13 +1,5 @@
 import { useMemo, useState } from 'react'
-import {
-  CalendarDays,
-  Clock3,
-  Edit3,
-  Stethoscope,
-  Trash2,
-  UserRound,
-  Wrench,
-} from 'lucide-react'
+import { Edit3, Trash2 } from 'lucide-react'
 import type { Appointment } from '../../types/appointment.types'
 import type {
   Operation,
@@ -38,9 +30,9 @@ interface OperationDetailsModalProps {
 }
 
 const statusClassMap: Record<OperationStatus, string> = {
-  PLANNED: 'bg-blue-50 text-blue-700 ring-blue-100',
-  IN_PROGRESS: 'bg-orange-50 text-orange-700 ring-orange-100',
-  COMPLETED: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+  PLANNED: 'bg-blue-50 text-blue-700',
+  IN_PROGRESS: 'bg-orange-50 text-orange-700',
+  COMPLETED: 'bg-emerald-50 text-emerald-700',
 }
 
 export function OperationDetailsModal({
@@ -111,7 +103,7 @@ export function OperationDetailsModal({
     <>
       <Modal
         isOpen={isOpen}
-        title={isEditing ? 'Edit Operation' : 'Operation Details'}
+        title={isEditing ? 'Edit operation' : 'Operation details'}
         onClose={handleClose}
       >
         {isLoading ? (
@@ -120,8 +112,8 @@ export function OperationDetailsModal({
           </div>
         ) : !operation ? (
           <div className="p-6">
-            <div className="rounded-3xl border border-red-100 bg-red-50 p-5">
-              <h3 className="text-sm font-semibold text-red-700">
+            <div className="rounded-lg border border-red-200 bg-red-50 p-5">
+              <h3 className="text-sm font-medium text-red-700">
                 Operation not found
               </h3>
               <p className="mt-1 text-sm text-red-600">
@@ -143,26 +135,20 @@ export function OperationDetailsModal({
           />
         ) : (
           <div className="space-y-5 p-5 sm:p-6">
-            <section className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 to-white p-5">
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-emerald-600 shadow-sm ring-1 ring-emerald-100">
-                    <Wrench className="h-5 w-5" />
-                  </div>
-
-                  <div>
-                    <h3 className="text-lg font-semibold text-slate-900">
-                      {operation.operationType}
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-slate-600">
-                      {operation.dentalProblem || 'No dental problem recorded'}
-                    </p>
-                  </div>
+            <section className="rounded-lg border border-slate-200 bg-white p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 className="text-lg font-medium text-slate-900">
+                    {operation.operationType}
+                  </h3>
+                  <p className="mt-1 text-sm leading-6 text-slate-600">
+                    {operation.dentalProblem || 'No dental problem recorded'}
+                  </p>
                 </div>
 
                 <span
                   className={[
-                    'inline-flex w-fit rounded-xl px-3 py-1 text-xs font-semibold ring-1',
+                    'inline-flex w-fit rounded-md px-2 py-0.5 text-xs font-medium',
                     statusClassMap[operation.status],
                   ].join(' ')}
                 >
@@ -170,81 +156,64 @@ export function OperationDetailsModal({
                 </span>
               </div>
 
-              <p className="mt-4 text-sm leading-6 text-slate-500">
+              <p className="mt-3 text-sm leading-6 text-slate-500">
                 {operationStatusDescriptions[operation.status]}
               </p>
             </section>
 
             <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4">
-                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <UserRound className="h-4 w-4 text-emerald-600" />
-                  Doctor
-                </div>
-                <p className="text-sm text-slate-600">
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <p className="text-xs text-slate-500">Doctor</p>
+                <p className="mt-1 text-sm text-slate-900">
                   {operation.doctorFullName}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4">
-                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <Wrench className="h-4 w-4 text-emerald-600" />
-                  Tooth
-                </div>
-                <p className="text-sm text-slate-600">
-                  {operation.toothNumber || '-'}
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <p className="text-xs text-slate-500">Tooth</p>
+                <p className="mt-1 text-sm text-slate-900">
+                  {operation.toothNumber || '—'}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4">
-                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <Clock3 className="h-4 w-4 text-emerald-600" />
-                  Created
-                </div>
-                <p className="text-sm text-slate-600">
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <p className="text-xs text-slate-500">Created</p>
+                <p className="mt-1 text-sm text-slate-900">
                   {formatDateTime(operation.createdAt)}
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-emerald-100 bg-white p-4">
-                <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                  <CalendarDays className="h-4 w-4 text-emerald-600" />
-                  Linked Appointment
-                </div>
+              <div className="rounded-lg border border-slate-200 bg-white p-4">
+                <p className="text-xs text-slate-500">Linked appointment</p>
                 {linkedAppointment ? (
-                  <p className="text-sm leading-6 text-slate-600">
+                  <p className="mt-1 text-sm leading-6 text-slate-900">
                     #{linkedAppointment.id} —{' '}
                     {formatDateTime(linkedAppointment.scheduledAt)}
                     <br />
                     {linkedAppointment.reason}
                   </p>
                 ) : operation.appointmentId ? (
-                  <p className="text-sm text-slate-600">
+                  <p className="mt-1 text-sm text-slate-900">
                     Appointment #{operation.appointmentId}
                   </p>
                 ) : (
-                  <p className="text-sm text-slate-500">
-                    No appointment linked yet
+                  <p className="mt-1 text-sm text-slate-500">
+                    No appointment linked
                   </p>
                 )}
               </div>
             </section>
 
-            <section className="rounded-3xl border border-emerald-100 bg-white p-5">
-              <div className="mb-2 flex items-center gap-2 font-semibold text-slate-900">
-                <Stethoscope className="h-4 w-4 text-emerald-600" />
-                Treatment Plan
-              </div>
-              <p className="text-sm leading-7 text-slate-700">
+            <section className="rounded-lg border border-slate-200 bg-white p-5">
+              <p className="text-sm font-medium text-slate-900">Treatment plan</p>
+              <p className="mt-1 text-sm leading-6 text-slate-700">
                 {operation.treatmentPlan || 'No treatment plan recorded'}
               </p>
 
               {operation.notes && (
                 <>
-                  <div className="mb-2 mt-5 font-semibold text-slate-900">
-                    Notes
-                  </div>
-                  <p className="text-sm leading-7 text-slate-700">
+                  <p className="mt-4 text-sm font-medium text-slate-900">Notes</p>
+                  <p className="mt-1 text-sm leading-6 text-slate-700">
                     {operation.notes}
                   </p>
                 </>
@@ -253,9 +222,9 @@ export function OperationDetailsModal({
 
             {canManageOperation && (
               <>
-                <section className="rounded-3xl border border-emerald-100 bg-slate-50 p-5">
-                  <h4 className="text-sm font-semibold text-slate-900">
-                    Status Actions
+                <section className="rounded-lg border border-slate-200 bg-slate-50 p-5">
+                  <h4 className="text-sm font-medium text-slate-900">
+                    Status actions
                   </h4>
 
                   {nextStatuses.length === 0 ? (
@@ -264,7 +233,7 @@ export function OperationDetailsModal({
                       available.
                     </p>
                   ) : (
-                    <div className="mt-4 flex flex-wrap gap-3">
+                    <div className="mt-3 flex flex-wrap gap-2">
                       {nextStatuses.map((status) => (
                         <button
                           key={status}
@@ -276,7 +245,7 @@ export function OperationDetailsModal({
                               status,
                             })
                           }}
-                          className="inline-flex items-center justify-center rounded-2xl bg-white px-4 py-2.5 text-sm font-semibold text-emerald-700 shadow-sm ring-1 ring-emerald-100 transition hover:bg-emerald-50 disabled:cursor-not-allowed disabled:opacity-70"
+                          className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
                         >
                           Mark as {operationStatusLabels[status]}
                         </button>
@@ -285,11 +254,11 @@ export function OperationDetailsModal({
                   )}
                 </section>
 
-                <div className="flex flex-col gap-3 border-t border-emerald-100 pt-5 sm:flex-row sm:justify-end">
+                <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
                   <button
                     type="button"
                     onClick={() => setIsDeleteOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-red-50 px-5 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100 transition hover:bg-red-100"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
                   >
                     <Trash2 className="h-4 w-4" />
                     Delete
@@ -298,10 +267,10 @@ export function OperationDetailsModal({
                   <button
                     type="button"
                     onClick={() => setIsEditing(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
                   >
                     <Edit3 className="h-4 w-4" />
-                    Edit Operation
+                    Edit operation
                   </button>
                 </div>
               </>
@@ -312,7 +281,7 @@ export function OperationDetailsModal({
 
       <ConfirmDialog
         isOpen={canManageOperation && isDeleteOpen}
-        title="Delete Operation"
+        title="Delete operation"
         description="This operation will be permanently removed from the patient record. This cannot be undone."
         confirmLabel="Delete Operation"
         isConfirming={deleteOperationMutation.isPending}

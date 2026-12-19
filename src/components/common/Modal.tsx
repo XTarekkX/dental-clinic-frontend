@@ -145,12 +145,12 @@ export function Modal({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-[101] w-full max-w-4xl overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl outline-none"
+        className="relative z-[101] w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-xl outline-none"
       >
-        <div className="flex items-center justify-between border-b border-emerald-100 px-5 py-4 sm:px-6">
+        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
           <h2
             id={titleId}
-            className="text-lg font-semibold text-slate-900 sm:text-xl"
+            className="text-base font-medium text-slate-900"
           >
             {title}
           </h2>
@@ -159,9 +159,9 @@ export function Modal({
             type="button"
             aria-label="Close dialog"
             onClick={requestClose}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-900"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 

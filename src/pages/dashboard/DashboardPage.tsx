@@ -1,11 +1,3 @@
-import {
-  CalendarDays,
-  Users,
-  Wallet,
-  Activity,
-  Clock3,
-  UserRoundPlus,
-} from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useDashboard } from '../../hooks/useDashboard'
 import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
@@ -52,27 +44,23 @@ export function DashboardPage() {
 
   const statCards = [
     {
-      title: "Today's Appointments",
+      title: "Today's appointments",
       value: data.todayTotal,
-      icon: CalendarDays,
       hint: `${data.todayOpen} open`,
     },
     {
-      title: "Today's Patients",
+      title: 'Active patients',
       value: data.totalActivePatients,
-      icon: Users,
       hint: `${data.totalAppointmentsAllTime} all-time appointments`,
     },
     {
-      title: "Today's Revenue",
+      title: "Today's revenue",
       value: formatCurrency(data.todayRevenue),
-      icon: Wallet,
       hint: `${data.todayCompleted} completed today`,
     },
     {
-      title: 'In Progress',
+      title: 'In progress',
       value: data.todayInProgress,
-      icon: Activity,
       hint: `${data.todayCheckedIn} checked in`,
     },
   ]
@@ -87,56 +75,38 @@ export function DashboardPage() {
         />
       </div>
 
+      {/* Stats */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
-        {statCards.map((card) => {
-          const Icon = card.icon
-
-          return (
-            <article
-              key={card.title}
-              className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-4">
-                <div className="min-w-0">
-                  <p className="text-sm font-medium text-slate-500">
-                    {card.title}
-                  </p>
-                  <p className="mt-4 truncate text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-                    {card.value}
-                  </p>
-                  <p className="mt-2 text-xs text-slate-500">{card.hint}</p>
-                </div>
-
-                <div className="rounded-2xl bg-emerald-50 p-3 text-emerald-600">
-                  <Icon className="h-5 w-5" />
-                </div>
-              </div>
-            </article>
-          )
-        })}
+        {statCards.map((card) => (
+          <article
+            key={card.title}
+            className="rounded-lg border border-slate-200 bg-white p-5"
+          >
+            <p className="text-sm text-slate-500">{card.title}</p>
+            <p className="mt-2 text-2xl font-semibold text-slate-900">
+              {card.value}
+            </p>
+            <p className="mt-1 text-xs text-slate-400">{card.hint}</p>
+          </article>
+        ))}
       </section>
 
+      {/* Panels */}
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
-        <div className="rounded-3xl border border-emerald-100 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-emerald-100 px-5 py-5">
-            <div>
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                Upcoming Appointments
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Your clinic’s next scheduled patient visits.
-              </p>
-            </div>
-
+        <div className="rounded-lg border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+            <h2 className="text-base font-semibold text-slate-900">
+              Upcoming appointments
+            </h2>
             <Link
               to={APP_ROUTES.appointments}
-              className="hidden rounded-2xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 sm:inline-flex"
+              className="text-sm font-medium text-emerald-600 hover:text-emerald-700"
             >
               View all
             </Link>
           </div>
 
-          <div className="divide-y divide-emerald-100">
+          <div className="divide-y divide-slate-100">
             {data.upcomingAppointments.length === 0 ? (
               <div className="p-5">
                 <EmptyState
@@ -150,33 +120,26 @@ export function DashboardPage() {
               data.upcomingAppointments.map((appointment) => (
                 <article
                   key={appointment.id}
-                  className="flex flex-col gap-4 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
                 >
-                  <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                      <Clock3 className="h-5 w-5" />
-                    </div>
-
-                    <div className="min-w-0">
-                      <h3 className="truncate text-base font-semibold text-slate-900">
-                        {appointment.patientFullName}
-                      </h3>
-                      <p className="truncate text-sm text-slate-500">
-                        {appointment.reason}
-                      </p>
-                    </div>
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-medium text-slate-900">
+                      {appointment.patientFullName}
+                    </h3>
+                    <p className="truncate text-sm text-slate-500">
+                      {appointment.reason}
+                    </p>
                   </div>
 
-                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-                    <div className="text-left sm:text-right">
-                      <p className="text-sm font-medium text-slate-900">
+                  <div className="flex items-center gap-4">
+                    <div className="text-right">
+                      <p className="text-sm text-slate-700">
                         {formatDate(appointment.scheduledAt)}
                       </p>
                       <p className="text-sm text-slate-500">
                         {formatTime(appointment.scheduledAt)}
                       </p>
                     </div>
-
                     <StatusBadge status={appointment.status} />
                   </div>
                 </article>
@@ -185,26 +148,20 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-3xl border border-emerald-100 bg-white shadow-sm">
-          <div className="flex items-center justify-between border-b border-emerald-100 px-5 py-5">
-            <div>
-              <h2 className="text-xl font-semibold tracking-tight text-slate-900">
-                Recent Patients
-              </h2>
-              <p className="mt-1 text-sm text-slate-500">
-                Newly added patient records.
-              </p>
-            </div>
-
+        <div className="rounded-lg border border-slate-200 bg-white">
+          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+            <h2 className="text-base font-semibold text-slate-900">
+              Recent patients
+            </h2>
             <Link
               to={APP_ROUTES.patients}
-              className="hidden rounded-2xl bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-100 sm:inline-flex"
+              className="text-sm font-medium text-emerald-600 hover:text-emerald-700"
             >
-              Open patients
+              View all
             </Link>
           </div>
 
-          <div className="divide-y divide-emerald-100">
+          <div className="divide-y divide-slate-100">
             {data.recentPatients.length === 0 ? (
               <div className="p-5">
                 <EmptyState
@@ -218,20 +175,16 @@ export function DashboardPage() {
               data.recentPatients.map((patient) => (
                 <article
                   key={patient.id}
-                  className="flex items-start gap-4 px-5 py-4"
+                  className="px-5 py-4"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                    <UserRoundPlus className="h-5 w-5" />
-                  </div>
-
                   <div className="min-w-0">
-                    <h3 className="truncate text-base font-semibold text-slate-900">
+                    <h3 className="truncate text-sm font-medium text-slate-900">
                       {patient.firstName} {patient.lastName}
                     </h3>
                     <p className="truncate text-sm text-slate-500">
                       {patient.phone || patient.email || 'No contact info'}
                     </p>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-0.5 text-xs text-slate-400">
                       Added {formatDate(patient.createdAt)}
                     </p>
                   </div>

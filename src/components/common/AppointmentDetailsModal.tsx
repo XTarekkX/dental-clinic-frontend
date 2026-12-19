@@ -1,12 +1,5 @@
 import { useMemo, useState } from 'react'
-import {
-  CalendarDays,
-  Clock3,
-  Stethoscope,
-  UserRound,
-  FileText,
-  Pencil,
-} from 'lucide-react'
+import { Pencil } from 'lucide-react'
 import { Modal } from './Modal'
 import { LoadingSpinner } from './LoadingSpinner'
 import { StatusBadge } from './StatusBadge'
@@ -47,22 +40,15 @@ interface AppointmentDetailsModalProps {
 type AppointmentModalTab = 'details' | 'notes' | 'operations'
 
 const Field = ({
-  icon,
   label,
   value,
 }: {
-  icon: React.ReactNode
   label: string
   value: string | number | null | undefined
 }) => (
-  <div className="rounded-2xl border border-emerald-100 bg-white p-4">
-    <div className="flex items-center gap-2 text-slate-500">
-      {icon}
-      <span className="text-xs font-semibold uppercase tracking-[0.14em]">
-        {label}
-      </span>
-    </div>
-    <p className="mt-2 text-sm font-medium text-slate-900">{value || '-'}</p>
+  <div>
+    <p className="text-xs text-slate-500">{label}</p>
+    <p className="mt-0.5 text-sm text-slate-900">{value || '—'}</p>
   </div>
 )
 
@@ -130,7 +116,7 @@ export function AppointmentDetailsModal({
     : false
 
   return (
-    <Modal isOpen={isOpen} title="Appointment Details" onClose={onClose}>
+    <Modal isOpen={isOpen} title="Appointment details" onClose={onClose}>
       {isLoading ? (
         <LoadingSpinner />
       ) : !appointment ? (
@@ -141,7 +127,7 @@ export function AppointmentDetailsModal({
         <div className="space-y-6 p-5 sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h3 className="text-xl font-semibold text-slate-900">
+              <h3 className="text-lg font-medium text-slate-900">
                 {appointment.patientFullName}
               </h3>
               <p className="mt-1 text-sm text-slate-500">
@@ -155,7 +141,7 @@ export function AppointmentDetailsModal({
                 <button
                   type="button"
                   onClick={onEdit}
-                  className="inline-flex items-center gap-2 rounded-2xl border border-emerald-100 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700"
+                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
                 >
                   <Pencil className="h-4 w-4" />
                   Edit
@@ -177,34 +163,28 @@ export function AppointmentDetailsModal({
 
           {activeTab === 'details' && (
             <div className="space-y-6">
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-x-8 gap-y-4 md:grid-cols-2">
                 <Field
-                  icon={<UserRound className="h-4 w-4" />}
                   label="Patient"
                   value={appointment.patientFullName}
                 />
                 <Field
-                  icon={<Stethoscope className="h-4 w-4" />}
                   label="Doctor"
                   value={appointment.doctorFullName}
                 />
                 <Field
-                  icon={<CalendarDays className="h-4 w-4" />}
                   label="Date"
                   value={formatDate(appointment.scheduledAt)}
                 />
                 <Field
-                  icon={<Clock3 className="h-4 w-4" />}
                   label="Time"
                   value={formatTime(appointment.scheduledAt)}
                 />
                 <Field
-                  icon={<Clock3 className="h-4 w-4" />}
                   label="Duration"
                   value={`${appointment.durationMinutes} minutes`}
                 />
                 <Field
-                  icon={<FileText className="h-4 w-4" />}
                   label="Reason"
                   value={appointment.reason}
                 />
@@ -212,17 +192,17 @@ export function AppointmentDetailsModal({
 
               {canManageAppointment && nextStatuses.length > 0 && (
                 <div>
-                  <h4 className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-slate-500">
-                    Next Actions
+                  <h4 className="mb-3 text-sm font-medium text-slate-500">
+                    Next actions
                   </h4>
-                  <div className="flex flex-wrap gap-3">
+                  <div className="flex flex-wrap gap-2">
                     {nextStatuses.map((status) => (
                       <button
                         key={status}
                         type="button"
                         disabled={isSubmitting}
                         onClick={() => onChangeStatus(status)}
-                        className="rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:from-emerald-700 hover:to-emerald-600 disabled:cursor-not-allowed disabled:opacity-70"
+                        className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
                       >
                         {formatAppointmentStatusLabel(status)}
                       </button>
@@ -232,8 +212,8 @@ export function AppointmentDetailsModal({
               )}
 
               {canManageAppointment && nextStatuses.length === 0 && (
-                <div className="rounded-2xl bg-slate-50 p-4 text-sm text-slate-600">
-                  This appointment is in a terminal state and no further status transitions are available.
+                <div className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600">
+                  This appointment is in a terminal state. No further status changes are available.
                 </div>
               )}
             </div>

@@ -22,7 +22,7 @@ interface InvoiceFormProps {
 }
 
 const inputClassName =
-  'w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50'
+  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
 export function InvoiceForm({
   patients,
@@ -103,7 +103,7 @@ export function InvoiceForm({
       {summary && (
         <p
           role="alert"
-          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+          className="mx-5 mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
         >
           {summary}
         </p>
@@ -142,7 +142,7 @@ export function InvoiceForm({
         <div>
           <label
             htmlFor="appointmentId"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Appointment
           </label>
@@ -184,7 +184,7 @@ export function InvoiceForm({
         <div>
           <label
             htmlFor="dueDate"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Due Date
           </label>
@@ -205,10 +205,10 @@ export function InvoiceForm({
             <button
               type="button"
               onClick={() => append({ description: '', quantity: 1, unitPrice: 0 })}
-              className="inline-flex items-center gap-2 rounded-xl border border-emerald-100 bg-white px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
             >
               <Plus className="h-4 w-4" />
-              Add Item
+              Add item
             </button>
           </div>
 
@@ -216,7 +216,7 @@ export function InvoiceForm({
             {fields.map((field, index) => (
               <div
                 key={field.id}
-                className="grid grid-cols-1 gap-3 rounded-2xl border border-emerald-100 bg-slate-50/50 p-3 sm:grid-cols-[1fr_96px_140px_44px]"
+                className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-slate-50/50 p-3 sm:grid-cols-[1fr_96px_140px_44px]"
               >
                 <div>
                   <Controller
@@ -285,7 +285,7 @@ export function InvoiceForm({
                   aria-label="Remove line item"
                   onClick={() => remove(index)}
                   disabled={fields.length === 1}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
@@ -300,7 +300,7 @@ export function InvoiceForm({
         <div>
           <label
             htmlFor="discount"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Discount
           </label>
@@ -320,7 +320,7 @@ export function InvoiceForm({
         <div>
           <label
             htmlFor="tax"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Tax
           </label>
@@ -340,7 +340,7 @@ export function InvoiceForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="notes"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Notes
           </label>
@@ -357,9 +357,9 @@ export function InvoiceForm({
         </div>
 
         <div className="sm:col-span-2">
-          <div className="grid grid-cols-1 gap-3 rounded-2xl border border-emerald-100 bg-emerald-50/60 p-4 text-sm sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-emerald-50/60 p-4 text-sm sm:grid-cols-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <p className="text-xs font-semibold text-slate-500">
                 Subtotal
               </p>
               <p className="mt-1 font-semibold text-slate-900">
@@ -367,7 +367,7 @@ export function InvoiceForm({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <p className="text-xs font-semibold text-slate-500">
                 Adjustments
               </p>
               <p className="mt-1 font-semibold text-slate-900">
@@ -375,7 +375,7 @@ export function InvoiceForm({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <p className="text-xs font-semibold text-slate-500">
                 Net Amount
               </p>
               <p className="mt-1 font-semibold text-emerald-700">
@@ -386,13 +386,13 @@ export function InvoiceForm({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-emerald-100 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+      <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {isSubmitting ? 'Saving...' : invoice ? 'Update Invoice' : 'Create Invoice'}
+          {isSubmitting ? 'Saving...' : invoice ? 'Update invoice' : 'Create invoice'}
         </button>
       </div>
     </form>
