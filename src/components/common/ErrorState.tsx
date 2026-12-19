@@ -41,23 +41,23 @@ export function ErrorState({
   }
 
   return (
-    <div className="rounded-2xl border border-red-100 bg-red-50/40 p-6 text-center">
-      <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-red-500 shadow-sm">
-        <AlertTriangle className="h-6 w-6" />
+    <div className="rounded-lg border border-red-200 bg-red-50 p-6 text-center">
+      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center text-red-500">
+        <AlertTriangle className="h-5 w-5" />
       </div>
 
-      <h3 className="text-base font-semibold text-slate-900">{title}</h3>
-      <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
+      <h3 className="text-sm font-medium text-slate-900">{title}</h3>
+      <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
         {appError.message}
       </p>
 
       {(onRetry || action?.to) && (
-        <div className="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
           {onRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
             >
               <RefreshCw className="h-4 w-4" />
               Try again
@@ -67,7 +67,7 @@ export function ErrorState({
           {action?.to && (
             <Link
               to={action.to}
-              className="inline-flex items-center rounded-2xl border border-emerald-200 bg-white px-5 py-2.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-50"
+              className="inline-flex items-center rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
             >
               {action.label}
             </Link>
@@ -76,24 +76,24 @@ export function ErrorState({
       )}
 
       {noteText && (
-        <p className="mx-auto mt-4 max-w-md text-xs text-slate-500">
+        <p className="mx-auto mt-3 max-w-md text-xs text-slate-500">
           {noteText}
         </p>
       )}
 
-      <details className="mx-auto mt-5 max-w-md text-left">
-        <summary className="cursor-pointer text-xs font-medium text-slate-500 hover:text-slate-700">
+      <details className="mx-auto mt-4 max-w-md text-left">
+        <summary className="cursor-pointer text-xs text-slate-500 hover:text-slate-700">
           Technical details
         </summary>
 
-        <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
+        <div className="mt-2 rounded-md border border-slate-200 bg-white p-3">
           <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-600">
             {details}
           </pre>
           <button
             type="button"
             onClick={copyDetails}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+            className="mt-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5" />

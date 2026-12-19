@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, UserRound, Plus } from 'lucide-react'
+import { ArrowLeft, Plus } from 'lucide-react'
 import { usePatientDetail } from '../../hooks/usePatientDetail'
 import { usePatientOperations } from '../../hooks/usePatientOperations'
 import { useCreateOperation } from '../../hooks/useCreateOperation'
@@ -144,11 +144,11 @@ export function PatientDetailPage() {
 
   if (!Number.isFinite(patientId)) {
     return (
-      <div className="rounded-3xl border border-red-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-slate-900">
+      <div className="rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-medium text-slate-900">
           Invalid patient
         </h2>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-1 text-sm text-slate-600">
           The patient ID in the route is not valid.
         </p>
       </div>
@@ -159,7 +159,7 @@ export function PatientDetailPage() {
     return (
       <div className="space-y-6" role="status" aria-label="Loading patient">
         <Skeleton className="h-8 w-72" />
-        <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
           <SkeletonRows rows={4} />
         </div>
       </div>
@@ -184,43 +184,33 @@ export function PatientDetailPage() {
         <div className="flex flex-col gap-4">
           <Link
             to={APP_ROUTES.patients}
-            className="inline-flex w-fit items-center gap-2 rounded-2xl bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-emerald-100 transition hover:bg-emerald-50 hover:text-emerald-700"
+            className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
           >
             <ArrowLeft className="h-4 w-4" />
-            Back to Patients
+            Back to patients
           </Link>
 
-          <section className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
+          <section className="rounded-lg border border-slate-200 bg-white p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex items-center gap-4">
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                  <UserRound className="h-6 w-6" />
-                </div>
-
-                <div>
-                  <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                    {formatFullName(patient.firstName, patient.lastName)}
-                  </h1>
-                  <p className="mt-1 text-sm text-slate-500">
-                    Patient ID #{patient.id}
-                  </p>
-                </div>
+              <div>
+                <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+                  {formatFullName(patient.firstName, patient.lastName)}
+                </h1>
+                <p className="mt-1 text-sm text-slate-500">
+                  Patient ID #{patient.id}
+                </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap">
-                <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                  <span className="font-semibold">{appointments.length}</span>{' '}
-                  Appointments
-                </div>
-
-                <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                  <span className="font-semibold">{notes.length}</span> Notes
-                </div>
-
-                <div className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-                  <span className="font-semibold">{operations.length}</span>{' '}
-                  Operations
-                </div>
+              <div className="flex flex-wrap gap-4 text-sm text-slate-600">
+                <span>
+                  <span className="font-medium text-slate-900">{appointments.length}</span> appointments
+                </span>
+                <span>
+                  <span className="font-medium text-slate-900">{notes.length}</span> notes
+                </span>
+                <span>
+                  <span className="font-medium text-slate-900">{operations.length}</span> operations
+                </span>
               </div>
             </div>
           </section>
@@ -243,10 +233,10 @@ export function PatientDetailPage() {
                 <button
                   type="button"
                   onClick={() => setIsCreateAppointmentOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
                 >
                   <Plus className="h-4 w-4" />
-                  New Appointment
+                  New appointment
                 </button>
               )}
 
@@ -254,10 +244,10 @@ export function PatientDetailPage() {
                 <button
                   type="button"
                   onClick={() => setIsCreateNoteOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
                 >
                   <Plus className="h-4 w-4" />
-                  New Note
+                  New note
                 </button>
               )}
 
@@ -265,10 +255,10 @@ export function PatientDetailPage() {
                 <button
                   type="button"
                   onClick={() => setIsCreateOperationOpen(true)}
-                  className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
                 >
                   <Plus className="h-4 w-4" />
-                  New Operation
+                  New operation
                 </button>
               )}
             </div>
@@ -342,7 +332,7 @@ export function PatientDetailPage() {
 
       <Modal
         isOpen={isCreateAppointmentOpen}
-        title="Create Appointment"
+        title="Create appointment"
         onClose={() => {
           if (!createAppointmentMutation.isPending) {
             setIsCreateAppointmentOpen(false)
@@ -364,7 +354,7 @@ export function PatientDetailPage() {
 
       <Modal
         isOpen={isCreateNoteOpen}
-        title="Add Clinical Note"
+        title="Add clinical note"
         onClose={() => {
           if (!createNoteMutation.isPending) {
             setIsCreateNoteOpen(false)
@@ -386,7 +376,7 @@ export function PatientDetailPage() {
 
       <Modal
         isOpen={isCreateOperationOpen}
-        title="Add Operation / Treatment"
+        title="Add operation"
         onClose={() => {
           if (!createOperationMutation.isPending) {
             setIsCreateOperationOpen(false)
@@ -405,7 +395,7 @@ export function PatientDetailPage() {
 
       <Modal
         isOpen={Boolean(editingNote)}
-        title="Edit Clinical Note"
+        title="Edit clinical note"
         onClose={() => {
           if (!updateNoteMutation.isPending) {
             setEditingNote(null)
@@ -428,7 +418,7 @@ export function PatientDetailPage() {
 
       <ConfirmDialog
         isOpen={Boolean(deletingNote)}
-        title="Delete Clinical Note"
+        title="Delete clinical note"
         description="This note will be permanently removed. If it was created by another doctor, the clinic will block this action and the note will stay in the record."
         confirmLabel="Delete Note"
         isConfirming={deleteNoteMutation.isPending}
@@ -480,7 +470,7 @@ export function PatientDetailPage() {
 
       <Modal
         isOpen={isEditAppointmentOpen && Boolean(appointmentDetailQuery.data)}
-        title="Edit Appointment"
+        title="Edit appointment"
         onClose={() => {
           if (!updateAppointmentMutation.isPending) {
             setIsEditAppointmentOpen(false)
@@ -514,7 +504,7 @@ export function PatientDetailPage() {
           selectedAppointmentId !== null &&
           Boolean(appointmentDetailQuery.data)
         }
-        title="Add Appointment Note"
+        title="Add appointment note"
         onClose={() => {
           if (!createNoteMutation.isPending) {
             setIsCreateAppointmentNoteOpen(false)

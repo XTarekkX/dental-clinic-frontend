@@ -8,7 +8,7 @@ const PANEL_MAX_HEIGHT = 268
 const MIN_PANEL_HEIGHT = 160
 
 const defaultInputClassName =
-  'w-full rounded-2xl border border-emerald-100 bg-white pl-4 pr-10 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50'
+  'w-full rounded-lg border border-slate-300 bg-white pl-3 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
 export interface SearchableSelectProps<T> {
   options: readonly T[]
@@ -283,7 +283,7 @@ export function SearchableSelect<T>({
         createPortal(
           <div
             ref={panelRef}
-            className="overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-xl"
+            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg"
             style={{
               position: 'fixed',
               left: position.left,
@@ -320,7 +320,7 @@ export function SearchableSelect<T>({
                       aria-selected={selected}
                       className={`cursor-pointer px-4 py-2.5 text-sm transition ${
                         active
-                          ? 'bg-emerald-50 text-emerald-800'
+                          ? 'bg-slate-100 text-slate-900'
                           : 'text-slate-700'
                       }`}
                       onMouseDown={(event) => event.preventDefault()}
@@ -342,7 +342,7 @@ export function SearchableSelect<T>({
                 })
               )}
             </ul>
-            <div className="border-t border-emerald-100 bg-slate-50 px-4 py-2 text-xs text-slate-500">
+            <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-500">
               {filtered.length === options.length
                 ? `${options.length} options`
                 : `${filtered.length} of ${options.length} options`}

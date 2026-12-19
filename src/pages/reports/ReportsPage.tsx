@@ -13,14 +13,6 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import {
-  Activity,
-  Banknote,
-  CalendarCheck,
-  ReceiptText,
-  TrendingUp,
-  Users,
-} from 'lucide-react'
 import { useReports } from '../../hooks/useReports'
 import { SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
 import { ErrorState } from '../../components/common/ErrorState'
@@ -99,7 +91,7 @@ export function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
             Reports
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -113,7 +105,7 @@ export function ReportsPage() {
         />
       </div>
 
-      <section className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
+      <section className="rounded-lg border border-slate-200 bg-white p-5">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DateInput
             id="reportStartDate"
@@ -148,25 +140,21 @@ export function ReportsPage() {
               label="Collected"
               value={formatCurrency(reports.financial.totalCollected)}
               helper={`Invoiced ${formatCurrency(reports.financial.totalInvoiced)}`}
-              icon={<Banknote className="h-5 w-5 text-emerald-600" />}
             />
             <ReportStat
               label="Net Profit"
               value={formatCurrency(reports.financial.netProfit)}
               helper={`Expenses ${formatCurrency(reports.financial.totalExpenses)}`}
-              icon={<TrendingUp className="h-5 w-5 text-blue-600" />}
             />
             <ReportStat
               label="Appointments"
               value={String(reports.appointments.totalAppointments)}
               helper={`${reports.appointments.completionRate}% completion`}
-              icon={<CalendarCheck className="h-5 w-5 text-amber-600" />}
             />
             <ReportStat
               label="New Patients"
               value={String(reports.patients.newPatientsInPeriod)}
               helper={`${reports.patients.totalActivePatients} active total`}
-              icon={<Users className="h-5 w-5 text-emerald-600" />}
             />
           </section>
 
@@ -300,19 +288,16 @@ export function ReportsPage() {
               label="Outstanding"
               value={formatCurrency(reports.financial.totalOutstanding)}
               helper="Invoiced minus collected"
-              icon={<ReceiptText className="h-5 w-5 text-amber-600" />}
             />
             <ReportStat
               label="Operations"
               value={String(reports.operations.totalOperations)}
               helper={`${reports.operations.completedOperations} completed`}
-              icon={<Activity className="h-5 w-5 text-blue-600" />}
             />
             <ReportStat
               label="Cancelled Invoices"
               value={String(reports.financial.cancelledInvoices)}
               helper="Current period"
-              icon={<ReceiptText className="h-5 w-5 text-red-600" />}
             />
           </section>
         </>
@@ -342,7 +327,7 @@ function DateInput({
         type="date"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50"
+        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
       />
     </div>
   )
@@ -352,20 +337,15 @@ function ReportStat({
   label,
   value,
   helper,
-  icon,
 }: {
   label: string
   value: string
   helper: string
-  icon: React.ReactNode
 }) {
   return (
-    <div className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
-      <div className="flex items-center justify-between gap-3">
-        <p className="text-sm font-medium text-slate-500">{label}</p>
-        {icon}
-      </div>
-      <p className="mt-3 text-2xl font-semibold text-slate-900">{value}</p>
+    <div className="rounded-lg border border-slate-200 bg-white p-5">
+      <p className="text-sm text-slate-500">{label}</p>
+      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
       <p className="mt-1 text-sm text-slate-500">{helper}</p>
     </div>
   )
@@ -381,12 +361,10 @@ function ChartPanel({
   children: React.ReactNode
 }) {
   return (
-    <section className="rounded-3xl border border-emerald-100 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div>
-          <h2 className="text-base font-semibold text-slate-900">{title}</h2>
-          <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
-        </div>
+    <section className="rounded-lg border border-slate-200 bg-white p-5">
+      <div className="mb-4">
+        <h2 className="text-base font-medium text-slate-900">{title}</h2>
+        <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>
       </div>
       {children}
     </section>
@@ -395,9 +373,9 @@ function ChartPanel({
 
 function CompactMetric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-2xl border border-emerald-100 bg-emerald-50/50 p-5">
-      <p className="text-sm font-medium text-slate-500">{label}</p>
-      <p className="mt-3 text-3xl font-semibold text-slate-900">{value}</p>
+    <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
+      <p className="text-sm text-slate-500">{label}</p>
+      <p className="mt-1 text-3xl font-semibold text-slate-900">{value}</p>
     </div>
   )
 }
@@ -425,7 +403,7 @@ function LegendList({ data }: { data: Array<{ name: string; value: number }> }) 
 
 function MiniEmpty({ title }: { title: string }) {
   return (
-    <div className="flex h-[280px] items-center justify-center rounded-2xl bg-slate-50 text-sm font-medium text-slate-500">
+    <div className="flex h-[280px] items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-500">
       {title}
     </div>
   )

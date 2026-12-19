@@ -38,7 +38,7 @@ export function DataFreshness({
         type="button"
         onClick={onRefresh}
         disabled={isRefreshing}
-        className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-100 bg-white px-3 py-1.5 font-semibold text-emerald-700 transition hover:bg-emerald-50 disabled:opacity-60"
+        className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
       >
         <RefreshCw
           className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}

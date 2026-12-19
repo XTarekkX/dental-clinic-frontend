@@ -42,7 +42,7 @@ export function AppointmentForm({
   const { summary } = useApplyServerErrors(setError, clearErrors)
 
   const inputClassName =
-    'w-full rounded-2xl border border-emerald-100 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-400 focus:ring-4 focus:ring-emerald-50'
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
   const submitHandler = (values: AppointmentFormValues) => {
     onSubmit({
@@ -57,7 +57,7 @@ export function AppointmentForm({
       {summary && (
         <p
           role="alert"
-          className="mx-5 mt-5 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+          className="mx-5 mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
         >
           {summary}
         </p>
@@ -66,7 +66,7 @@ export function AppointmentForm({
         <div>
           <label
             htmlFor="scheduledAt"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Appointment Date & Time
           </label>
@@ -86,7 +86,7 @@ export function AppointmentForm({
         <div>
           <label
             htmlFor="durationMinutes"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Duration
           </label>
@@ -111,7 +111,7 @@ export function AppointmentForm({
         <div>
           <label
             htmlFor="reason"
-            className="mb-2 block text-sm font-medium text-slate-700"
+            className="mb-1.5 block text-sm font-medium text-slate-700"
           >
             Reason
           </label>
@@ -135,13 +135,13 @@ export function AppointmentForm({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-emerald-100 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+      <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
-          {isSubmitting ? 'Saving...' : 'Create Appointment'}
+          {isSubmitting ? 'Saving...' : 'Create appointment'}
         </button>
       </div>
     </form>

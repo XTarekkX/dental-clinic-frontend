@@ -10,45 +10,49 @@ export function TopBar({ title, onOpenMobileMenu }: TopBarProps) {
   const user = useAuthStore((state) => state.user)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-emerald-100 bg-white/85 backdrop-blur">
-      <div className="flex h-20 items-center justify-between gap-4 px-4 sm:px-6">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
+      <div className="flex h-16 items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-100 bg-white text-slate-700 shadow-sm transition hover:bg-emerald-50 lg:hidden"
+            aria-label="Open menu"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
 
           <div className="min-w-0">
-            <h1 className="truncate text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl">
+            <h1 className="truncate text-lg font-semibold text-slate-900 sm:text-xl">
               {title}
             </h1>
-            <p className="mt-1 hidden text-sm text-slate-500 sm:block">
-              Welcome back, Dr. {user?.firstName ?? 'Doctor'}
-            </p>
           </div>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="hidden items-center gap-2 rounded-2xl border border-emerald-100 bg-white px-3 py-2 text-slate-500 shadow-sm md:flex">
+          <button
+            type="button"
+            aria-label="Search"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+          >
             <Search className="h-4 w-4" />
-            <span className="text-sm">Clinic workspace</span>
-          </div>
+          </button>
 
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-100 bg-white text-slate-600 shadow-sm transition hover:bg-emerald-50 hover:text-emerald-700"
+            aria-label="Notifications"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
           >
-            <Bell className="h-5 w-5" />
+            <Bell className="h-4 w-4" />
           </button>
 
-          <div className="hidden rounded-2xl bg-gradient-to-br from-emerald-600 to-emerald-500 px-4 py-2 text-white shadow-sm sm:block">
-            <p className="text-sm font-semibold">
-              Dr. {user?.firstName ?? 'Doctor'}
-            </p>
-            <p className="text-xs text-emerald-50">{user?.role ?? 'DOCTOR'}</p>
+          <div className="hidden items-center gap-2 border-l border-slate-200 pl-3 sm:flex">
+            <div className="text-right">
+              <p className="text-sm font-medium text-slate-900">
+                Dr. {user?.firstName ?? 'Doctor'}
+              </p>
+              <p className="text-xs text-slate-500">{user?.role ?? 'DOCTOR'}</p>
+            </div>
           </div>
         </div>
       </div>

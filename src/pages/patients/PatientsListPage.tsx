@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { Plus, Phone, Mail, UserRound } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { usePatients } from '../../hooks/usePatients'
 import { useDebounce } from '../../hooks/useDebounce'
 import { useCreatePatient } from '../../hooks/useCreatePatient'
@@ -68,7 +68,7 @@ export function PatientsListPage() {
     return (
       <div className="space-y-6" role="status" aria-label="Loading patients">
         <Skeleton className="h-9 w-64" />
-        <div className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
+        <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
           <SkeletonRows rows={6} />
         </div>
       </div>
@@ -92,35 +92,35 @@ export function PatientsListPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
               Patients
             </h1>
             <p className="mt-1 text-sm text-slate-500">
-              Search and manage patient records across the clinic.
+              Search and manage patient records.
             </p>
           </div>
 
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:from-emerald-700 hover:to-emerald-600"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
-            Add Patient
+            Add patient
           </button>
         </div>
 
-        <section className="overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-sm">
-          <div className="border-b border-emerald-100 px-4 py-4 sm:px-5">
+        <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
+          <div className="border-b border-slate-200 px-4 py-4 sm:px-5">
             <SearchInput
               value={search}
               onChange={handleSearchChange}
-              placeholder="Search patients by name, phone, or email..."
+              placeholder="Search by name, phone, or email..."
             />
           </div>
 
           {isFetching && !isLoading && (
-            <div className="border-b border-emerald-100 bg-emerald-50/60 px-5 py-2 text-xs font-medium text-emerald-700">
+            <div className="border-b border-slate-200 bg-slate-50 px-5 py-2 text-xs text-slate-500">
               Updating results...
             </div>
           )}
@@ -144,95 +144,75 @@ export function PatientsListPage() {
             </div>
           ) : (
             <>
+              {/* Desktop table */}
               <div className="hidden md:block">
-                <div className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] border-b border-emerald-100 bg-emerald-50/50 px-5 py-4 text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+                <div className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500">
                   <div>Name</div>
-                  <div>DOB</div>
+                  <div>Date of birth</div>
                   <div>Gender</div>
                   <div>Phone</div>
                   <div>Email</div>
                 </div>
 
-                <div className="divide-y divide-emerald-100">
+                <div className="divide-y divide-slate-100">
                   {patients.map((patient) => (
                     <Link
                       key={patient.id}
                       to={`/patients/${patient.id}`}
-                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 px-5 py-5 transition hover:bg-emerald-50/40"
+                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 px-5 py-4 transition hover:bg-slate-50"
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                            <UserRound className="h-5 w-5" />
-                          </div>
-
-                          <div className="min-w-0">
-                            <p className="truncate text-sm font-semibold text-slate-900">
-                              {formatFullName(patient.firstName, patient.lastName)}
-                            </p>
-                            <p className="text-xs text-slate-500">
-                              Age {patient.age}
-                            </p>
-                          </div>
-                        </div>
+                        <p className="truncate text-sm font-medium text-slate-900">
+                          {formatFullName(patient.firstName, patient.lastName)}
+                        </p>
+                        <p className="text-xs text-slate-500">
+                          Age {patient.age}
+                        </p>
                       </div>
 
                       <div className="text-sm text-slate-700">
                         {formatDate(patient.dateOfBirth)}
                       </div>
 
-                      <div>
-                        <span className="inline-flex rounded-xl bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
-                          {patient.gender}
-                        </span>
+                      <div className="text-sm text-slate-700">
+                        {patient.gender}
                       </div>
 
                       <div className="truncate text-sm text-slate-700">
-                        {patient.phone || '-'}
+                        {patient.phone || '—'}
                       </div>
 
                       <div className="truncate text-sm text-slate-700">
-                        {patient.email || '-'}
+                        {patient.email || '—'}
                       </div>
                     </Link>
                   ))}
                 </div>
               </div>
 
-              <div className="divide-y divide-emerald-100 md:hidden">
+              {/* Mobile list */}
+              <div className="divide-y divide-slate-100 md:hidden">
                 {patients.map((patient) => (
                   <Link
                     key={patient.id}
                     to={`/patients/${patient.id}`}
-                    className="block space-y-4 px-4 py-4 transition hover:bg-emerald-50/40"
+                    className="block px-4 py-4 transition hover:bg-slate-50"
                   >
-                    <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
-                        <UserRound className="h-5 w-5" />
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="text-sm font-semibold text-slate-900">
-                          {formatFullName(patient.firstName, patient.lastName)}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          {patient.gender} • Age {patient.age}
-                        </p>
-                        <p className="mt-1 text-xs text-slate-500">
-                          DOB: {formatDate(patient.dateOfBirth)}
-                        </p>
-                      </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-medium text-slate-900">
+                        {formatFullName(patient.firstName, patient.lastName)}
+                      </p>
+                      <p className="text-xs text-slate-500">
+                        {patient.gender} · Age {patient.age}
+                      </p>
+                      <p className="mt-1 text-xs text-slate-500">
+                        DOB: {formatDate(patient.dateOfBirth)}
+                      </p>
                     </div>
 
-                    <div className="grid grid-cols-1 gap-3 text-sm text-slate-700">
-                      <div className="flex items-center gap-2">
-                        <Phone className="h-4 w-4 text-emerald-600" />
-                        <span>{patient.phone || '-'}</span>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Mail className="h-4 w-4 text-emerald-600" />
-                        <span className="break-all">{patient.email || '-'}</span>
-                      </div>
+                    <div className="mt-2 space-y-1 text-sm text-slate-700">
+                      {patient.phone && <p>{patient.phone}</p>}
+                      {patient.email && <p className="break-all">{patient.email}</p>}
                     </div>
                   </Link>
                 ))}
@@ -251,7 +231,7 @@ export function PatientsListPage() {
 
       <Modal
         isOpen={isCreateOpen}
-        title="Add New Patient"
+        title="Add new patient"
         onClose={() => {
           if (!createPatientMutation.isPending) {
             setIsCreateOpen(false)

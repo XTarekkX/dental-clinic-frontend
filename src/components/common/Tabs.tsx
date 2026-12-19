@@ -12,7 +12,7 @@ export function Tabs<T extends string>({
   labels,
 }: TabsProps<T>) {
   return (
-    <div className="flex gap-2 overflow-x-auto pb-1">
+    <div className="flex gap-1 overflow-x-auto border-b border-slate-200 pb-0">
       {tabs.map((tab) => {
         const isActive = tab === activeTab
 
@@ -22,10 +22,10 @@ export function Tabs<T extends string>({
             type="button"
             onClick={() => onChange(tab)}
             className={[
-              'whitespace-nowrap rounded-2xl px-4 py-2.5 text-sm font-semibold transition',
+              'whitespace-nowrap border-b-2 px-4 py-2.5 text-sm font-medium transition -mb-px',
               isActive
-                ? 'bg-gradient-to-r from-emerald-600 to-emerald-500 text-white shadow-sm'
-                : 'bg-white text-slate-600 ring-1 ring-emerald-100 hover:bg-emerald-50 hover:text-emerald-700',
+                ? 'border-emerald-600 text-emerald-700'
+                : 'border-transparent text-slate-500 hover:text-slate-700',
             ].join(' ')}
           >
             {labels?.[tab] ?? tab}

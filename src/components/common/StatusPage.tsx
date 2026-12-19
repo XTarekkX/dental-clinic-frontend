@@ -20,27 +20,27 @@ export function StatusPage({
   icon,
 }: StatusPageProps) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
-      <div className="w-full max-w-lg rounded-3xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200 sm:p-10">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
+      <div className="w-full max-w-lg rounded-lg bg-white p-8 text-center border border-slate-200">
         {icon ? (
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center text-slate-400">
             {icon}
           </div>
         ) : null}
 
-        <p className="text-sm font-bold uppercase tracking-[0.2em] text-emerald-600">
+        <p className="text-sm font-medium text-emerald-600">
           {code}
         </p>
-        <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900">
+        <h1 className="mt-2 text-xl font-semibold text-slate-900">
           {title}
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-slate-600">
+        <p className="mt-2 text-sm leading-6 text-slate-600">
           {description}
         </p>
 
         <Link
           to={primaryTo}
-          className="mt-7 inline-flex items-center justify-center rounded-2xl bg-emerald-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
         >
           {primaryLabel}
         </Link>

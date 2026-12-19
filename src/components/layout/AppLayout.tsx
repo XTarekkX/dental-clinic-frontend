@@ -12,7 +12,7 @@ export function AppLayout() {
   useDocumentTitle(title)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-slate-50">
+    <div className="min-h-screen bg-slate-50">
       <Sidebar
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
