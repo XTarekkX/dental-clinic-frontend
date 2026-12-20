@@ -1,10 +1,11 @@
-import { LogOut, X, Stethoscope } from 'lucide-react'
-import { NavLink, useNavigate } from 'react-router-dom'
+import { useState } from 'react'
+import { ChevronDown, LogOut, X, Stethoscope } from 'lucide-react'
+import { NavLink, useLocation, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { logout } from '../../api/auth.api'
 import { useAuthStore } from '../../store/authStore'
 import { APP_ROUTES } from '../../utils/constants'
-import { navigationItems } from './navigation'
+import { navigationGroups, type NavigationItem } from './navigation'
 import { formatRoleLabel } from '../../utils/formatters'
 
 interface SidebarProps {
@@ -20,6 +21,37 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
   const fullName = user
     ? `Dr. ${user.firstName} ${user.lastName}`
     : 'Doctor'
+
+  const location = useLocation()
+  const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({})
+
+  const visibleItems = (items: NavigationItem[]) =>
+    items.filter((item) => {
+      if (!item.roles) return true
+      return user ? item.roles.includes(user.role) : false
+    })
+
+  const isItemActive = (item: NavigationItem) =>
+    item.path === APP_ROUTES.dashboard
+      ? location.pathname === APP_ROUTES.dashboard
+      : location.pathname === item.path ||
+        location.pathname.startsWith(`${item.path}/`)
+
+  const isGroupExpanded = (group: (typeof navigationGroups)[number]) => {
+    const override = collapsedGroups[group.id]
+    if (override !== undefined) return override
+    // Secondary groups open automatically when one of their items is active.
+    return !group.collapsedByDefault || visibleItems(group.items).some(isItemActive)
+  }
+
+  const toggleGroup = (group: (typeof navigationGroups)[number]) =>
+    setCollapsedGroups((prev) => {
+      const current =
+        prev[group.id] ??
+        (!group.collapsedByDefault ||
+          visibleItems(group.items).some(isItemActive))
+      return { ...prev, [group.id]: !current }
+    })
 
   const handleLogout = async () => {
     try {
@@ -75,45 +107,82 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         </div>
 
         <div className="flex-1 overflow-y-auto px-4 py-5">
-          <nav className="space-y-1">
-            {navigationItems
-              .filter((item) => {
-                if (!item.roles) return true
-                return user ? item.roles.includes(user.role) : false
-              })
-              .map((item) => {
-              const Icon = item.icon
+          <nav className="space-y-4">
+            {navigationGroups.map((group) => {
+              const items = visibleItems(group.items)
+              if (items.length === 0) return null
+
+              const expanded = isGroupExpanded(group)
+              const groupTitle = (
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  {group.label}
+                </span>
+              )
 
               return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === APP_ROUTES.dashboard}
-                  onClick={onCloseMobile}
-                  className={({ isActive }) =>
-                    [
-                      'group flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition',
-                      isActive
-                        ? 'bg-emerald-50 text-emerald-700'
-                        : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',
-                    ].join(' ')
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      <Icon
+                <div key={group.id}>
+                  {group.collapsedByDefault ? (
+                    <button
+                      type="button"
+                      onClick={() => toggleGroup(group)}
+                      aria-expanded={expanded}
+                      aria-controls={`nav-group-${group.id}`}
+                      className="flex w-full items-center justify-between rounded-md px-4 py-0 text-left transition hover:text-slate-600"
+                    >
+                      {groupTitle}
+                      <ChevronDown
                         aria-hidden="true"
                         className={[
-                          'h-5 w-5 transition',
-                          isActive
-                            ? 'text-emerald-600'
-                            : 'text-slate-500 group-hover:text-slate-700',
+                          'h-3.5 w-3.5 text-slate-400 transition',
+                          expanded ? 'rotate-0' : '-rotate-90',
                         ].join(' ')}
                       />
-                      <span>{item.label}</span>
-                    </>
+                    </button>
+                  ) : (
+                    <h2 className="px-4 py-0">{groupTitle}</h2>
                   )}
-                </NavLink>
+
+                  <div
+                    id={`nav-group-${group.id}`}
+                    className={expanded ? 'space-y-1' : 'hidden'}
+                  >
+                    {items.map((item) => {
+                      const Icon = item.icon
+
+                      return (
+                        <NavLink
+                          key={item.path}
+                          to={item.path}
+                          end={item.path === APP_ROUTES.dashboard}
+                          onClick={onCloseMobile}
+                          className={({ isActive }) =>
+                            [
+                              'group flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition',
+                              isActive
+                                ? 'bg-emerald-50 text-emerald-700'
+                                : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',
+                            ].join(' ')
+                          }
+                        >
+                          {({ isActive }) => (
+                            <>
+                              <Icon
+                                aria-hidden="true"
+                                className={[
+                                  'h-5 w-5 transition',
+                                  isActive
+                                    ? 'text-emerald-600'
+                                    : 'text-slate-500 group-hover:text-slate-700',
+                                ].join(' ')}
+                              />
+                              <span>{item.label}</span>
+                            </>
+                          )}
+                        </NavLink>
+                      )
+                    })}
+                  </div>
+                </div>
               )
             })}
           </nav>
