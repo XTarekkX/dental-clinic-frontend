@@ -31,15 +31,7 @@ import {
   CHART_COLORS,
   CHART_GRID_COLOR,
 } from '../../utils/chartColors'
-
-const getMonthStart = () => {
-  const date = new Date()
-  return new Date(date.getFullYear(), date.getMonth(), 1)
-    .toISOString()
-    .slice(0, 10)
-}
-
-const getToday = () => new Date().toISOString().slice(0, 10)
+import { getMonthStart, getToday } from '../../utils/dates'
 
 export function ReportsPage() {
   const [startDate, setStartDate] = useState(getMonthStart)

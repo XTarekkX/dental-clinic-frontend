@@ -16,16 +16,9 @@ import { formatCurrency, formatDate, formatDateTime } from '../../utils/formatte
 import { EmptyState } from '../../components/common/EmptyState'
 import { DateInput } from './ReportPanels'
 import { CHART_AXIS_COLOR, CHART_GRID_COLOR } from '../../utils/chartColors'
+import { getMonthStart, getToday } from '../../utils/dates'
+import { statSurfaceClassName } from '../../utils/formStyles'
 import { paymentMethodLabels } from '../../utils/status'
-
-const getMonthStart = () => {
-  const date = new Date()
-  return new Date(date.getFullYear(), date.getMonth(), 1)
-    .toISOString()
-    .slice(0, 10)
-}
-
-const getToday = () => new Date().toISOString().slice(0, 10)
 
 export function ClinicReportsPage() {
   const [startDate, setStartDate] = useState(getMonthStart)
@@ -96,7 +89,7 @@ export function ClinicReportsPage() {
         <>
           {/* Summary stats */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <div>
+            <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Collected</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {formatCurrency(report.totalCollected)}
@@ -105,7 +98,7 @@ export function ClinicReportsPage() {
                 {report.payments.length} payments
               </p>
             </div>
-            <div>
+            <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Expenses</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {formatCurrency(report.totalExpenses)}
@@ -114,7 +107,7 @@ export function ClinicReportsPage() {
                 {report.expenses.length} records
               </p>
             </div>
-            <div>
+            <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Net profit</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {formatCurrency(report.netProfit)}
@@ -123,7 +116,7 @@ export function ClinicReportsPage() {
                 Collected minus expenses
               </p>
             </div>
-            <div>
+            <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Appointments</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {report.totalAppointments}

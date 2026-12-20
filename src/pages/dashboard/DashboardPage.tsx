@@ -6,6 +6,7 @@ import { Skeleton, SkeletonCards, SkeletonPanels } from '../../components/common
 import { EmptyState } from '../../components/common/EmptyState'
 import { ErrorState } from '../../components/common/ErrorState'
 import { DataFreshness } from '../../components/common/DataFreshness'
+import { statSurfaceClassName } from '../../utils/formStyles'
 import { APP_ROUTES } from '../../utils/constants'
 
 export function DashboardPage() {
@@ -67,7 +68,8 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-end">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="text-base font-semibold text-slate-900">Overview</h2>
         <DataFreshness
           updatedAt={dataUpdatedAt || null}
           onRefresh={() => void refetch()}
@@ -78,7 +80,7 @@ export function DashboardPage() {
       {/* Stats */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         {statCards.map((card) => (
-          <article key={card.title}>
+          <article key={card.title} className={statSurfaceClassName}>
             <p className="text-sm text-slate-500">{card.title}</p>
             <p className="mt-2 text-2xl font-semibold text-slate-900">
               {card.value}

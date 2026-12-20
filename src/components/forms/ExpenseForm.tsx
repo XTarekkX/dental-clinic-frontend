@@ -9,6 +9,7 @@ import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
 import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { getToday } from '../../utils/dates'
 
 interface ExpenseFormProps {
   expense?: Expense | null
@@ -35,7 +36,7 @@ export function ExpenseForm({
       category: expense?.category ?? '',
       description: expense?.description ?? '',
       amount: expense?.amount ?? 0,
-      expenseDate: expense?.expenseDate ?? new Date().toISOString().slice(0, 10),
+      expenseDate: expense?.expenseDate ?? getToday(),
     },
   })
 

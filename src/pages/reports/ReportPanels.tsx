@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { labelClassName } from '../../utils/formStyles'
+import { labelClassName, statSurfaceClassName } from '../../utils/formStyles'
 import { CHART_COLORS } from '../../utils/chartColors'
 
 export function DateInput({
@@ -39,7 +39,7 @@ export function ReportStat({
   helper: string
 }) {
   return (
-    <div>
+    <div className={statSurfaceClassName}>
       <p className="text-sm text-slate-500">{label}</p>
       <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
       <p className="mt-1 text-sm text-slate-500">{helper}</p>

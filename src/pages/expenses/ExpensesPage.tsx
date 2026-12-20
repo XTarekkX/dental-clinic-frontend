@@ -22,17 +22,9 @@ import {
 } from '../../utils/urlParams'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
 import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { getMonthStart, getToday } from '../../utils/dates'
 
 const PAGE_SIZE = 10
-
-const getMonthStart = () => {
-  const date = new Date()
-  return new Date(date.getFullYear(), date.getMonth(), 1)
-    .toISOString()
-    .slice(0, 10)
-}
-
-const getToday = () => new Date().toISOString().slice(0, 10)
 
 export function ExpensesPage() {
   const [searchParams, setSearchParams] = useSearchParams()

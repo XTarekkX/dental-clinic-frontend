@@ -12,6 +12,11 @@ export const labelClassName = 'mb-2 block text-sm font-medium text-slate-700'
 export const inputClassName =
   'w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500'
 
+/** Surface for a standalone KPI/number block: a background shift against the
+ *  page, not a card — no border, no grouping chrome. */
+export const statSurfaceClassName =
+  'rounded-xl bg-white px-4 py-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)]'
+
 /** Inline error text below a control. */
 export const errorTextClassName = 'mt-2 text-xs text-red-600'
 
