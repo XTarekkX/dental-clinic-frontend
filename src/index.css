@@ -219,6 +219,29 @@ img {
     font-size: 9px;
   }
 }
+/* Global keyboard focus indicator (WCAG 2.4.7).
+   Inputs keep their own ring styles; this covers links, tabs, icon
+   buttons, rows, pagination and any control without a custom focus style. */
+a:focus-visible,
+button:focus-visible,
+[role='button']:focus-visible,
+[role='tab']:focus-visible,
+[role='menuitem']:focus-visible,
+[role='option']:focus-visible,
+[role='link']:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+input[type='checkbox']:focus-visible,
+input[type='radio']:focus-visible {
+  outline-offset: 1px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

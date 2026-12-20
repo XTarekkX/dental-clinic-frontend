@@ -86,14 +86,14 @@ export function ErrorState({
           Technical details
         </summary>
 
-        <div className="mt-2 rounded-md border border-slate-200 bg-white p-3">
+        <div className="mt-2 rounded-lg border border-slate-200 bg-white p-3">
           <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-600">
             {details}
           </pre>
           <button
             type="button"
             onClick={copyDetails}
-            className="mt-2 inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
+            className="mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-emerald-700 transition hover:bg-emerald-50"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5" />

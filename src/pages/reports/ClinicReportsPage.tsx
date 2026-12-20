@@ -13,6 +13,10 @@ import { SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
 import { ErrorState } from '../../components/common/ErrorState'
 import { DataFreshness } from '../../components/common/DataFreshness'
 import { formatCurrency, formatDate, formatDateTime } from '../../utils/formatters'
+import { EmptyState } from '../../components/common/EmptyState'
+import { DateInput } from './ReportPanels'
+import { CHART_AXIS_COLOR, CHART_GRID_COLOR } from '../../utils/chartColors'
+import { paymentMethodLabels } from '../../utils/status'
 
 const getMonthStart = () => {
   const date = new Date()
@@ -35,7 +39,7 @@ export function ClinicReportsPage() {
     return [
       { name: 'Collected', value: report.totalCollected },
       { name: 'Expenses', value: report.totalExpenses },
-      { name: 'Net Profit', value: report.netProfit },
+      { name: 'Net profit', value: report.netProfit },
     ]
   }, [report])
 
@@ -138,15 +142,26 @@ export function ClinicReportsPage() {
               <h2 className="text-base font-medium text-slate-900">
                 Financial summary
               </h2>
-              <p className="mt-0.5 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500">
                 Whole-clinic totals for the selected date range.
               </p>
             </div>
             <ResponsiveContainer width="100%" height={300}>
               <AreaChart data={financialSeries}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                <YAxis stroke="#64748b" fontSize={12} />
+                <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_COLOR} vertical={false} />
+                <XAxis
+                    dataKey="name"
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                <YAxis
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
                 <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                 <Area
                   type="monotone"
@@ -168,9 +183,15 @@ export function ClinicReportsPage() {
               </div>
               <div className="max-h-[560px] overflow-y-auto">
                 {report.payments.length === 0 ? (
-                  <div className="flex min-h-40 items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-500">
-                    No payments in this range
-                  </div>
+                  <EmptyState
+                    title="No payments in this range"
+                    description="Widen the date range to see collected payments."
+                    actionLabel="Reset dates"
+                    onAction={() => {
+                      setStartDate(getMonthStart())
+                      setEndDate(getToday())
+                    }}
+                  />
                 ) : (
                   <div className="divide-y divide-slate-100">
                     {report.payments.map((payment) => (
@@ -189,7 +210,7 @@ export function ClinicReportsPage() {
                           </p>
                         </div>
                         <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-500">
-                          <span>{payment.paymentMethod}</span>
+                          <span>{paymentMethodLabels[payment.paymentMethod] ?? payment.paymentMethod}</span>
                           <span>{formatDateTime(payment.paidAt)}</span>
                           {payment.referenceNumber && (
                             <span className="break-all">{payment.referenceNumber}</span>
@@ -210,9 +231,15 @@ export function ClinicReportsPage() {
               </div>
               <div className="max-h-[560px] overflow-y-auto">
                 {report.expenses.length === 0 ? (
-                  <div className="flex min-h-40 items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-500">
-                    No expenses in this range
-                  </div>
+                  <EmptyState
+                    title="No expenses in this range"
+                    description="Widen the date range to see expense records."
+                    actionLabel="Reset dates"
+                    onAction={() => {
+                      setStartDate(getMonthStart())
+                      setEndDate(getToday())
+                    }}
+                  />
                 ) : (
                   <div className="divide-y divide-slate-100">
                     {report.expenses.map((expense) => (
@@ -244,33 +271,6 @@ export function ClinicReportsPage() {
           </section>
         </>
       ) : null}
-    </div>
-  )
-}
-
-function DateInput({
-  id,
-  label,
-  value,
-  onChange,
-}: {
-  id: string
-  label: string
-  value: string
-  onChange: (value: string) => void
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-medium text-slate-700">
-        {label}
-      </label>
-      <input
-        id={id}
-        type="date"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-      />
     </div>
   )
 }

@@ -1,6 +1,7 @@
 import { Pencil, Trash2 } from 'lucide-react'
 import type { Note } from '../../types/note.types'
 import { EmptyState } from '../../components/common/EmptyState'
+import { ActionMenu } from '../../components/common/ActionMenu'
 import { formatDateTime } from '../../utils/formatters'
 import { useAuthStore } from '../../store/authStore'
 import { canManageDoctorOwnedRecord } from '../../utils/ownership'
@@ -9,12 +10,15 @@ interface PatientNotesTabProps {
   notes: Note[]
   onEdit: (note: Note) => void
   onDelete: (note: Note) => void
+  /** Shown as the empty-state call to action (guideline §5). */
+  onCreateNote?: () => void
 }
 
 export function PatientNotesTab({
   notes,
   onEdit,
   onDelete,
+  onCreateNote,
 }: PatientNotesTabProps) {
   const user = useAuthStore((state) => state.user)
 
@@ -23,6 +27,8 @@ export function PatientNotesTab({
       <EmptyState
         title="No clinical notes found"
         description="Doctor notes for this patient will appear here once added."
+        actionLabel={onCreateNote ? 'New note' : undefined}
+        onAction={onCreateNote}
       />
     )
   }
@@ -46,34 +52,38 @@ export function PatientNotesTab({
                 <h3 className="text-sm font-medium text-slate-900">
                   {note.doctorFullName}
                 </h3>
-                <p className="mt-0.5 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500">
                   Added {formatDateTime(note.createdAt)}
                 </p>
                 {note.appointmentDate && (
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-500">
                     Appointment: {formatDateTime(note.appointmentDate)}
                   </p>
                 )}
               </div>
 
               {canManageNote && (
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onEdit(note)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50"
+                    className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
                   >
-                    <Pencil className="h-3 w-3" />
+                    <Pencil className="h-4 w-4" aria-hidden="true" />
                     Edit
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => onDelete(note)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50"
-                  >
-                    <Trash2 className="h-3 w-3" />
-                    Delete
-                  </button>
+                  <ActionMenu
+                    label={`More actions for note from ${note.doctorFullName}`}
+                    items={[
+                      {
+                        label: 'Delete note',
+                        icon: Trash2,
+                        onClick: () => onDelete(note),
+                        danger: true,
+                        separator: true,
+                      },
+                    ]}
+                  />
                 </div>
               )}
             </div>

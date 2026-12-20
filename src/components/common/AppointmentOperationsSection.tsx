@@ -2,17 +2,15 @@ import { Plus } from 'lucide-react'
 import type { Operation } from '../../types/operation.types'
 import { EmptyState } from './EmptyState'
 import { formatDateTime } from '../../utils/formatters'
+import {
+  operationStatusClasses,
+  operationStatusLabels,
+} from '../../utils/status'
 
 interface AppointmentOperationsSectionProps {
   operations: Operation[]
   canAddOperation: boolean
   onAddOperation: () => void
-}
-
-const statusClassMap: Record<Operation['status'], string> = {
-  PLANNED: 'bg-blue-50 text-blue-700',
-  IN_PROGRESS: 'bg-orange-50 text-orange-700',
-  COMPLETED: 'bg-emerald-50 text-emerald-700',
 }
 
 export function AppointmentOperationsSection({
@@ -61,11 +59,11 @@ export function AppointmentOperationsSection({
                 </h3>
                 <span
                   className={[
-                    'inline-flex rounded-md px-2 py-0.5 text-xs font-medium',
-                    statusClassMap[operation.status],
+                    'inline-flex rounded-md px-2 py-1 text-xs font-medium',
+                    operationStatusClasses[operation.status],
                   ].join(' ')}
                 >
-                  {operation.status}
+                  {operationStatusLabels[operation.status]}
                 </span>
               </div>
 

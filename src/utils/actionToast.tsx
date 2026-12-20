@@ -15,7 +15,7 @@ export function showActionToast(
           toast.dismiss(toastInstance.id)
           onClick()
         }}
-        className="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-emerald-700"
+        className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-emerald-700"
       >
         {label}
       </button>

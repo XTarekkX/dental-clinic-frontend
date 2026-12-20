@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Edit3, Trash2 } from 'lucide-react'
 import type { Appointment } from '../../types/appointment.types'
-import type {
-  Operation,
-  OperationStatus,
-} from '../../types/operation.types'
+import type { Operation } from '../../types/operation.types'
 import { formatDateTime } from '../../utils/formatters'
+import { operationStatusClasses } from '../../utils/status'
 import {
   getNextOperationStatuses,
   operationStatusDescriptions,
@@ -27,12 +25,6 @@ interface OperationDetailsModalProps {
   isLoading?: boolean
   appointments?: Appointment[]
   onClose: () => void
-}
-
-const statusClassMap: Record<OperationStatus, string> = {
-  PLANNED: 'bg-blue-50 text-blue-700',
-  IN_PROGRESS: 'bg-orange-50 text-orange-700',
-  COMPLETED: 'bg-emerald-50 text-emerald-700',
 }
 
 export function OperationDetailsModal({
@@ -148,8 +140,8 @@ export function OperationDetailsModal({
 
                 <span
                   className={[
-                    'inline-flex w-fit rounded-md px-2 py-0.5 text-xs font-medium',
-                    statusClassMap[operation.status],
+                    'inline-flex w-fit rounded-md px-2 py-1 text-xs font-medium',
+                    operationStatusClasses[operation.status],
                   ].join(' ')}
                 >
                   {operationStatusLabels[operation.status]}
@@ -254,22 +246,22 @@ export function OperationDetailsModal({
                   )}
                 </section>
 
-                <div className="flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
+                <div className="flex flex-col-reverse gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
                   <button
                     type="button"
                     onClick={() => setIsDeleteOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-red-200 bg-white px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50"
                   >
-                    <Trash2 className="h-4 w-4" />
-                    Delete
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
+                    Delete operation
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setIsEditing(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700"
                   >
-                    <Edit3 className="h-4 w-4" />
+                    <Edit3 className="h-4 w-4" aria-hidden="true" />
                     Edit operation
                   </button>
                 </div>
@@ -283,7 +275,7 @@ export function OperationDetailsModal({
         isOpen={canManageOperation && isDeleteOpen}
         title="Delete operation"
         description="This operation will be permanently removed from the patient record. This cannot be undone."
-        confirmLabel="Delete Operation"
+        confirmLabel="Delete operation"
         isConfirming={deleteOperationMutation.isPending}
         onClose={() => {
           if (!deleteOperationMutation.isPending) {

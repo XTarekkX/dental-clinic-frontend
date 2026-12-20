@@ -18,7 +18,7 @@ export function EmptyState({
   return (
     <div className="rounded-lg border border-dashed border-slate-300 bg-slate-50 p-8 text-center">
       {icon && (
-        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center text-slate-400">
+        <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center text-slate-500">
           {icon}
         </div>
       )}
@@ -30,7 +30,7 @@ export function EmptyState({
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+          className="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
         >
           {actionLabel}
         </button>

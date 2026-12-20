@@ -6,6 +6,7 @@ import {
 } from '../../validation/patientSchema'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import type { PatientRequest } from '../../types/patient.types'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface PatientFormProps {
   onSubmit: (values: PatientRequest) => void
@@ -53,10 +54,7 @@ export function PatientForm({
 
   const { summary } = useApplyServerErrors(setError, clearErrors)
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
-  const labelClassName = 'mb-1.5 block text-sm font-medium text-slate-700'
 
   const errorText = (message?: string) =>
     message ? <p className="mt-1 text-xs text-red-600">{message}</p> : null
@@ -92,7 +90,7 @@ export function PatientForm({
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
           <label htmlFor="firstName" className={labelClassName}>
-            First Name
+            First name
           </label>
           <input
             id="firstName"
@@ -105,7 +103,7 @@ export function PatientForm({
 
         <div>
           <label htmlFor="lastName" className={labelClassName}>
-            Last Name
+            Last name
           </label>
           <input
             id="lastName"
@@ -118,7 +116,7 @@ export function PatientForm({
 
         <div>
           <label htmlFor="dateOfBirth" className={labelClassName}>
-            Date of Birth
+            Date of birth
           </label>
           <input
             id="dateOfBirth"
@@ -187,7 +185,7 @@ export function PatientForm({
 
         <div>
           <label htmlFor="bloodType" className={labelClassName}>
-            Blood Type
+            Blood type
           </label>
           <select
             id="bloodType"
@@ -218,7 +216,7 @@ export function PatientForm({
 
         <div>
           <label htmlFor="emergencyContact" className={labelClassName}>
-            Emergency Contact
+            Emergency contact
           </label>
           <input
             id="emergencyContact"
@@ -231,7 +229,7 @@ export function PatientForm({
 
         <div>
           <label htmlFor="emergencyPhone" className={labelClassName}>
-            Emergency Phone
+            Emergency phone
           </label>
           <input
             id="emergencyPhone"
@@ -247,7 +245,7 @@ export function PatientForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? 'Saving...' : 'Create patient'}
         </button>

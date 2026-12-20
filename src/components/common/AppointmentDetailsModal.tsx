@@ -48,7 +48,7 @@ const Field = ({
 }) => (
   <div>
     <p className="text-xs text-slate-500">{label}</p>
-    <p className="mt-0.5 text-sm text-slate-900">{value || '—'}</p>
+    <p className="mt-1 text-sm text-slate-900">{value || '—'}</p>
   </div>
 )
 
@@ -154,12 +154,22 @@ export function AppointmentDetailsModal({
             tabs={availableTabs}
             activeTab={activeTab}
             onChange={(tab) => setActiveTab(tab)}
+            ariaLabel="Appointment sections"
             labels={{
               details: 'Details',
               notes: 'Notes',
               operations: 'Operations',
             }}
           />
+
+          <div
+            role="tabpanel"
+            aria-label={
+              availableTabs.includes(activeTab)
+                ? { details: 'Details', notes: 'Notes', operations: 'Operations' }[activeTab]
+                : undefined
+            }
+          >
 
           {activeTab === 'details' && (
             <div className="space-y-6">
@@ -246,6 +256,7 @@ export function AppointmentDetailsModal({
               )}
             </>
           )}
+          </div>
         </div>
       )}
     </Modal>

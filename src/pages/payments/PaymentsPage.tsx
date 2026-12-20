@@ -7,6 +7,11 @@ import { EmptyState } from '../../components/common/EmptyState'
 import { ErrorState } from '../../components/common/ErrorState'
 import { formatCurrency, formatDateTime } from '../../utils/formatters'
 import type { Payment } from '../../types/invoice.types'
+import { labelClassName } from '../../utils/formStyles'
+import {
+  paymentMethodBadgeClass,
+  paymentMethodLabels,
+} from '../../utils/status'
 
 export function PaymentsPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -69,7 +74,7 @@ export function PaymentsPage() {
         <section className="rounded-lg border border-slate-200 bg-white p-5">
           <label
             htmlFor="patientPaymentFilter"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Patient
           </label>
@@ -82,7 +87,7 @@ export function PaymentsPage() {
               )
             }
             disabled={isLoadingPatients}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
           >
             <option value="">
               {isLoadingPatients ? 'Loading patients...' : 'Select a patient'}
@@ -125,7 +130,7 @@ export function PaymentsPage() {
                 ? `${selectedPatient.firstName} ${selectedPatient.lastName}`
                 : 'Payment history'}
             </h2>
-            <p className="mt-0.5 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-slate-500">
               {selectedPatientId
                 ? `${payments.length} payment records`
                 : 'Select a patient to view their payment history.'}
@@ -164,47 +169,61 @@ export function PaymentsPage() {
             <>
               {/* Desktop table */}
               <div className="hidden md:block">
-                <div className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500">
-                  <div>Invoice</div>
-                  <div>Amount</div>
-                  <div>Method</div>
-                  <div>Paid at</div>
-                  <div>Reference</div>
-                </div>
-
-                <div className="divide-y divide-slate-100">
-                  {payments.map((payment) => (
+                <div
+                  role="table"
+                  aria-label="Payment history"
+                  className="text-left"
+                >
+                  <div role="rowgroup">
                     <div
-                      key={payment.id}
-                      className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] items-center gap-4 px-5 py-4"
+                      role="row"
+                      className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
                     >
-                      <div>
-                        <p className="text-sm font-medium text-slate-900">
-                          {payment.invoiceNumber}
-                        </p>
-                        <p className="mt-0.5 text-xs text-slate-500">
-                          Payment #{payment.id}
-                        </p>
-                      </div>
-                      <div className="text-sm font-medium text-slate-900">
-                        {formatCurrency(payment.amount)}
-                      </div>
-                      <PaymentMethodBadge method={payment.paymentMethod} />
-                      <div className="text-sm text-slate-700">
-                        {formatDateTime(payment.paidAt)}
-                      </div>
-                      <div className="min-w-0 text-sm text-slate-700">
-                        <p className="truncate">
-                          {payment.referenceNumber || '—'}
-                        </p>
-                        {payment.notes && (
-                          <p className="mt-0.5 truncate text-xs text-slate-500">
-                            {payment.notes}
-                          </p>
-                        )}
-                      </div>
+                      <div role="columnheader">Invoice</div>
+                      <div role="columnheader">Amount</div>
+                      <div role="columnheader">Method</div>
+                      <div role="columnheader">Paid at</div>
+                      <div role="columnheader">Reference</div>
                     </div>
-                  ))}
+                  </div>
+
+                  <div role="rowgroup" className="divide-y divide-slate-100">
+                    {payments.map((payment) => (
+                      <div
+                        key={payment.id}
+                        role="row"
+                        className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] items-center gap-4 px-5 py-4"
+                      >
+                        <div role="cell">
+                          <p className="text-sm font-medium text-slate-900">
+                            {payment.invoiceNumber}
+                          </p>
+                          <p className="mt-1 text-xs text-slate-500">
+                            Payment #{payment.id}
+                          </p>
+                        </div>
+                        <div role="cell" className="text-sm font-medium text-slate-900">
+                          {formatCurrency(payment.amount)}
+                        </div>
+                        <div role="cell">
+                          <PaymentMethodBadge method={payment.paymentMethod} />
+                        </div>
+                        <div role="cell" className="text-sm text-slate-700">
+                          {formatDateTime(payment.paidAt)}
+                        </div>
+                        <div role="cell" className="min-w-0 text-sm text-slate-700">
+                          <p className="truncate">
+                            {payment.referenceNumber || '—'}
+                          </p>
+                          {payment.notes && (
+                            <p className="mt-1 truncate text-xs text-slate-500">
+                              {payment.notes}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
@@ -217,7 +236,7 @@ export function PaymentsPage() {
                         <p className="text-sm font-medium text-slate-900">
                           {payment.invoiceNumber}
                         </p>
-                        <p className="mt-0.5 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-500">
                           {formatDateTime(payment.paidAt)}
                         </p>
                       </div>
@@ -227,13 +246,13 @@ export function PaymentsPage() {
                     <div className="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-sm">
                       <div>
                         <p className="text-xs text-slate-500">Amount</p>
-                        <p className="mt-0.5 font-medium text-slate-900">
+                        <p className="mt-1 font-medium text-slate-900">
                           {formatCurrency(payment.amount)}
                         </p>
                       </div>
                       <div>
                         <p className="text-xs text-slate-500">Reference</p>
-                        <p className="mt-0.5 break-all font-medium text-slate-900">
+                        <p className="mt-1 break-all font-medium text-slate-900">
                           {payment.referenceNumber || '—'}
                         </p>
                       </div>
@@ -254,19 +273,9 @@ export function PaymentsPage() {
 }
 
 function PaymentMethodBadge({ method }: { method: Payment['paymentMethod'] }) {
-  const className =
-    method === 'CASH'
-      ? 'bg-amber-50 text-amber-700'
-      : 'bg-blue-50 text-blue-700'
-
   return (
-    <span
-      className={[
-        'inline-flex w-fit items-center rounded-md px-2 py-0.5 text-xs font-medium',
-        className,
-      ].join(' ')}
-    >
-      {method}
+    <span className={paymentMethodBadgeClass(method)}>
+      {paymentMethodLabels[method]}
     </span>
   )
 }

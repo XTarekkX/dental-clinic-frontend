@@ -8,6 +8,7 @@ import { expenseCategoryOptions } from '../../utils/expenseCategories'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface ExpenseFormProps {
   expense?: Expense | null
@@ -15,8 +16,6 @@ interface ExpenseFormProps {
   isSubmitting?: boolean
 }
 
-const inputClassName =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
 export function ExpenseForm({
   expense = null,
@@ -89,7 +88,7 @@ export function ExpenseForm({
         <div>
           <label
             htmlFor="amount"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Amount
           </label>
@@ -109,7 +108,7 @@ export function ExpenseForm({
         <div>
           <label
             htmlFor="expenseDate"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Expense Date
           </label>
@@ -129,7 +128,7 @@ export function ExpenseForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="description"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Description
           </label>

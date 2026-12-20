@@ -4,6 +4,7 @@ import {
   editNoteSchema,
   type EditNoteFormValues,
 } from '../../validation/editNoteSchema'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface AppointmentNoteFormProps {
   onSubmit: (content: string) => void
@@ -25,8 +26,6 @@ export function AppointmentNoteForm({
     },
   })
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
   return (
     <form onSubmit={handleSubmit((values) => onSubmit(values.content))}>
@@ -34,7 +33,7 @@ export function AppointmentNoteForm({
         <div>
           <label
             htmlFor="content"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Appointment Note
           </label>

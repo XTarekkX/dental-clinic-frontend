@@ -6,17 +6,22 @@ import { formatDate, formatTime } from '../../utils/formatters'
 interface PatientAppointmentsTabProps {
   appointments: Appointment[]
   onSelectAppointment?: (appointmentId: number) => void
+  /** Shown as the empty-state call to action (guideline §5). */
+  onCreateAppointment?: () => void
 }
 
 export function PatientAppointmentsTab({
   appointments,
   onSelectAppointment,
+  onCreateAppointment,
 }: PatientAppointmentsTabProps) {
   if (appointments.length === 0) {
     return (
       <EmptyState
         title="No appointments found"
         description="This patient does not have any appointments yet."
+        actionLabel={onCreateAppointment ? 'New appointment' : undefined}
+        onAction={onCreateAppointment}
       />
     )
   }
@@ -39,7 +44,7 @@ export function PatientAppointmentsTab({
               <h3 className="text-sm font-medium text-slate-900">
                 {appointment.reason}
               </h3>
-              <p className="mt-0.5 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500">
                 {appointment.doctorFullName}
               </p>
               <div className="mt-2 flex flex-wrap gap-3 text-sm text-slate-600">

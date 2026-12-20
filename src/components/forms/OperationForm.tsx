@@ -10,6 +10,7 @@ import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypes } from '../../utils/operationTypes'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface OperationFormProps {
   patientId: number
@@ -48,8 +49,6 @@ export function OperationForm({
 
   const { summary } = useApplyServerErrors(setError, clearErrors)
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
   const submitHandler = (values: OperationFormValues) => {
     onSubmit({
@@ -81,9 +80,9 @@ export function OperationForm({
           <div className="sm:col-span-2">
             <label
               htmlFor="appointmentId"
-              className="mb-1.5 block text-sm font-medium text-slate-700"
+              className={labelClassName}
             >
-              Related Appointment
+              Related appointment
             </label>
             <select
               id="appointmentId"
@@ -119,7 +118,7 @@ export function OperationForm({
             render={({ field }) => (
               <SearchableSelect
                 id="operationType"
-                label="Operation Type"
+                label="Operation type"
                 options={operationTypes}
                 value={field.value ? field.value : null}
                 onChange={field.onChange}
@@ -136,7 +135,7 @@ export function OperationForm({
         <div>
           <label
             htmlFor="toothNumber"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Tooth Number
           </label>
@@ -156,7 +155,7 @@ export function OperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="dentalProblem"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Dental Problem
           </label>
@@ -177,7 +176,7 @@ export function OperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="treatmentPlan"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Treatment Plan
           </label>
@@ -198,7 +197,7 @@ export function OperationForm({
         <div>
           <label
             htmlFor="status"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Status
           </label>
@@ -219,7 +218,7 @@ export function OperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="notes"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Notes
           </label>

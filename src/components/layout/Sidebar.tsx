@@ -5,6 +5,7 @@ import { logout } from '../../api/auth.api'
 import { useAuthStore } from '../../store/authStore'
 import { APP_ROUTES } from '../../utils/constants'
 import { navigationItems } from './navigation'
+import { formatRoleLabel } from '../../utils/formatters'
 
 interface SidebarProps {
   mobileOpen: boolean
@@ -65,9 +66,11 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
           <button
             type="button"
             onClick={onCloseMobile}
+            aria-label="Close menu"
+            title="Close menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 lg:hidden"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -89,7 +92,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   onClick={onCloseMobile}
                   className={({ isActive }) =>
                     [
-                      'group flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-medium transition',
+                      'group flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition',
                       isActive
                         ? 'bg-emerald-50 text-emerald-700'
                         : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',
@@ -99,11 +102,12 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                   {({ isActive }) => (
                     <>
                       <Icon
+                        aria-hidden="true"
                         className={[
                           'h-5 w-5 transition',
                           isActive
                             ? 'text-emerald-600'
-                            : 'text-slate-400 group-hover:text-slate-600',
+                            : 'text-slate-500 group-hover:text-slate-700',
                         ].join(' ')}
                       />
                       <span>{item.label}</span>
@@ -118,15 +122,17 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
         <div className="border-t border-slate-200 p-4">
           <div className="mb-3">
             <p className="text-sm font-medium text-slate-900">{fullName}</p>
-            <p className="text-xs text-slate-500">{user?.role ?? 'DOCTOR'}</p>
+            <p className="text-xs text-slate-500">
+              {formatRoleLabel(user?.role)}
+            </p>
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-4 w-4" aria-hidden="true" />
             Logout
           </button>
         </div>

@@ -7,6 +7,7 @@ import {
 import type { Appointment } from '../../types/appointment.types'
 import { appointmentReasons } from '../../utils/appointmentReasons'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface EditAppointmentFormProps {
   appointment: Appointment
@@ -57,8 +58,6 @@ export function EditAppointmentForm({
 
   const { summary } = useApplyServerErrors(setError, clearErrors)
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
   const submitHandler = (values: AppointmentFormValues) => {
     onSubmit(values)
@@ -78,7 +77,7 @@ export function EditAppointmentForm({
         <div>
           <label
             htmlFor="scheduledAt"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Appointment Date & Time
           </label>
@@ -98,7 +97,7 @@ export function EditAppointmentForm({
         <div>
           <label
             htmlFor="durationMinutes"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Duration
           </label>
@@ -123,7 +122,7 @@ export function EditAppointmentForm({
         <div>
           <label
             htmlFor="reason"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Reason
           </label>

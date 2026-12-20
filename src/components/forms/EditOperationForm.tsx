@@ -9,6 +9,7 @@ import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypeOptions } from '../../utils/operationTypes'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 const editOperationSchema = operationSchema.extend({
   appointmentId: z.string().optional(),
@@ -64,8 +65,6 @@ export function EditOperationForm({
     [watchOperationType, operation.operationType],
   )
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
   const submitHandler = (values: EditOperationFormValues) => {
     onSubmit({
@@ -96,7 +95,7 @@ export function EditOperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="appointmentId"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Linked Appointment
           </label>
@@ -131,7 +130,7 @@ export function EditOperationForm({
         <div className="sm:col-span-2">
           <SearchableSelect
             id="operationType"
-            label="Operation Type"
+            label="Operation type"
             options={typeOptions}
             value={watchOperationType || null}
             onChange={(operationType) =>
@@ -151,7 +150,7 @@ export function EditOperationForm({
         <div>
           <label
             htmlFor="toothNumber"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Tooth Number
           </label>
@@ -171,7 +170,7 @@ export function EditOperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="dentalProblem"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Dental Problem
           </label>
@@ -192,7 +191,7 @@ export function EditOperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="treatmentPlan"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Treatment Plan
           </label>
@@ -213,7 +212,7 @@ export function EditOperationForm({
         <div>
           <label
             htmlFor="status"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Status
           </label>
@@ -236,7 +235,7 @@ export function EditOperationForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="notes"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Notes
           </label>

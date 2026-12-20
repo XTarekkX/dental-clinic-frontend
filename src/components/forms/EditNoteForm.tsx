@@ -4,6 +4,7 @@ import {
   editNoteSchema,
   type EditNoteFormValues,
 } from '../../validation/editNoteSchema'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface EditNoteFormProps {
   initialContent: string
@@ -27,15 +28,13 @@ export function EditNoteForm({
     },
   })
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
   return (
     <form onSubmit={handleSubmit((values) => onSubmit(values.content))}>
       <div className="space-y-5 p-5 sm:p-6">
         <div>
-          <label htmlFor="content" className="mb-1.5 block text-sm font-medium text-slate-700">
-            Edit Note
+          <label htmlFor="content" className={labelClassName}>
+            Edit note
           </label>
           <textarea
             id="content"

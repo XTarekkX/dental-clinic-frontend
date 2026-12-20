@@ -23,7 +23,7 @@ export function StatusPage({
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
       <div className="w-full max-w-lg rounded-lg bg-white p-8 text-center border border-slate-200">
         {icon ? (
-          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center text-slate-400">
+          <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center text-slate-500">
             {icon}
           </div>
         ) : null}
@@ -40,7 +40,7 @@ export function StatusPage({
 
         <Link
           to={primaryTo}
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
         >
           {primaryLabel}
         </Link>

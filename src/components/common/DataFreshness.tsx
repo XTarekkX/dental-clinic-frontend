@@ -38,10 +38,12 @@ export function DataFreshness({
         type="button"
         onClick={onRefresh}
         disabled={isRefreshing}
-        className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
+        title={isRefreshing ? 'Refreshing data...' : 'Refresh data'}
+        className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
       >
         <RefreshCw
-          className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`}
+          aria-hidden="true"
+          className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`}
         />
         {isRefreshing ? 'Refreshing...' : 'Refresh'}
       </button>

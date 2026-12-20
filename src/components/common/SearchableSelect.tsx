@@ -3,12 +3,13 @@ import type { KeyboardEvent, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronDown } from 'lucide-react'
 import { filterRanked } from '../../utils/optionSearch'
+import { labelClassName } from '../../utils/formStyles'
 
 const PANEL_MAX_HEIGHT = 268
 const MIN_PANEL_HEIGHT = 160
 
 const defaultInputClassName =
-  'w-full rounded-lg border border-slate-300 bg-white pl-3 pr-10 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
+  'w-full rounded-lg border border-slate-300 bg-white pl-3 pr-10 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
 export interface SearchableSelectProps<T> {
   options: readonly T[]
@@ -226,7 +227,7 @@ export function SearchableSelect<T>({
       {label !== undefined && (
         <label
           htmlFor={id}
-          className="mb-2 block text-sm font-medium text-slate-700"
+          className={labelClassName}
         >
           {label}
         </label>
@@ -270,11 +271,11 @@ export function SearchableSelect<T>({
             onBlur?.()
           }}
         />
-        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+        <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
       </div>
 
       {errorMessage && (
-        <p className="mt-1 text-xs text-red-600">{errorMessage}</p>
+        <p className="mt-2 text-xs text-red-600">{errorMessage}</p>
       )}
 
       {open &&
@@ -283,7 +284,7 @@ export function SearchableSelect<T>({
         createPortal(
           <div
             ref={panelRef}
-            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg"
+            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-md"
             style={{
               position: 'fixed',
               left: position.left,
@@ -318,7 +319,7 @@ export function SearchableSelect<T>({
                       data-active-index={index}
                       role="option"
                       aria-selected={selected}
-                      className={`cursor-pointer px-4 py-2.5 text-sm transition ${
+                      className={`flex min-h-[40px] cursor-pointer items-center px-4 py-2 text-sm transition ${
                         active
                           ? 'bg-slate-100 text-slate-900'
                           : 'text-slate-700'

@@ -11,6 +11,14 @@ import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
 import { operationTypeOptions } from '../../utils/operationTypes'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
+import { appointmentStatusLabels } from '../../utils/status'
+import {
+  errorTextClassName,
+  formFooterClassName,
+  inputClassName,
+  labelClassName,
+  submitButtonClassName,
+} from '../../utils/formStyles'
 import type { Patient } from '../../types/patient.types'
 import type { Invoice, InvoiceRequest } from '../../types/invoice.types'
 
@@ -20,9 +28,6 @@ interface InvoiceFormProps {
   onSubmit: (values: InvoiceRequest) => void
   isSubmitting?: boolean
 }
-
-const inputClassName =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
 export function InvoiceForm({
   patients,
@@ -140,16 +145,18 @@ export function InvoiceForm({
         </div>
 
         <div>
-          <label
-            htmlFor="appointmentId"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="appointmentId" className={labelClassName}>
             Appointment
           </label>
           <select
             id="appointmentId"
             {...register('appointmentId')}
             disabled={selectedPatientId <= 0 || appointmentsQuery.isLoading}
+            title={
+              selectedPatientId <= 0
+                ? 'Select a patient first to link an appointment'
+                : undefined
+            }
             className={inputClassName}
           >
             <option value="">
@@ -163,30 +170,32 @@ export function InvoiceForm({
               <option key={appointment.id} value={appointment.id}>
                 {formatDate(appointment.scheduledAt)} at{' '}
                 {formatTime(appointment.scheduledAt)} · {appointment.reason} ·{' '}
-                {appointment.status}
+                {appointmentStatusLabels[appointment.status]}
               </option>
             ))}
           </select>
+          {selectedPatientId <= 0 && (
+            <p className={errorTextClassName}>
+              Choose a patient before linking an appointment.
+            </p>
+          )}
           {selectedPatientId > 0 &&
             !appointmentsQuery.isLoading &&
             (appointmentsQuery.data ?? []).length === 0 && (
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-500">
                 This patient has no appointments yet.
               </p>
             )}
           {errors.appointmentId?.message && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className={errorTextClassName}>
               {errors.appointmentId.message}
             </p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="dueDate"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
-          >
-            Due Date
+          <label htmlFor="dueDate" className={labelClassName}>
+            Due date
           </label>
           <input
             id="dueDate"
@@ -195,13 +204,13 @@ export function InvoiceForm({
             className={inputClassName}
           />
           {errors.dueDate?.message && (
-            <p className="mt-1 text-xs text-red-600">{errors.dueDate.message}</p>
+            <p className={errorTextClassName}>{errors.dueDate.message}</p>
           )}
         </div>
 
         <div className="sm:col-span-2">
-          <div className="mb-3 flex items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold text-slate-900">Line Items</h3>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <h3 className="text-sm font-semibold text-slate-900">Line items</h3>
             <button
               type="button"
               onClick={() => append({ description: '', quantity: 1, unitPrice: 0 })}
@@ -212,11 +221,11 @@ export function InvoiceForm({
             </button>
           </div>
 
-          <div className="space-y-3">
+          <div className="space-y-4">
             {fields.map((field, index) => (
               <div
                 key={field.id}
-                className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-slate-50/50 p-3 sm:grid-cols-[1fr_96px_140px_44px]"
+                className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[1fr_96px_140px_44px]"
               >
                 <div>
                   <Controller
@@ -225,7 +234,7 @@ export function InvoiceForm({
                     render={({ field, fieldState }) => (
                       <SearchableSelect
                         id={`item-description-${index}`}
-                        ariaLabel="Item description"
+                        label="Description"
                         options={operationTypeOptions(
                           watchedItems[index]?.description,
                         )}
@@ -233,7 +242,7 @@ export function InvoiceForm({
                         onChange={field.onChange}
                         onBlur={field.onBlur}
                         getOptionLabel={(description) => description}
-                        placeholder="Search: consultation, filling, crown..."
+                        placeholder="e.g. consultation, filling, crown"
                         emptyMessage="No matching item in the catalog."
                         errorMessage={fieldState.error?.message}
                         disabled={isSubmitting}
@@ -243,8 +252,14 @@ export function InvoiceForm({
                 </div>
 
                 <div>
+                  <label
+                    htmlFor={`item-quantity-${index}`}
+                    className={labelClassName}
+                  >
+                    Quantity
+                  </label>
                   <input
-                    aria-label="Quantity"
+                    id={`item-quantity-${index}`}
                     type="number"
                     min={1}
                     step={1}
@@ -252,18 +267,23 @@ export function InvoiceForm({
                       valueAsNumber: true,
                     })}
                     className={inputClassName}
-                    placeholder="Qty"
                   />
                   {errors.items?.[index]?.quantity && (
-                    <p className="mt-1 text-xs text-red-600">
+                    <p className={errorTextClassName}>
                       {errors.items[index]?.quantity?.message}
                     </p>
                   )}
                 </div>
 
                 <div>
+                  <label
+                    htmlFor={`item-unit-price-${index}`}
+                    className={labelClassName}
+                  >
+                    Unit price
+                  </label>
                   <input
-                    aria-label="Unit price"
+                    id={`item-unit-price-${index}`}
                     type="number"
                     min={0}
                     step="0.01"
@@ -271,37 +291,40 @@ export function InvoiceForm({
                       valueAsNumber: true,
                     })}
                     className={inputClassName}
-                    placeholder="Unit price"
                   />
                   {errors.items?.[index]?.unitPrice && (
-                    <p className="mt-1 text-xs text-red-600">
+                    <p className={errorTextClassName}>
                       {errors.items[index]?.unitPrice?.message}
                     </p>
                   )}
                 </div>
 
-                <button
-                  type="button"
-                  aria-label="Remove line item"
-                  onClick={() => remove(index)}
-                  disabled={fields.length === 1}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                <div className="flex items-end">
+                  <button
+                    type="button"
+                    aria-label="Remove line item"
+                    title={
+                      fields.length === 1
+                        ? 'An invoice needs at least one line item'
+                        : 'Remove line item'
+                    }
+                    onClick={() => remove(index)}
+                    disabled={fields.length === 1}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             ))}
           </div>
           {errors.items?.root && (
-            <p className="mt-1 text-xs text-red-600">{errors.items.root.message}</p>
+            <p className={errorTextClassName}>{errors.items.root.message}</p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="discount"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="discount" className={labelClassName}>
             Discount
           </label>
           <input
@@ -313,15 +336,12 @@ export function InvoiceForm({
             className={inputClassName}
           />
           {errors.discount && (
-            <p className="mt-1 text-xs text-red-600">{errors.discount.message}</p>
+            <p className={errorTextClassName}>{errors.discount.message}</p>
           )}
         </div>
 
         <div>
-          <label
-            htmlFor="tax"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="tax" className={labelClassName}>
             Tax
           </label>
           <input
@@ -333,15 +353,12 @@ export function InvoiceForm({
             className={inputClassName}
           />
           {errors.tax && (
-            <p className="mt-1 text-xs text-red-600">{errors.tax.message}</p>
+            <p className={errorTextClassName}>{errors.tax.message}</p>
           )}
         </div>
 
         <div className="sm:col-span-2">
-          <label
-            htmlFor="notes"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
-          >
+          <label htmlFor="notes" className={labelClassName}>
             Notes
           </label>
           <textarea
@@ -352,16 +369,14 @@ export function InvoiceForm({
             placeholder="Internal billing notes..."
           />
           {errors.notes && (
-            <p className="mt-1 text-xs text-red-600">{errors.notes.message}</p>
+            <p className={errorTextClassName}>{errors.notes.message}</p>
           )}
         </div>
 
         <div className="sm:col-span-2">
-          <div className="grid grid-cols-1 gap-3 rounded-lg border border-slate-200 bg-emerald-50/60 p-4 text-sm sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-3">
             <div>
-              <p className="text-xs font-semibold text-slate-500">
-                Subtotal
-              </p>
+              <p className="text-xs font-semibold text-slate-500">Subtotal</p>
               <p className="mt-1 font-semibold text-slate-900">
                 {formatCurrency(subtotal)}
               </p>
@@ -375,9 +390,7 @@ export function InvoiceForm({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500">
-                Net Amount
-              </p>
+              <p className="text-xs font-semibold text-slate-500">Net amount</p>
               <p className="mt-1 font-semibold text-emerald-700">
                 {formatCurrency(netAmount)}
               </p>
@@ -386,11 +399,11 @@ export function InvoiceForm({
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+      <div className={formFooterClassName}>
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={submitButtonClassName}
         >
           {isSubmitting ? 'Saving...' : invoice ? 'Update invoice' : 'Create invoice'}
         </button>

@@ -7,7 +7,6 @@ import type {
   DateSelectArg,
   DatesSetArg,
   EventClickArg,
-  EventContentArg,
   EventInput,
 } from '@fullcalendar/core'
 import { Plus } from 'lucide-react'
@@ -21,8 +20,6 @@ import { useCreateNote } from '../../hooks/useCreateNote'
 import { useCreateOperation } from '../../hooks/useCreateOperation'
 import { Modal } from '../../components/common/Modal'
 import { LoadingSpinner } from '../../components/common/LoadingSpinner'
-import { SkeletonRows } from '../../components/common/Skeleton'
-import { EmptyState } from '../../components/common/EmptyState'
 import { ErrorState } from '../../components/common/ErrorState'
 import { AppointmentDetailsModal } from '../../components/common/AppointmentDetailsModal'
 import { CalendarAppointmentForm } from '../../components/forms/CalendarAppointmentForm'
@@ -30,8 +27,10 @@ import { EditAppointmentForm } from '../../components/forms/EditAppointmentForm'
 import { AppointmentNoteForm } from '../../components/forms/AppointmentNoteForm'
 import { OperationForm } from '../../components/forms/OperationForm'
 import { appointmentStatusColors } from '../../utils/appointmentColors'
-import { formatDate, formatMonthYear, formatTime } from '../../utils/formatters'
-import type { AppointmentStatus } from '../../types/appointment.types'
+import { formatMonthYear } from '../../utils/formatters'
+import { renderAppointmentEventContent } from './calendarEvents'
+import { AppointmentStatusLegend } from './AppointmentStatusLegend'
+import { AppointmentsMonthList } from './AppointmentsMonthList'
 
 function toDateTimeLocal(value: Date) {
   const pad = (num: number) => String(num).padStart(2, '0')
@@ -41,25 +40,6 @@ function toDateTimeLocal(value: Date) {
   const hours = pad(value.getHours())
   const minutes = pad(value.getMinutes())
   return `${year}-${month}-${day}T${hours}:${minutes}`
-}
-
-function getStatusPillClass(status: AppointmentStatus) {
-  switch (status) {
-    case 'OPEN':
-      return 'bg-blue-50 text-blue-700'
-    case 'CHECKED_IN':
-      return 'bg-amber-50 text-amber-700'
-    case 'IN_PROGRESS':
-      return 'bg-orange-50 text-orange-700'
-    case 'COMPLETED':
-      return 'bg-emerald-50 text-emerald-700'
-    case 'CANCELLED':
-      return 'bg-red-50 text-red-700'
-    case 'NO_SHOW':
-      return 'bg-slate-100 text-slate-700'
-    default:
-      return 'bg-slate-100 text-slate-700'
-  }
 }
 
 export function AppointmentsPage() {
@@ -180,45 +160,6 @@ export function AppointmentsPage() {
 
   const patients = patientsQuery.data?.content ?? []
 
-  const renderEventContent = (eventInfo: EventContentArg) => {
-    const extended = eventInfo.event.extendedProps as {
-      patientFullName?: string
-      doctorFullName?: string
-      status?: AppointmentStatus
-    }
-
-    const status = extended.status ?? 'OPEN'
-    const color = appointmentStatusColors[status]
-    const isMonthView = eventInfo.view.type === 'dayGridMonth'
-
-    if (isMonthView) {
-      return (
-        <div
-          className="calendar-month-event"
-          style={{ borderLeft: `4px solid ${color}` }}
-        >
-          <div className="calendar-month-event__patient">
-            {extended.patientFullName || eventInfo.event.title}
-          </div>
-          <div className="calendar-month-event__doctor">
-            {extended.doctorFullName || 'Doctor'}
-          </div>
-        </div>
-      )
-    }
-
-    return (
-      <div className="calendar-time-event">
-        <div className="calendar-time-event__patient">
-          {extended.patientFullName || eventInfo.event.title}
-        </div>
-        <div className="calendar-time-event__doctor">
-          {extended.doctorFullName || 'Doctor'}
-        </div>
-      </div>
-    )
-  }
-
   return (
     <>
       <div className="space-y-6">
@@ -238,9 +179,9 @@ export function AppointmentsPage() {
               setSelectedDateTime('')
               setIsCreateOpen(true)
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4" aria-hidden="true" />
             New appointment
           </button>
         </div>
@@ -251,29 +192,12 @@ export function AppointmentsPage() {
               <h2 className="text-base font-medium text-slate-900">
                 Appointment calendar
               </h2>
-              <p className="mt-0.5 text-sm text-slate-500">
+              <p className="mt-1 text-sm text-slate-500">
                 {visibleTitle}
               </p>
             </div>
 
-            <div className="flex flex-wrap gap-2">
-              {(
-                Object.entries(appointmentStatusColors) as Array<
-                  [AppointmentStatus, string]
-                >
-              ).map(([status, color]) => (
-                <div
-                  key={status}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600"
-                >
-                  <span
-                    className="inline-block h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
-                  {status.replace('_', ' ')}
-                </div>
-              ))}
-            </div>
+            <AppointmentStatusLegend />
           </div>
 
           {appointmentsQuery.isError && (
@@ -301,7 +225,7 @@ export function AppointmentsPage() {
               eventClick={handleEventClick}
               datesSet={handleDatesSet}
               events={calendarEvents}
-              eventContent={renderEventContent}
+              eventContent={renderAppointmentEventContent}
               height="auto"
               dayMaxEvents
               nowIndicator
@@ -322,59 +246,15 @@ export function AppointmentsPage() {
             </h2>
           </div>
 
-          {appointmentsQuery.isLoading ? (
-            <div role="status" aria-label="Loading appointments">
-              <SkeletonRows rows={5} />
-            </div>
-          ) : sortedAppointments.length === 0 ? (
-            <div className="p-5">
-              <EmptyState
-                title="No appointments found"
-                description="There are no appointments in the currently visible calendar range."
-              />
-            </div>
-          ) : (
-            <div className="divide-y divide-slate-100">
-              {sortedAppointments.map((appointment) => (
-                <button
-                  key={appointment.id}
-                  type="button"
-                  onClick={() => setSelectedAppointmentId(appointment.id)}
-                  className="flex w-full flex-col gap-3 px-5 py-4 text-left transition hover:bg-slate-50 lg:flex-row lg:items-center lg:justify-between"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                      <h3 className="truncate text-sm font-medium text-slate-900">
-                        {appointment.patientFullName}
-                      </h3>
-
-                      <span
-                        className={[
-                          'inline-flex w-fit items-center rounded-md px-2 py-0.5 text-xs font-medium',
-                          getStatusPillClass(appointment.status),
-                        ].join(' ')}
-                      >
-                        {appointment.status.replace('_', ' ')}
-                      </span>
-                    </div>
-
-                    <p className="mt-1 text-sm text-slate-500">
-                      {appointment.reason}
-                    </p>
-
-                    <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-slate-500">
-                      <span>
-                        {formatDate(appointment.scheduledAt)} at{' '}
-                        {formatTime(appointment.scheduledAt)}
-                      </span>
-                      <span>{appointment.doctorFullName}</span>
-                      <span>{appointment.durationMinutes} mins</span>
-                    </div>
-                  </div>
-                </button>
-              ))}
-            </div>
-          )}
+          <AppointmentsMonthList
+            appointments={sortedAppointments}
+            isLoading={appointmentsQuery.isLoading}
+            onOpenAppointment={setSelectedAppointmentId}
+            onCreateAppointment={() => {
+              setSelectedDateTime('')
+              setIsCreateOpen(true)
+            }}
+          />
         </section>
       </div>
 

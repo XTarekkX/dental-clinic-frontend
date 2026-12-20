@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { paymentSchema, type PaymentFormValues } from '../../validation/invoiceSchema'
 import { formatCurrency } from '../../utils/formatters'
 import type { Invoice, PaymentRequest } from '../../types/invoice.types'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface PaymentFormProps {
   invoice: Invoice
@@ -10,8 +11,6 @@ interface PaymentFormProps {
   isSubmitting?: boolean
 }
 
-const inputClassName =
-  'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
 export function PaymentForm({
   invoice,
@@ -60,7 +59,7 @@ export function PaymentForm({
         <div>
           <label
             htmlFor="amount"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Amount
           </label>
@@ -81,7 +80,7 @@ export function PaymentForm({
         <div>
           <label
             htmlFor="paymentMethod"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Payment Method
           </label>
@@ -98,7 +97,7 @@ export function PaymentForm({
         <div>
           <label
             htmlFor="referenceNumber"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Reference
           </label>
@@ -118,7 +117,7 @@ export function PaymentForm({
         <div>
           <label
             htmlFor="paidAt"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Paid At
           </label>
@@ -133,7 +132,7 @@ export function PaymentForm({
         <div className="sm:col-span-2">
           <label
             htmlFor="paymentNotes"
-            className="mb-1.5 block text-sm font-medium text-slate-700"
+            className={labelClassName}
           >
             Notes
           </label>

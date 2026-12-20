@@ -60,9 +60,9 @@ export function OfflineBanner() {
         type="button"
         onClick={() => void retry()}
         disabled={isRetrying || isOffline}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-amber-600 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-amber-700 disabled:opacity-60"
+        className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-amber-700 disabled:opacity-60"
       >
-        <RefreshCw className={`h-3.5 w-3.5 ${isRetrying ? 'animate-spin' : ''}`} />
+        <RefreshCw aria-hidden="true" className={`h-4 w-4 ${isRetrying ? 'animate-spin' : ''}`} />
         {isRetrying ? 'Retrying...' : 'Retry'}
       </button>
     </div>

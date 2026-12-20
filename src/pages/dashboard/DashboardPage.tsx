@@ -86,7 +86,7 @@ export function DashboardPage() {
             <p className="mt-2 text-2xl font-semibold text-slate-900">
               {card.value}
             </p>
-            <p className="mt-1 text-xs text-slate-400">{card.hint}</p>
+            <p className="mt-1 text-xs text-slate-500">{card.hint}</p>
           </article>
         ))}
       </section>
@@ -184,7 +184,7 @@ export function DashboardPage() {
                     <p className="truncate text-sm text-slate-500">
                       {patient.phone || patient.email || 'No contact info'}
                     </p>
-                    <p className="mt-0.5 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-slate-500">
                       Added {formatDate(patient.createdAt)}
                     </p>
                   </div>

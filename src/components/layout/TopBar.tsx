@@ -1,5 +1,6 @@
-import { Menu, Bell, Search } from 'lucide-react'
+import { Menu } from 'lucide-react'
 import { useAuthStore } from '../../store/authStore'
+import { formatRoleLabel } from '../../utils/formatters'
 
 interface TopBarProps {
   title: string
@@ -17,9 +18,10 @@ export function TopBar({ title, onOpenMobileMenu }: TopBarProps) {
             type="button"
             onClick={onOpenMobileMenu}
             aria-label="Open menu"
+            title="Open menu"
             className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition hover:bg-slate-50 lg:hidden"
           >
-            <Menu className="h-5 w-5" />
+            <Menu className="h-5 w-5" aria-hidden="true" />
           </button>
 
           <div className="min-w-0">
@@ -30,28 +32,14 @@ export function TopBar({ title, onOpenMobileMenu }: TopBarProps) {
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <button
-            type="button"
-            aria-label="Search"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
-          >
-            <Search className="h-4 w-4" />
-          </button>
-
-          <button
-            type="button"
-            aria-label="Notifications"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
-          >
-            <Bell className="h-4 w-4" />
-          </button>
-
           <div className="hidden items-center gap-2 border-l border-slate-200 pl-3 sm:flex">
             <div className="text-right">
               <p className="text-sm font-medium text-slate-900">
                 Dr. {user?.firstName ?? 'Doctor'}
               </p>
-              <p className="text-xs text-slate-500">{user?.role ?? 'DOCTOR'}</p>
+              <p className="text-xs text-slate-500">
+                {formatRoleLabel(user?.role)}
+              </p>
             </div>
           </div>
         </div>

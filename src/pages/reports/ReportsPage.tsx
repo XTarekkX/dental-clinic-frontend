@@ -18,8 +18,19 @@ import { SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
 import { ErrorState } from '../../components/common/ErrorState'
 import { DataFreshness } from '../../components/common/DataFreshness'
 import { formatCurrency, formatDate } from '../../utils/formatters'
-
-const CHART_COLORS = ['#059669', '#2563eb', '#f59e0b', '#ef4444', '#64748b']
+import {
+  ChartPanel,
+  CompactMetric,
+  DateInput,
+  LegendList,
+  MiniEmpty,
+  ReportStat,
+} from './ReportPanels'
+import {
+  CHART_AXIS_COLOR,
+  CHART_COLORS,
+  CHART_GRID_COLOR,
+} from '../../utils/chartColors'
 
 const getMonthStart = () => {
   const date = new Date()
@@ -109,13 +120,13 @@ export function ReportsPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <DateInput
             id="reportStartDate"
-            label="Start Date"
+            label="Start date"
             value={startDate}
             onChange={setStartDate}
           />
           <DateInput
             id="reportEndDate"
-            label="End Date"
+            label="End date"
             value={endDate}
             onChange={setEndDate}
           />
@@ -142,7 +153,7 @@ export function ReportsPage() {
               helper={`Invoiced ${formatCurrency(reports.financial.totalInvoiced)}`}
             />
             <ReportStat
-              label="Net Profit"
+              label="Net profit"
               value={formatCurrency(reports.financial.netProfit)}
               helper={`Expenses ${formatCurrency(reports.financial.totalExpenses)}`}
             />
@@ -152,7 +163,7 @@ export function ReportsPage() {
               helper={`${reports.appointments.completionRate}% completion`}
             />
             <ReportStat
-              label="New Patients"
+              label="New patients"
               value={String(reports.patients.newPatientsInPeriod)}
               helper={`${reports.patients.totalActivePatients} active total`}
             />
@@ -160,14 +171,25 @@ export function ReportsPage() {
 
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.2fr_0.8fr]">
             <ChartPanel
-              title="Financial Summary"
+              title="Financial summary"
               subtitle={`${formatDate(reports.financial.startDate)} to ${formatDate(reports.financial.endDate)}`}
             >
               <ResponsiveContainer width="100%" height={280}>
                 <AreaChart data={financialSeries}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d1fae5" />
-                  <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                  <YAxis stroke="#64748b" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_COLOR} vertical={false} />
+                  <XAxis
+                    dataKey="name"
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <YAxis
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
                   <Tooltip formatter={(value) => formatCurrency(Number(value))} />
                   <Area
                     type="monotone"
@@ -179,7 +201,7 @@ export function ReportsPage() {
               </ResponsiveContainer>
             </ChartPanel>
 
-            <ChartPanel title="Invoice Status" subtitle="Current period invoices">
+            <ChartPanel title="Invoice status" subtitle="Current period invoices">
               {invoiceStatusData.length === 0 ? (
                 <MiniEmpty title="No invoice data" />
               ) : (
@@ -209,24 +231,48 @@ export function ReportsPage() {
           </section>
 
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-            <ChartPanel title="Appointment Status" subtitle="Scheduling activity">
+            <ChartPanel title="Appointment status" subtitle="Scheduling activity">
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={appointmentStatusData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d1fae5" />
-                  <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                  <YAxis allowDecimals={false} stroke="#64748b" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_COLOR} vertical={false} />
+                  <XAxis
+                    dataKey="name"
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
                   <Tooltip />
                   <Bar dataKey="value" fill="#2563eb" radius={[6, 6, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </ChartPanel>
 
-            <ChartPanel title="Operation Status" subtitle="Treatment workflow">
+            <ChartPanel title="Operation status" subtitle="Treatment workflow">
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={operationStatusData}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#d1fae5" />
-                  <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                  <YAxis allowDecimals={false} stroke="#64748b" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_COLOR} vertical={false} />
+                  <XAxis
+                    dataKey="name"
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
+                  <YAxis
+                    allowDecimals={false}
+                    stroke={CHART_AXIS_COLOR}
+                    fontSize={12}
+                    tickLine={false}
+                    axisLine={false}
+                  />
                   <Tooltip />
                   <Bar dataKey="value" fill="#059669" radius={[6, 6, 0, 0]} />
                 </BarChart>
@@ -235,7 +281,7 @@ export function ReportsPage() {
           </section>
 
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-[0.8fr_1.2fr]">
-            <ChartPanel title="Patient Growth" subtitle="Patient records">
+            <ChartPanel title="Patient growth" subtitle="Patient records">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <CompactMetric
                   label="New in period"
@@ -248,7 +294,7 @@ export function ReportsPage() {
               </div>
             </ChartPanel>
 
-            <ChartPanel title="Top Operation Types" subtitle="Most common treatments">
+            <ChartPanel title="Top operation types" subtitle="Most common treatments">
               {operationTypeData.length === 0 ? (
                 <MiniEmpty title="No operation types" />
               ) : (
@@ -295,116 +341,13 @@ export function ReportsPage() {
               helper={`${reports.operations.completedOperations} completed`}
             />
             <ReportStat
-              label="Cancelled Invoices"
+              label="Cancelled invoices"
               value={String(reports.financial.cancelledInvoices)}
               helper="Current period"
             />
           </section>
         </>
       ) : null}
-    </div>
-  )
-}
-
-function DateInput({
-  id,
-  label,
-  value,
-  onChange,
-}: {
-  id: string
-  label: string
-  value: string
-  onChange: (value: string) => void
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-2 block text-sm font-medium text-slate-700">
-        {label}
-      </label>
-      <input
-        id={id}
-        type="date"
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-      />
-    </div>
-  )
-}
-
-function ReportStat({
-  label,
-  value,
-  helper,
-}: {
-  label: string
-  value: string
-  helper: string
-}) {
-  return (
-    <div className="rounded-lg border border-slate-200 bg-white p-5">
-      <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
-      <p className="mt-1 text-sm text-slate-500">{helper}</p>
-    </div>
-  )
-}
-
-function ChartPanel({
-  title,
-  subtitle,
-  children,
-}: {
-  title: string
-  subtitle: string
-  children: React.ReactNode
-}) {
-  return (
-    <section className="rounded-lg border border-slate-200 bg-white p-5">
-      <div className="mb-4">
-        <h2 className="text-base font-medium text-slate-900">{title}</h2>
-        <p className="mt-0.5 text-sm text-slate-500">{subtitle}</p>
-      </div>
-      {children}
-    </section>
-  )
-}
-
-function CompactMetric({ label, value }: { label: string; value: number }) {
-  return (
-    <div className="rounded-lg border border-slate-200 bg-slate-50 p-5">
-      <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-3xl font-semibold text-slate-900">{value}</p>
-    </div>
-  )
-}
-
-function LegendList({ data }: { data: Array<{ name: string; value: number }> }) {
-  if (data.length === 0) return null
-
-  return (
-    <div className="mt-3 grid grid-cols-1 gap-2 text-sm sm:grid-cols-2">
-      {data.map((item, index) => (
-        <div key={item.name} className="flex items-center justify-between gap-3">
-          <span className="inline-flex items-center gap-2 text-slate-600">
-            <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: CHART_COLORS[index % CHART_COLORS.length] }}
-            />
-            {item.name}
-          </span>
-          <span className="font-semibold text-slate-900">{item.value}</span>
-        </div>
-      ))}
-    </div>
-  )
-}
-
-function MiniEmpty({ title }: { title: string }) {
-  return (
-    <div className="flex h-[280px] items-center justify-center rounded-lg bg-slate-50 text-sm text-slate-500">
-      {title}
     </div>
   )
 }

@@ -103,7 +103,7 @@ export function PatientsListPage() {
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Add patient
@@ -146,47 +146,61 @@ export function PatientsListPage() {
             <>
               {/* Desktop table */}
               <div className="hidden md:block">
-                <div className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500">
-                  <div>Name</div>
-                  <div>Date of birth</div>
-                  <div>Gender</div>
-                  <div>Phone</div>
-                  <div>Email</div>
-                </div>
-
-                <div className="divide-y divide-slate-100">
-                  {patients.map((patient) => (
-                    <Link
-                      key={patient.id}
-                      to={`/patients/${patient.id}`}
-                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 px-5 py-4 transition hover:bg-slate-50"
+                <div
+                  role="table"
+                  aria-label="Patients"
+                  className="text-left"
+                >
+                  <div role="rowgroup">
+                    <div
+                      role="row"
+                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
                     >
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-slate-900">
-                          {formatFullName(patient.firstName, patient.lastName)}
-                        </p>
-                        <p className="text-xs text-slate-500">
-                          Age {patient.age}
-                        </p>
-                      </div>
+                      <div role="columnheader">Name</div>
+                      <div role="columnheader">Date of birth</div>
+                      <div role="columnheader">Gender</div>
+                      <div role="columnheader">Phone</div>
+                      <div role="columnheader">Email</div>
+                    </div>
+                  </div>
 
-                      <div className="text-sm text-slate-700">
-                        {formatDate(patient.dateOfBirth)}
-                      </div>
+                  <div role="rowgroup" className="divide-y divide-slate-100">
+                    {patients.map((patient) => (
+                      <div
+                        key={patient.id}
+                        role="row"
+                        className="relative grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 px-5 py-4 transition hover:bg-slate-50"
+                      >
+                        <div role="cell" className="min-w-0">
+                          <Link
+                            to={`/patients/${patient.id}`}
+                            className="block truncate text-sm font-medium text-slate-900 after:absolute after:inset-0 after:content-['']"
+                          >
+                            {formatFullName(patient.firstName, patient.lastName)}
+                            <span className="block text-xs font-normal text-slate-500">
+                              Age {patient.age}
+                            </span>
+                          </Link>
+                        </div>
 
-                      <div className="text-sm text-slate-700">
-                        {patient.gender}
-                      </div>
+                        <div role="cell" className="text-sm text-slate-700">
+                          {formatDate(patient.dateOfBirth)}
+                        </div>
 
-                      <div className="truncate text-sm text-slate-700">
-                        {patient.phone || '—'}
-                      </div>
+                        <div role="cell" className="text-sm text-slate-700">
+                          {patient.gender}
+                        </div>
 
-                      <div className="truncate text-sm text-slate-700">
-                        {patient.email || '—'}
+                        <div role="cell" className="truncate text-sm text-slate-700">
+                          {patient.phone || '—'}
+                        </div>
+
+                        <div role="cell" className="truncate text-sm text-slate-700">
+                          {patient.email || '—'}
+                        </div>
                       </div>
-                    </Link>
-                  ))}
+                    ))}
+                  </div>
                 </div>
               </div>
 

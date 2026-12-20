@@ -2,6 +2,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { noteSchema, type NoteFormValues } from '../../validation/noteSchema'
 import type { Appointment } from '../../types/appointment.types'
+import { inputClassName, labelClassName } from '../../utils/formStyles'
 
 interface NoteFormProps {
   appointments: Appointment[]
@@ -27,17 +28,14 @@ export function NoteForm({
     },
   })
 
-  const inputClassName =
-    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
 
-  const labelClassName = 'mb-1.5 block text-sm font-medium text-slate-700'
 
   return (
     <form onSubmit={handleSubmit(onSubmit)}>
       <div className="space-y-5 p-5 sm:p-6">
         <div>
           <label htmlFor="appointmentId" className={labelClassName}>
-            Related Appointment
+            Related appointment
           </label>
 
           <Controller
@@ -72,7 +70,7 @@ export function NoteForm({
 
         <div>
           <label htmlFor="content" className={labelClassName}>
-            Clinical Note
+            Clinical note
           </label>
           <textarea
             id="content"

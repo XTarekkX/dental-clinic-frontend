@@ -30,3 +30,9 @@ export const formatMonthYear = (value: string | Date) => {
 export const formatFullName = (firstName?: string, lastName?: string) => {
   return `${firstName ?? ''} ${lastName ?? ''}`.trim() || '-'
 }
+
+/** Sentence-case label for an auth role (DOCTOR -> Doctor). */
+export const formatRoleLabel = (role?: string | null) => {
+  const value = role ?? 'DOCTOR'
+  return value.charAt(0) + value.slice(1).toLowerCase()
+}
