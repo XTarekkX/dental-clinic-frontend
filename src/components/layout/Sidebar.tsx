@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ChevronDown, LogOut, X, Stethoscope } from 'lucide-react'
-import { NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { logout } from '../../api/auth.api'
 import { useAuthStore } from '../../store/authStore'
@@ -22,36 +22,21 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
     ? `Dr. ${user.firstName} ${user.lastName}`
     : 'Doctor'
 
-  const location = useLocation()
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({})
-
   const visibleItems = (items: NavigationItem[]) =>
     items.filter((item) => {
       if (!item.roles) return true
       return user ? item.roles.includes(user.role) : false
     })
 
-  const isItemActive = (item: NavigationItem) =>
-    item.path === APP_ROUTES.dashboard
-      ? location.pathname === APP_ROUTES.dashboard
-      : location.pathname === item.path ||
-        location.pathname.startsWith(`${item.path}/`)
-
-  const isGroupExpanded = (group: (typeof navigationGroups)[number]) => {
-    const override = collapsedGroups[group.id]
-    if (override !== undefined) return override
-    // Secondary groups open automatically when one of their items is active.
-    return !group.collapsedByDefault || visibleItems(group.items).some(isItemActive)
-  }
+  const isGroupExpanded = (group: (typeof navigationGroups)[number]) =>
+    collapsedGroups[group.id] ?? true
 
   const toggleGroup = (group: (typeof navigationGroups)[number]) =>
-    setCollapsedGroups((prev) => {
-      const current =
-        prev[group.id] ??
-        (!group.collapsedByDefault ||
-          visibleItems(group.items).some(isItemActive))
-      return { ...prev, [group.id]: !current }
-    })
+    setCollapsedGroups((prev) => ({
+      ...prev,
+      [group.id]: !(prev[group.id] ?? true),
+    }))
 
   const handleLogout = async () => {
     try {
@@ -121,13 +106,15 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
               return (
                 <div key={group.id}>
-                  {group.collapsedByDefault ? (
+                  {group.collapsible ? (
                     <button
                       type="button"
                       onClick={() => toggleGroup(group)}
                       aria-expanded={expanded}
                       aria-controls={`nav-group-${group.id}`}
-                      className="flex w-full items-center justify-between rounded-md px-4 py-0 text-left transition hover:text-slate-600"
+                      aria-label={`${expanded ? 'Collapse' : 'Expand'} ${group.label}`}
+                      title={`${expanded ? 'Collapse' : 'Expand'} ${group.label}`}
+                      className="flex w-full items-center justify-between rounded-md px-4 py-0 text-left transition hover:bg-slate-50"
                     >
                       {groupTitle}
                       <ChevronDown

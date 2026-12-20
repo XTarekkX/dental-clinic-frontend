@@ -23,8 +23,8 @@ export interface NavigationGroup {
   /** Small title rendered above the group's items. */
   label: string
   items: NavigationItem[]
-  /** Secondary / less-used groups start collapsed until opened or visited. */
-  collapsedByDefault?: boolean
+  /** Groups with a toggle stay open by default but can be collapsed by the user. */
+  collapsible?: boolean
 }
 
 export const navigationGroups: NavigationGroup[] = [
@@ -73,7 +73,7 @@ export const navigationGroups: NavigationGroup[] = [
   {
     id: 'insights',
     label: 'Insights',
-    collapsedByDefault: true,
+    collapsible: true,
     items: [
       {
         label: 'Reports',
