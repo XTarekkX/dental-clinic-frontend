@@ -71,7 +71,7 @@ export function PaymentsPage() {
         </div>
 
         {/* Patient filter */}
-        <section className="rounded-lg border border-slate-200 bg-white p-5">
+        <div>
           <label
             htmlFor="patientPaymentFilter"
             className={labelClassName}
@@ -87,7 +87,7 @@ export function PaymentsPage() {
               )
             }
             disabled={isLoadingPatients}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:max-w-md"
           >
             <option value="">
               {isLoadingPatients ? 'Loading patients...' : 'Select a patient'}
@@ -98,23 +98,23 @@ export function PaymentsPage() {
               </option>
             ))}
           </select>
-        </section>
+        </div>
 
         {/* Summary stats */}
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Total collected</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(totalCollected)}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Cash</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(cashTotal)}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Card</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(cardTotal)}

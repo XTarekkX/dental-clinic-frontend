@@ -116,22 +116,20 @@ export function ReportsPage() {
         />
       </div>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <DateInput
-            id="reportStartDate"
-            label="Start date"
-            value={startDate}
-            onChange={setStartDate}
-          />
-          <DateInput
-            id="reportEndDate"
-            label="End date"
-            value={endDate}
-            onChange={setEndDate}
-          />
-        </div>
-      </section>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <DateInput
+          id="reportStartDate"
+          label="Start date"
+          value={startDate}
+          onChange={setStartDate}
+        />
+        <DateInput
+          id="reportEndDate"
+          label="End date"
+          value={endDate}
+          onChange={setEndDate}
+        />
+      </div>
 
       {reportsQuery.isLoading ? (
         <div className="space-y-4" role="status" aria-label="Loading reports">

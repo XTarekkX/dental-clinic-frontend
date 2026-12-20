@@ -62,22 +62,20 @@ export function ClinicReportsPage() {
       </div>
 
       {/* Date filters */}
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <DateInput
-            id="clinicReportStartDate"
-            label="Start date"
-            value={startDate}
-            onChange={setStartDate}
-          />
-          <DateInput
-            id="clinicReportEndDate"
-            label="End date"
-            value={endDate}
-            onChange={setEndDate}
-          />
-        </div>
-      </section>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <DateInput
+          id="clinicReportStartDate"
+          label="Start date"
+          value={startDate}
+          onChange={setStartDate}
+        />
+        <DateInput
+          id="clinicReportEndDate"
+          label="End date"
+          value={endDate}
+          onChange={setEndDate}
+        />
+      </div>
 
       {reportQuery.isLoading ? (
         <div
@@ -98,7 +96,7 @@ export function ClinicReportsPage() {
         <>
           {/* Summary stats */}
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <div>
               <p className="text-sm text-slate-500">Collected</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {formatCurrency(report.totalCollected)}
@@ -107,7 +105,7 @@ export function ClinicReportsPage() {
                 {report.payments.length} payments
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <div>
               <p className="text-sm text-slate-500">Expenses</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {formatCurrency(report.totalExpenses)}
@@ -116,7 +114,7 @@ export function ClinicReportsPage() {
                 {report.expenses.length} records
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <div>
               <p className="text-sm text-slate-500">Net profit</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {formatCurrency(report.netProfit)}
@@ -125,7 +123,7 @@ export function ClinicReportsPage() {
                 Collected minus expenses
               </p>
             </div>
-            <div className="rounded-lg border border-slate-200 bg-white p-5">
+            <div>
               <p className="text-sm text-slate-500">Appointments</p>
               <p className="mt-1 text-2xl font-semibold text-slate-900">
                 {report.totalAppointments}

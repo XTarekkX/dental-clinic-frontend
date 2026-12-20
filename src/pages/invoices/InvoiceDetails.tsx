@@ -36,7 +36,7 @@ export function InvoiceDetails({
         <DetailStat label="Net" value={formatCurrency(invoice.netAmount)} />
         <DetailStat label="Paid" value={formatCurrency(invoice.amountPaid)} />
         <DetailStat label="Balance" value={formatCurrency(invoice.balanceDue)} />
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <div>
           <p className="text-xs text-slate-500">Status</p>
           <div className="mt-2">
             <InvoiceStatusBadge status={invoice.status} />
@@ -44,7 +44,7 @@ export function InvoiceDetails({
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
         <div>
           <p className="font-medium text-slate-900">{invoice.invoiceNumber}</p>
           <p className="mt-1 text-slate-600">{invoice.patientFullName}</p>
@@ -126,7 +126,7 @@ export function InvoiceDetails({
 
 function DetailStat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-4">
+    <div>
       <p className="text-xs text-slate-500">{label}</p>
       <p className="mt-1 text-lg font-semibold text-slate-900">{value}</p>
     </div>

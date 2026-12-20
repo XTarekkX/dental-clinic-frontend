@@ -32,34 +32,36 @@ export function PatientAppointmentsTab({
         {appointments.length} appointment{appointments.length !== 1 ? 's' : ''}
       </p>
 
-      {appointments.map((appointment) => (
-        <button
-          key={appointment.id}
-          type="button"
-          onClick={() => onSelectAppointment?.(appointment.id)}
-          className="block w-full rounded-lg border border-slate-200 bg-white p-4 text-left transition hover:bg-slate-50"
-        >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="min-w-0">
-              <h3 className="text-sm font-medium text-slate-900">
-                {appointment.reason}
-              </h3>
-              <p className="mt-1 text-sm text-slate-500">
-                {appointment.doctorFullName}
-              </p>
-              <div className="mt-2 flex flex-wrap gap-3 text-sm text-slate-600">
-                <span>
-                  {formatDate(appointment.scheduledAt)} at{' '}
-                  {formatTime(appointment.scheduledAt)}
-                </span>
-                <span>{appointment.durationMinutes} mins</span>
+      <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
+        {appointments.map((appointment) => (
+          <button
+            key={appointment.id}
+            type="button"
+            onClick={() => onSelectAppointment?.(appointment.id)}
+            className="block w-full px-4 py-4 text-left transition hover:bg-slate-50"
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h3 className="text-sm font-medium text-slate-900">
+                  {appointment.reason}
+                </h3>
+                <p className="mt-1 text-sm text-slate-500">
+                  {appointment.doctorFullName}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-3 text-sm text-slate-600">
+                  <span>
+                    {formatDate(appointment.scheduledAt)} at{' '}
+                    {formatTime(appointment.scheduledAt)}
+                  </span>
+                  <span>{appointment.durationMinutes} mins</span>
+                </div>
               </div>
-            </div>
 
-            <StatusBadge status={appointment.status} />
-          </div>
-        </button>
-      ))}
+              <StatusBadge status={appointment.status} />
+            </div>
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

@@ -35,13 +35,14 @@ export function PatientOperationsTab({
         {operations.length} operation{operations.length !== 1 ? 's' : ''}
       </p>
 
-      {operations.map((operation) => (
-        <button
-          key={operation.id}
-          type="button"
-          onClick={() => onSelectOperation?.(operation.id)}
-          className="block w-full rounded-lg border border-slate-200 bg-white p-4 text-left transition hover:bg-slate-50"
-        >
+      <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
+        {operations.map((operation) => (
+          <button
+            key={operation.id}
+            type="button"
+            onClick={() => onSelectOperation?.(operation.id)}
+            className="block w-full px-4 py-4 text-left transition hover:bg-slate-50"
+          >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2">
@@ -91,8 +92,9 @@ export function PatientOperationsTab({
               )}
             </div>
           )}
-        </button>
-      ))}
+          </button>
+        ))}
+      </div>
     </div>
   )
 }

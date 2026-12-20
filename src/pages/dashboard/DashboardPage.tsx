@@ -78,10 +78,7 @@ export function DashboardPage() {
       {/* Stats */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
         {statCards.map((card) => (
-          <article
-            key={card.title}
-            className="rounded-lg border border-slate-200 bg-white p-5"
-          >
+          <article key={card.title}>
             <p className="text-sm text-slate-500">{card.title}</p>
             <p className="mt-2 text-2xl font-semibold text-slate-900">
               {card.value}
