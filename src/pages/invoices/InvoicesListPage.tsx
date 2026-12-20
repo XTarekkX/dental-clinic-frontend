@@ -208,21 +208,21 @@ export function InvoicesListPage() {
         </div>
 
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Total invoices</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {data?.totalElements ?? 0}
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Open balance</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(totalOpenBalance)}
             </p>
           </div>
 
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Paid on this page</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(totalPaid)}

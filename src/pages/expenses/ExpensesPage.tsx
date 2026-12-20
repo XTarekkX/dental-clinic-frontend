@@ -163,19 +163,19 @@ export function ExpensesPage() {
 
         {/* Summary stats */}
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Total in range</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(totalExpenses)}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Largest item</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {formatCurrency(largestExpense)}
             </p>
           </div>
-          <div className="rounded-lg border border-slate-200 bg-white p-5">
+          <div>
             <p className="text-sm text-slate-500">Categories</p>
             <p className="mt-1 text-2xl font-semibold text-slate-900">
               {categoryCount}
@@ -184,45 +184,43 @@ export function ExpensesPage() {
         </section>
 
         {/* Date filters */}
-        <section className="rounded-lg border border-slate-200 bg-white p-5">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <label
-                htmlFor="expenseStartDate"
-                className={labelClassName}
-              >
-                Start date
-              </label>
-              <input
-                id="expenseStartDate"
-                type="date"
-                value={startDate}
-                onChange={(event) =>
-                  handleDateChange('startDate', event.target.value)
-                }
-                className={inputClassName}
-              />
-            </div>
-
-            <div>
-              <label
-                htmlFor="expenseEndDate"
-                className={labelClassName}
-              >
-                End date
-              </label>
-              <input
-                id="expenseEndDate"
-                type="date"
-                value={endDate}
-                onChange={(event) =>
-                  handleDateChange('endDate', event.target.value)
-                }
-                className={inputClassName}
-              />
-            </div>
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label
+              htmlFor="expenseStartDate"
+              className={labelClassName}
+            >
+              Start date
+            </label>
+            <input
+              id="expenseStartDate"
+              type="date"
+              value={startDate}
+              onChange={(event) =>
+                handleDateChange('startDate', event.target.value)
+              }
+              className={inputClassName}
+            />
           </div>
-        </section>
+
+          <div>
+            <label
+              htmlFor="expenseEndDate"
+              className={labelClassName}
+            >
+              End date
+            </label>
+            <input
+              id="expenseEndDate"
+              type="date"
+              value={endDate}
+              onChange={(event) =>
+                handleDateChange('endDate', event.target.value)
+              }
+              className={inputClassName}
+            />
+          </div>
+        </div>
 
         {/* Expense list */}
         <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">

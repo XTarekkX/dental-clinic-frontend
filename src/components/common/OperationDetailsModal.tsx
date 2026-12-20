@@ -127,55 +127,53 @@ export function OperationDetailsModal({
           />
         ) : (
           <div className="space-y-5 p-5 sm:p-6">
-            <section className="rounded-lg border border-slate-200 bg-white p-5">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="text-lg font-medium text-slate-900">
-                    {operation.operationType}
-                  </h3>
-                  <p className="mt-1 text-sm leading-6 text-slate-600">
-                    {operation.dentalProblem || 'No dental problem recorded'}
-                  </p>
-                </div>
-
-                <span
-                  className={[
-                    'inline-flex w-fit rounded-md px-2 py-1 text-xs font-medium',
-                    operationStatusClasses[operation.status],
-                  ].join(' ')}
-                >
-                  {operationStatusLabels[operation.status]}
-                </span>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h3 className="text-lg font-medium text-slate-900">
+                  {operation.operationType}
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-slate-600">
+                  {operation.dentalProblem || 'No dental problem recorded'}
+                </p>
               </div>
 
-              <p className="mt-3 text-sm leading-6 text-slate-500">
-                {operationStatusDescriptions[operation.status]}
-              </p>
-            </section>
+              <span
+                className={[
+                  'inline-flex w-fit rounded-md px-2 py-1 text-xs font-medium',
+                  operationStatusClasses[operation.status],
+                ].join(' ')}
+              >
+                {operationStatusLabels[operation.status]}
+              </span>
+            </div>
 
-            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-slate-200 bg-white p-4">
+            <p className="text-sm leading-6 text-slate-500">
+              {operationStatusDescriptions[operation.status]}
+            </p>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
                 <p className="text-xs text-slate-500">Doctor</p>
                 <p className="mt-1 text-sm text-slate-900">
                   {operation.doctorFullName}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-white p-4">
+              <div>
                 <p className="text-xs text-slate-500">Tooth</p>
                 <p className="mt-1 text-sm text-slate-900">
                   {operation.toothNumber || '—'}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-white p-4">
+              <div>
                 <p className="text-xs text-slate-500">Created</p>
                 <p className="mt-1 text-sm text-slate-900">
                   {formatDateTime(operation.createdAt)}
                 </p>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-white p-4">
+              <div>
                 <p className="text-xs text-slate-500">Linked appointment</p>
                 {linkedAppointment ? (
                   <p className="mt-1 text-sm leading-6 text-slate-900">
@@ -194,27 +192,31 @@ export function OperationDetailsModal({
                   </p>
                 )}
               </div>
-            </section>
+            </div>
 
-            <section className="rounded-lg border border-slate-200 bg-white p-5">
-              <p className="text-sm font-medium text-slate-900">Treatment plan</p>
+            <div>
+              <p className="text-sm font-medium text-slate-900">
+                Treatment plan
+              </p>
               <p className="mt-1 text-sm leading-6 text-slate-700">
                 {operation.treatmentPlan || 'No treatment plan recorded'}
               </p>
 
               {operation.notes && (
                 <>
-                  <p className="mt-4 text-sm font-medium text-slate-900">Notes</p>
+                  <p className="mt-4 text-sm font-medium text-slate-900">
+                    Notes
+                  </p>
                   <p className="mt-1 text-sm leading-6 text-slate-700">
                     {operation.notes}
                   </p>
                 </>
               )}
-            </section>
+            </div>
 
             {canManageOperation && (
               <>
-                <section className="rounded-lg border border-slate-200 bg-slate-50 p-5">
+                <div className="border-t border-slate-200 pt-4">
                   <h4 className="text-sm font-medium text-slate-900">
                     Status actions
                   </h4>
@@ -244,9 +246,9 @@ export function OperationDetailsModal({
                       ))}
                     </div>
                   )}
-                </section>
+                </div>
 
-                <div className="flex flex-col-reverse gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:pt-5">
+                <div className="flex flex-col-reverse gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setIsDeleteOpen(true)}

@@ -39,39 +39,37 @@ export function PatientDetailHeader({
         Back to patients
       </Link>
 
-      <section className="rounded-lg border border-slate-200 bg-white p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
-              {formatFullName(patient.firstName, patient.lastName)}
-            </h1>
-            <p className="mt-1 text-sm text-slate-500">
-              Patient ID #{patient.id}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-4 text-sm text-slate-600">
-            <span>
-              <span className="font-medium text-slate-900">
-                {counts.appointments}
-              </span>{' '}
-              appointments
-            </span>
-            <span>
-              <span className="font-medium text-slate-900">
-                {counts.notes}
-              </span>{' '}
-              notes
-            </span>
-            <span>
-              <span className="font-medium text-slate-900">
-                {counts.operations}
-              </span>{' '}
-              operations
-            </span>
-          </div>
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+            {formatFullName(patient.firstName, patient.lastName)}
+          </h1>
+          <p className="mt-1 text-sm text-slate-500">
+            Patient ID #{patient.id}
+          </p>
         </div>
-      </section>
+
+        <div className="flex flex-wrap gap-4 text-sm text-slate-600">
+          <span>
+            <span className="font-medium text-slate-900">
+              {counts.appointments}
+            </span>{' '}
+            appointments
+          </span>
+          <span>
+            <span className="font-medium text-slate-900">
+              {counts.notes}
+            </span>{' '}
+            notes
+          </span>
+          <span>
+            <span className="font-medium text-slate-900">
+              {counts.operations}
+            </span>{' '}
+            operations
+          </span>
+        </div>
+      </div>
 
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <Tabs

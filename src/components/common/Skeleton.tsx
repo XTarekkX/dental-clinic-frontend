@@ -15,10 +15,7 @@ export function SkeletonCards({ count = 4 }: { count?: number }) {
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-4">
       {Array.from({ length: count }, (_, index) => (
-        <div
-          key={index}
-          className="rounded-lg border border-slate-200 bg-white p-5"
-        >
+        <div key={index}>
           <Skeleton className="h-3 w-24" />
           <Skeleton className="mt-3 h-7 w-16" />
           <Skeleton className="mt-2 h-3 w-32" />
