@@ -41,7 +41,7 @@ export function EditNoteForm({
             rows={8}
             {...register('content')}
             className={`${inputClassName} resize-none`}
-            placeholder="Update the clinical note..."
+            placeholder="Clinical note"
           />
           {errors.content && (
             <p className="mt-1 text-xs text-red-600">{errors.content.message}</p>

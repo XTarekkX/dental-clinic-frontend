@@ -141,7 +141,7 @@ export function EditOperationForm({
             }
             onBlur={() => trigger('operationType')}
             getOptionLabel={(operationType) => operationType}
-            placeholder="Search operation type..."
+            placeholder="Search"
             errorMessage={errors.operationType?.message}
             disabled={isSubmitting}
           />
@@ -179,7 +179,7 @@ export function EditOperationForm({
             rows={4}
             {...register('dentalProblem')}
             className={`${inputClassName} resize-none`}
-            placeholder="Describe the dental problem..."
+            placeholder="Dental problem"
           />
           {errors.dentalProblem && (
             <p className="mt-1 text-xs text-red-600">
@@ -200,7 +200,7 @@ export function EditOperationForm({
             rows={4}
             {...register('treatmentPlan')}
             className={`${inputClassName} resize-none`}
-            placeholder="Describe the treatment plan..."
+            placeholder="Treatment plan"
           />
           {errors.treatmentPlan && (
             <p className="mt-1 text-xs text-red-600">
@@ -244,7 +244,7 @@ export function EditOperationForm({
             rows={4}
             {...register('notes')}
             className={`${inputClassName} resize-none`}
-            placeholder="Additional notes..."
+            placeholder="Notes"
           />
           {errors.notes && (
             <p className="mt-1 text-xs text-red-600">

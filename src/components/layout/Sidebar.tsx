@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ChevronDown, LogOut, X, Stethoscope } from 'lucide-react'
+import { ChevronDown, LogOut, X } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { logout } from '../../api/auth.api'
@@ -69,7 +69,16 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-5">
           <div className="flex items-center gap-3">
-            <Stethoscope className="h-5 w-5 text-emerald-600" />
+            <span
+              aria-hidden="true"
+              className="flex h-9 w-9 shrink-0 items-start justify-center overflow-hidden"
+            >
+              <img
+                src="/clinic-logo.png"
+                alt=""
+                className="-mt-1 h-[62px] w-[71px] max-w-none"
+              />
+            </span>
             <div>
               <p className="text-base font-semibold text-slate-900">
                 Tarek&apos;s Clinic
@@ -99,7 +108,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
               const expanded = isGroupExpanded(group)
               const groupTitle = (
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-medium text-slate-500">
                   {group.label}
                 </span>
               )
@@ -114,7 +123,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                       aria-controls={`nav-group-${group.id}`}
                       aria-label={`${expanded ? 'Collapse' : 'Expand'} ${group.label}`}
                       title={`${expanded ? 'Collapse' : 'Expand'} ${group.label}`}
-                      className="flex w-full items-center justify-between rounded-md px-4 py-0 text-left transition hover:bg-slate-50"
+                      className="flex w-full items-center justify-between rounded-md px-4 pb-2 text-left transition hover:bg-slate-50"
                     >
                       {groupTitle}
                       <ChevronDown
@@ -126,7 +135,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                       />
                     </button>
                   ) : (
-                    <h2 className="px-4 py-0">{groupTitle}</h2>
+                    <h2 className="px-4 pb-2">{groupTitle}</h2>
                   )}
 
                   <div
@@ -144,7 +153,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                           onClick={onCloseMobile}
                           className={({ isActive }) =>
                             [
-                              'group flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition',
+                              'group flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition',
                               isActive
                                 ? 'bg-emerald-50 text-emerald-700'
                                 : 'text-slate-700 hover:bg-slate-50 hover:text-slate-900',

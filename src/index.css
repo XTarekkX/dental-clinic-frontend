@@ -74,23 +74,29 @@ img {
   color: #0f172a;
 }
 
+/* Calendar toolbar buttons are chrome, not the one action — neutral slate,
+   with the active view marked by weight and surface, not a saturated fill. */
 .fc .fc-button {
-  background: #059669 !important;
-  border-color: #059669 !important;
+  background: #ffffff !important;
+  border-color: #e2e8f0 !important;
   box-shadow: none !important;
   border-radius: 8px !important;
   padding: 0.5rem 0.85rem !important;
+  color: #334155 !important;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .fc .fc-button:hover,
 .fc .fc-button:focus {
-  background: #047857 !important;
-  border-color: #047857 !important;
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
 }
 
 .fc .fc-button-primary:not(:disabled).fc-button-active {
-  background: #065f46 !important;
-  border-color: #065f46 !important;
+  background: #0f172a !important;
+  border-color: #0f172a !important;
+  color: #ffffff !important;
 }
 
 .fc .fc-col-header-cell-cushion,
@@ -170,7 +176,7 @@ img {
   text-overflow: ellipsis;
   white-space: nowrap;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   color: #ffffff;
   line-height: 1.25;
 }

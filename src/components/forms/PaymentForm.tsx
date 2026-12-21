@@ -141,7 +141,7 @@ export function PaymentForm({
             rows={3}
             {...register('notes')}
             className={`${inputClassName} resize-none`}
-            placeholder="Payment notes..."
+            placeholder="Notes"
           />
           {errors.notes && (
             <p className="mt-1 text-xs text-red-600">{errors.notes.message}</p>

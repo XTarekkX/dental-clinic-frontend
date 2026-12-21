@@ -19,8 +19,8 @@ const iconButtonClass =
   'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50'
 
 /**
- * Three direct actions (view, edit, record payment) plus an overflow menu for
- * the rest, so a row never exposes more than three buttons (guideline §3).
+ * Two direct actions (view, record payment) plus an overflow menu for the
+ * rest, so a row never exposes more than three buttons (guideline §3).
  * Destructive actions live inside the menu, separated by a divider.
  */
 export function InvoiceRowActions({
@@ -34,6 +34,16 @@ export function InvoiceRowActions({
   onDelete,
 }: InvoiceRowActionsProps) {
   const menuItems: ActionMenuItem[] = [
+    {
+      label: `Edit ${invoice.invoiceNumber}`,
+      icon: Edit3,
+      onClick: onEdit,
+      disabled: invoice.status !== 'DRAFT' || isMutating,
+      disabledReason:
+        invoice.status !== 'DRAFT'
+          ? `Only draft invoices can be edited — this one is ${invoiceStatusLabels[invoice.status].toLowerCase()}`
+          : 'Another invoice action is still running',
+    },
     {
       label: `Issue ${invoice.invoiceNumber}`,
       icon: Send,
@@ -68,10 +78,6 @@ export function InvoiceRowActions({
     },
   ]
 
-  const editReason =
-    invoice.status !== 'DRAFT'
-      ? `Only draft invoices can be edited — this one is ${invoiceStatusLabels[invoice.status].toLowerCase()}`
-      : undefined
   const payReason = !canRecordPayment(invoice)
     ? invoice.balanceDue <= 0
       ? 'This invoice is fully paid'
@@ -88,17 +94,6 @@ export function InvoiceRowActions({
         className={iconButtonClass}
       >
         <ReceiptText className="h-4 w-4" aria-hidden="true" />
-      </button>
-
-      <button
-        type="button"
-        aria-label={`Edit ${invoice.invoiceNumber}`}
-        title={editReason ?? `Edit ${invoice.invoiceNumber}`}
-        onClick={onEdit}
-        disabled={invoice.status !== 'DRAFT'}
-        className={iconButtonClass}
-      >
-        <Edit3 className="h-4 w-4" aria-hidden="true" />
       </button>
 
       <button

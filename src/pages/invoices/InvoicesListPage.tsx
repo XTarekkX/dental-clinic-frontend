@@ -24,7 +24,11 @@ import {
   InvoiceDetails,
   InvoiceStatusBadge,
 } from './InvoiceDetails'
-import { formatCurrency, formatDate } from '../../utils/formatters'
+import {
+  formatCount,
+  formatCurrency,
+  formatDate,
+} from '../../utils/formatters'
 import { invoiceStatusLabel } from '../../utils/status'
 import { isInvoiceOverdue } from '../../utils/invoiceUtils'
 import { parsePageParam, setPageParam } from '../../utils/urlParams'
@@ -48,10 +52,12 @@ const STATUS_OPTIONS: Array<InvoiceStatus | ''> = [
 const GRID_COLUMNS =
   'grid grid-cols-[1.1fr_1.4fr_1fr_0.9fr_0.9fr_1.7fr] items-center gap-4'
 
-const dueDateLabel = (invoice: Invoice) =>
-  isInvoiceOverdue(invoice)
+const dueDateLabel = (invoice: Invoice): string | null => {
+  if (!invoice.dueDate) return null
+  return isInvoiceOverdue(invoice)
     ? `Overdue · due ${formatDate(invoice.dueDate)}`
     : `Due ${formatDate(invoice.dueDate)}`
+}
 
 export function InvoicesListPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -210,21 +216,21 @@ export function InvoicesListPage() {
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <p className="text-sm text-slate-500">Total invoices</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
-              {data?.totalElements ?? 0}
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+              {formatCount(data?.totalElements ?? 0)}
             </p>
           </div>
 
           <div>
             <p className="text-sm text-slate-500">Open balance</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
               {formatCurrency(totalOpenBalance)}
             </p>
           </div>
 
           <div>
-            <p className="text-sm text-slate-500">Paid on this page</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
+            <p className="text-sm text-slate-500">Paid</p>
+            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
               {formatCurrency(totalPaid)}
             </p>
           </div>
@@ -287,8 +293,8 @@ export function InvoicesListPage() {
                       <div role="columnheader">Invoice</div>
                       <div role="columnheader">Patient</div>
                       <div role="columnheader">Status</div>
-                      <div role="columnheader">Net</div>
-                      <div role="columnheader">Balance</div>
+                      <div role="columnheader" className="text-right">Net</div>
+                      <div role="columnheader" className="text-right">Balance</div>
                       <div role="columnheader">Actions</div>
                     </div>
                   </div>
@@ -309,15 +315,17 @@ export function InvoicesListPage() {
                             <p className="truncate text-sm font-medium text-slate-900">
                               {invoice.invoiceNumber}
                             </p>
-                            <p
-                              className={`mt-1 text-xs ${
-                                isInvoiceOverdue(invoice)
-                                  ? 'font-medium text-red-600'
-                                  : 'text-slate-500'
-                              }`}
-                            >
-                              {dueDateLabel(invoice)}
-                            </p>
+                            {dueDateLabel(invoice) && (
+                              <p
+                                className={`mt-1 text-xs ${
+                                  isInvoiceOverdue(invoice)
+                                    ? 'font-medium text-red-600'
+                                    : 'text-slate-500'
+                                }`}
+                              >
+                                {dueDateLabel(invoice)}
+                              </p>
+                            )}
                           </button>
                         </div>
 
@@ -334,15 +342,17 @@ export function InvoicesListPage() {
                           <InvoiceStatusBadge status={invoice.status} />
                         </div>
 
-                        <div role="cell" className="text-sm text-slate-900">
+                        <div role="cell" className="text-right text-sm tabular-nums text-slate-900">
                           {formatCurrency(invoice.netAmount)}
                         </div>
 
-                        <div role="cell" className="text-sm font-medium text-slate-900">
+                        <div role="cell" className="text-right text-sm font-medium tabular-nums text-slate-900">
                           {formatCurrency(invoice.balanceDue)}
                         </div>
 
-                        <div role="cell">{rowActions(invoice)}</div>
+                        <div role="cell" className="flex justify-end">
+                          {rowActions(invoice)}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -365,15 +375,17 @@ export function InvoicesListPage() {
                         <p className="mt-1 text-sm text-slate-700">
                           {invoice.patientFullName}
                         </p>
-                        <p
-                          className={`mt-1 text-xs ${
-                            isInvoiceOverdue(invoice)
-                              ? 'font-medium text-red-600'
-                              : 'text-slate-500'
-                          }`}
-                        >
-                          {dueDateLabel(invoice)}
-                        </p>
+                        {dueDateLabel(invoice) && (
+                          <p
+                            className={`mt-1 text-xs ${
+                              isInvoiceOverdue(invoice)
+                                ? 'font-medium text-red-600'
+                                : 'text-slate-500'
+                            }`}
+                          >
+                            {dueDateLabel(invoice)}
+                          </p>
+                        )}
                       </button>
                       <InvoiceStatusBadge status={invoice.status} />
                     </div>

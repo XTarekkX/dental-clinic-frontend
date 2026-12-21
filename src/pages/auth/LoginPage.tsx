@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import toast from 'react-hot-toast'
+import { format } from 'date-fns'
 import {
   ArrowRight,
-  CalendarCheck2,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -25,59 +25,88 @@ import { labelClassName } from '../../utils/formStyles'
 const CLINIC_LOGO = '/clinic-logo.png'
 
 /* ---------------------------------------------------------------------------
-   Showcase panel (left column) — decorative only, hidden below lg
+   Showcase panel (left column) — decorative only, hidden below lg.
+   Flat brand surface with the product's own day on it: today's schedule,
+   the screen a user reaches after signing in.
    --------------------------------------------------------------------------- */
 
+const SHOWCASE_SCHEDULE = [
+  { time: '09:00', patient: 'Omar Hassan', reason: 'Routine cleaning', status: 'Completed' },
+  { time: '10:30', patient: 'Layla Ibrahim', reason: 'Root canal, upper left molar', status: 'In progress' },
+  { time: '12:00', patient: 'Youssef Farid', reason: 'Crown fitting', status: 'Checked in' },
+  { time: '14:00', patient: 'Nour El-Sayed', reason: 'Wisdom tooth consultation', status: 'Open' },
+  { time: '16:30', patient: 'Karim Adel', reason: 'Filling, lower right premolar', status: 'Open' },
+] as const
+
+const statusTone: Record<string, { dot: string; label: string }> = {
+  Completed: { dot: 'bg-emerald-400', label: 'text-emerald-300' },
+  'In progress': { dot: 'bg-orange-400', label: 'text-orange-300' },
+  'Checked in': { dot: 'bg-amber-400', label: 'text-amber-300' },
+  Open: { dot: 'bg-blue-400', label: 'text-blue-300' },
+}
+
 function ClinicShowcase() {
+  const today = format(new Date(), 'EEE d MMM')
+
   return (
     <section
       aria-hidden="true"
-      className="relative hidden w-full overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-navy-800 p-10 text-white lg:flex lg:w-[42%] lg:min-w-[420px] lg:flex-col lg:justify-between"
+      className="relative hidden w-full flex-col justify-between overflow-hidden bg-brand-900 p-10 text-white lg:flex lg:w-[42%] lg:min-w-[420px]"
       data-purpose="brand-showcase"
     >
       <div className="relative z-10">
-        <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-medium text-teal-100">
-          <ShieldCheck className="h-3.5 w-3.5 text-brand-300" />
-          Secure Clinic Platform
-        </span>
-
-        <h2 className="mt-8 font-heading text-3xl font-bold leading-snug text-white">
-          <span className="text-brand-300">Dental Care</span> Management
+        <h2 className="font-heading text-3xl font-semibold leading-snug text-white">
+          Dental Care Management
         </h2>
-        <p className="mt-4 text-sm leading-relaxed text-slate-300">
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
           Comprehensive clinic operations — manage patient records, appointments,
           billing, expenses, and clinical reports all in one unified platform.
         </p>
       </div>
 
-      <div className="relative z-10 my-8 space-y-4">
-        <div className="flex items-start gap-4 rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:bg-white/10">
-          <span className="shrink-0 rounded-lg bg-brand-500/20 p-2 text-brand-300">
-            <CalendarCheck2 className="h-5 w-5" />
-          </span>
-          <div>
-            <p className="text-xs font-medium text-white">Smart Patient Flow</p>
-            <p className="text-[11px] text-slate-300">
-              Automated queue, procedure timelines &amp; instant billing.
-            </p>
-          </div>
+      {/* The product itself: today's schedule */}
+      <div className="relative z-10 rounded-lg border border-white/10 bg-white/[0.06]">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+          <p className="text-xs font-medium text-teal-200">Today · {today}</p>
+          <p className="font-mono text-xs text-slate-400">
+            {SHOWCASE_SCHEDULE.length} appointments
+          </p>
         </div>
+        <ul className="divide-y divide-white/[0.08] px-4">
+          {SHOWCASE_SCHEDULE.map((row) => (
+            <li
+              key={row.time}
+              className="flex items-center gap-3 py-2.5"
+            >
+              <span className="w-12 shrink-0 font-mono text-xs text-teal-200">
+                {row.time}
+              </span>
+              <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">
+                {row.patient}
+              </span>
+              <span className="hidden min-w-0 flex-1 truncate text-xs text-slate-400 xl:block">
+                {row.reason}
+              </span>
+              <span className="flex w-[104px] shrink-0 items-center justify-end gap-1.5 text-xs">
+                <span
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusTone[row.status].dot}`}
+                />
+                <span className={statusTone[row.status].label}>{row.status}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div className="relative z-10 flex items-center justify-between border-t border-white/10 pt-4 text-xs text-slate-300">
-        <div className="flex items-center gap-3">
-          <span className="flex h-7 w-7 items-center justify-center rounded-full border border-brand-400/30 bg-brand-400/20 font-medium text-brand-300">
-            TF
+      <div className="relative z-10 flex items-center gap-3 border-t border-white/10 pt-4 text-xs text-slate-300">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-brand-400/30 bg-brand-400/20 font-medium text-brand-300">
+          TF
+        </span>
+        <span>
+          <span className="block font-medium text-white">Dr. Tarek Fahmy</span>
+          <span className="text-[11px] text-brand-200">
+            Consultant Oral Surgeon
           </span>
-          <span>
-            <span className="block font-medium text-white">Dr. Tarek Fahmy</span>
-            <span className="text-[11px] text-brand-200">
-              Consultant Oral Surgeon
-            </span>
-          </span>
-        </div>
-        <span className="rounded bg-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-teal-200">
-          v3.4 PRO
         </span>
       </div>
     </section>
@@ -136,7 +165,7 @@ export function LoginPage() {
       setIsSubmitting(true)
       const response = await login(values)
       setAuth(response, values.rememberMe)
-      toast.success(`Welcome back, Dr. ${response.firstName}`)
+      toast.success('Signed in')
       navigate(destination, { replace: true })
     } catch (error) {
       console.error('Login error:', error)
@@ -161,13 +190,17 @@ export function LoginPage() {
       >
         {/* Header */}
         <header className="flex w-full items-center px-6 py-5 sm:px-10 lg:px-14">
-          <div className="group flex items-center gap-3">
-            <img
-              alt="Dr. Tarek Fahmy Dental Clinic Logo"
-              className="h-12 w-auto rounded-md object-contain transition-transform duration-300 group-hover:scale-105"
-              data-purpose="header-brand-logo"
-              src={CLINIC_LOGO}
-            />
+          <div className="flex items-center gap-3">
+            <span
+              aria-hidden="true"
+              className="flex h-12 w-12 shrink-0 items-start justify-center overflow-hidden"
+            >
+              <img
+                alt=""
+                className="-mt-1.5 h-[88px] w-[100px] max-w-none"
+                src={CLINIC_LOGO}
+              />
+            </span>
             <div className="hidden sm:block">
               <h1 className="text-sm font-semibold leading-none text-slate-900">
                 Dr. Tarek Fahmy
@@ -178,24 +211,14 @@ export function LoginPage() {
         </header>
 
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-8 sm:px-10">
-          <div className="mb-8 flex flex-col items-center text-center sm:items-start sm:text-left">
-            <div className="group mb-4 flex cursor-default items-center gap-4">
-              <img
-                alt="Dr. Tarek Fahmy Dental Clinic"
-                className="h-20 w-16 rounded-lg border border-slate-100 bg-slate-50 p-1 object-contain transition-transform duration-300 group-hover:scale-105"
-                data-purpose="form-clinic-logo"
-                src={CLINIC_LOGO}
-              />
-              <div className="text-left">
-                <h2 className="font-heading text-2xl font-bold leading-tight text-slate-900">
-                  Welcome back
-                </h2>
-                <p className="mt-1 text-sm text-slate-500">
-                  Sign in to your account
-                </p>
-              </div>
-            </div>
-            <p className="max-w-md text-sm text-slate-500">
+          <div className="mb-8">
+            <h2 className="font-heading text-2xl font-semibold leading-tight text-slate-900">
+              Sign in
+            </h2>
+            <p className="mt-1 text-sm text-slate-500">
+              Dr. Tarek Fahmy Dental Clinic
+            </p>
+            <p className="mt-4 max-w-md text-sm text-slate-500">
               Sign in to access patient charts, schedules, digital billing, and
               clinical laboratory orders.
             </p>
@@ -220,7 +243,7 @@ export function LoginPage() {
                   autoComplete="username"
                   className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   id="username"
-                  placeholder="Enter your username"
+                  placeholder="Username"
                   type="text"
                   {...register('username')}
                 />
@@ -254,7 +277,7 @@ export function LoginPage() {
                   autoComplete="current-password"
                   className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                   id="password"
-                  placeholder="Enter your password"
+                  placeholder="Password"
                   type={showPassword ? 'text' : 'password'}
                   {...register('password')}
                 />
@@ -299,9 +322,6 @@ export function LoginPage() {
                 />
                 <span className="text-sm text-slate-600">Remember me</span>
               </label>
-              <span className="hidden text-xs text-slate-500 sm:inline-block">
-                Auth session: 8 hrs
-              </span>
             </div>
 
             {/* Submit */}

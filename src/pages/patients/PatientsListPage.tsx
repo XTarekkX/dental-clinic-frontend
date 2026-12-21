@@ -11,7 +11,11 @@ import { EmptyState } from '../../components/common/EmptyState'
 import { ErrorState } from '../../components/common/ErrorState'
 import { Modal } from '../../components/common/Modal'
 import { PatientForm } from '../../components/forms/PatientForm'
-import { formatDate, formatFullName } from '../../utils/formatters'
+import {
+  formatDate,
+  formatFullName,
+  formatGender,
+} from '../../utils/formatters'
 import { parsePageParam, setPageParam } from '../../utils/urlParams'
 import type { PatientRequest } from '../../types/patient.types'
 
@@ -115,7 +119,7 @@ export function PatientsListPage() {
             <SearchInput
               value={search}
               onChange={handleSearchChange}
-              placeholder="Search by name, phone, or email..."
+              placeholder="Search"
             />
           </div>
 
@@ -154,7 +158,7 @@ export function PatientsListPage() {
                   <div role="rowgroup">
                     <div
                       role="row"
-                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
+                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
                     >
                       <div role="columnheader">Name</div>
                       <div role="columnheader">Date of birth</div>
@@ -188,7 +192,7 @@ export function PatientsListPage() {
                         </div>
 
                         <div role="cell" className="text-sm text-slate-700">
-                          {patient.gender}
+                          {formatGender(patient.gender)}
                         </div>
 
                         <div role="cell" className="truncate text-sm text-slate-700">
@@ -217,10 +221,10 @@ export function PatientsListPage() {
                         {formatFullName(patient.firstName, patient.lastName)}
                       </p>
                       <p className="text-xs text-slate-500">
-                        {patient.gender} · Age {patient.age}
+                        {formatGender(patient.gender)} · Age {patient.age}
                       </p>
                       <p className="mt-1 text-xs text-slate-500">
-                        DOB: {formatDate(patient.dateOfBirth)}
+                        Born {formatDate(patient.dateOfBirth)}
                       </p>
                     </div>
 

@@ -42,7 +42,7 @@ export function AppointmentNoteForm({
             rows={8}
             {...register('content')}
             className={`${inputClassName} resize-none`}
-            placeholder="Write the clinical note for this appointment..."
+            placeholder="Clinical note"
           />
           {errors.content && (
             <p className="mt-1 text-xs text-red-600">{errors.content.message}</p>
