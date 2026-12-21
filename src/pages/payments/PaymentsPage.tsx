@@ -90,7 +90,7 @@ export function PaymentsPage() {
             className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:max-w-md"
           >
             <option value="">
-              {isLoadingPatients ? 'Loading patients...' : 'Select a patient'}
+              {isLoadingPatients ? 'Loading patients' : 'Select a patient'}
             </option>
             {patients.map((patient) => (
               <option key={patient.id} value={patient.id}>
@@ -100,27 +100,30 @@ export function PaymentsPage() {
           </select>
         </div>
 
-        {/* Summary stats */}
-        <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div>
-            <p className="text-sm text-slate-500">Total collected</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
-              {formatCurrency(totalCollected)}
-            </p>
-          </div>
-          <div>
-            <p className="text-sm text-slate-500">Cash</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
-              {formatCurrency(cashTotal)}
-            </p>
-          </div>
-          <div>
-            <p className="text-sm text-slate-500">Card</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
-              {formatCurrency(cardTotal)}
-            </p>
-          </div>
-        </section>
+        {/* Summary stats — only once a patient is chosen, so the page never
+            opens with three rows of $0.00 */}
+        {selectedPatientId && (
+          <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div>
+              <p className="text-sm text-slate-500">Total collected</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+                {formatCurrency(totalCollected)}
+              </p>
+            </div>
+            <div>
+              <p className="text-sm text-slate-500">Cash</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+                {formatCurrency(cashTotal)}
+              </p>
+            </div>
+            <div>
+              <p className="text-sm text-slate-500">Card</p>
+              <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+                {formatCurrency(cardTotal)}
+              </p>
+            </div>
+          </section>
+        )}
 
         {/* Payment history */}
         <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
@@ -177,10 +180,10 @@ export function PaymentsPage() {
                   <div role="rowgroup">
                     <div
                       role="row"
-                      className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
+                      className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
                     >
                       <div role="columnheader">Invoice</div>
-                      <div role="columnheader">Amount</div>
+                      <div role="columnheader" className="text-right">Amount</div>
                       <div role="columnheader">Method</div>
                       <div role="columnheader">Paid at</div>
                       <div role="columnheader">Reference</div>
@@ -202,7 +205,7 @@ export function PaymentsPage() {
                             Payment #{payment.id}
                           </p>
                         </div>
-                        <div role="cell" className="text-sm font-medium text-slate-900">
+                        <div role="cell" className="text-right text-sm font-medium tabular-nums text-slate-900">
                           {formatCurrency(payment.amount)}
                         </div>
                         <div role="cell">

@@ -135,7 +135,7 @@ export function InvoiceForm({
                 getOptionLabel={(patient) =>
                   `${patient.firstName} ${patient.lastName}`
                 }
-                placeholder="Search patient..."
+                placeholder="Search"
                 emptyMessage="No matching patient."
                 errorMessage={fieldState.error?.message}
                 disabled={isSubmitting}
@@ -163,7 +163,7 @@ export function InvoiceForm({
               {selectedPatientId <= 0
                 ? 'Select patient first'
                 : appointmentsQuery.isLoading
-                  ? 'Loading appointments...'
+                  ? 'Loading appointments'
                   : 'No linked appointment'}
             </option>
             {(appointmentsQuery.data ?? []).map((appointment) => (
@@ -366,7 +366,7 @@ export function InvoiceForm({
             rows={3}
             {...register('notes')}
             className={`${inputClassName} resize-none`}
-            placeholder="Internal billing notes..."
+            placeholder="Billing notes"
           />
           {errors.notes && (
             <p className={errorTextClassName}>{errors.notes.message}</p>

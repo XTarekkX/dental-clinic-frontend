@@ -14,7 +14,7 @@ import { ConfirmDialog } from '../../components/common/ConfirmDialog'
 import { Pagination } from '../../components/common/Pagination'
 import { ActionMenu } from '../../components/common/ActionMenu'
 import { ExpenseForm } from '../../components/forms/ExpenseForm'
-import { formatCurrency, formatDate, formatDateTime } from '../../utils/formatters'
+import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
 import {
   parseDateParam,
   parsePageParam,
@@ -273,11 +273,11 @@ export function ExpensesPage() {
                   <div role="rowgroup">
                     <div
                       role="row"
-                      className="grid grid-cols-[1.1fr_1fr_1fr_1.7fr_104px] border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
+                      className="grid grid-cols-[1.1fr_1fr_1fr_1.7fr_104px] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
                     >
                       <div role="columnheader">Date</div>
                       <div role="columnheader">Category</div>
-                      <div role="columnheader">Amount</div>
+                      <div role="columnheader" className="text-right">Amount</div>
                       <div role="columnheader">Description</div>
                       <div role="columnheader">Actions</div>
                     </div>
@@ -295,7 +295,7 @@ export function ExpensesPage() {
                             {formatDate(expense.expenseDate)}
                           </p>
                           <p className="mt-1 text-xs text-slate-500">
-                            Added {formatDateTime(expense.createdAt)}
+                            Added {formatTime(expense.createdAt)}
                           </p>
                         </div>
                         <div role="cell">
@@ -303,7 +303,7 @@ export function ExpensesPage() {
                             {expense.category}
                           </span>
                         </div>
-                        <div role="cell" className="text-sm font-medium text-slate-900">
+                        <div role="cell" className="text-right text-sm font-medium tabular-nums text-slate-900">
                           {formatCurrency(expense.amount)}
                         </div>
                         <div role="cell" className="min-w-0 truncate text-sm text-slate-700">

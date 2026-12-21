@@ -1,7 +1,5 @@
 import { useMemo, useState } from 'react'
 import {
-  Area,
-  AreaChart,
   Bar,
   BarChart,
   CartesianGrid,
@@ -17,7 +15,7 @@ import { useReports } from '../../hooks/useReports'
 import { SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
 import { ErrorState } from '../../components/common/ErrorState'
 import { DataFreshness } from '../../components/common/DataFreshness'
-import { formatCurrency, formatDate } from '../../utils/formatters'
+import { formatCurrency, formatDate, formatCount } from '../../utils/formatters'
 import {
   ChartPanel,
   CompactMetric,
@@ -27,9 +25,12 @@ import {
   ReportStat,
 } from './ReportPanels'
 import {
+  CHART_ACCENT,
   CHART_AXIS_COLOR,
-  CHART_COLORS,
   CHART_GRID_COLOR,
+  CHART_NEUTRAL,
+  CHART_TICK_STYLE,
+  INVOICE_STATUS_COLORS,
 } from '../../utils/chartColors'
 import { getMonthStart, getToday } from '../../utils/dates'
 
@@ -149,13 +150,13 @@ export function ReportsPage() {
             />
             <ReportStat
               label="Appointments"
-              value={String(reports.appointments.totalAppointments)}
+              value={formatCount(reports.appointments.totalAppointments)}
               helper={`${reports.appointments.completionRate}% completion`}
             />
             <ReportStat
               label="New patients"
-              value={String(reports.patients.newPatientsInPeriod)}
-              helper={`${reports.patients.totalActivePatients} active total`}
+              value={formatCount(reports.patients.newPatientsInPeriod)}
+              helper={`${formatCount(reports.patients.totalActivePatients)} active total`}
             />
           </section>
 
@@ -165,29 +166,38 @@ export function ReportsPage() {
               subtitle={`${formatDate(reports.financial.startDate)} to ${formatDate(reports.financial.endDate)}`}
             >
               <ResponsiveContainer width="100%" height={280}>
-                <AreaChart data={financialSeries}>
+                <BarChart data={financialSeries}>
                   <CartesianGrid strokeDasharray="3 3" stroke={CHART_GRID_COLOR} vertical={false} />
                   <XAxis
                     dataKey="name"
                     stroke={CHART_AXIS_COLOR}
-                    fontSize={12}
+                    tick={CHART_TICK_STYLE}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
                     stroke={CHART_AXIS_COLOR}
-                    fontSize={12}
+                    tick={CHART_TICK_STYLE}
                     tickLine={false}
                     axisLine={false}
                   />
-                  <Tooltip formatter={(value) => formatCurrency(Number(value))} />
-                  <Area
-                    type="monotone"
-                    dataKey="value"
-                    stroke="#059669"
-                    fill="#a7f3d0"
+                  <Tooltip
+                    formatter={(value) => formatCurrency(Number(value))}
+                    cursor={{ fill: '#f8fafc' }}
                   />
-                </AreaChart>
+                  <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                    {financialSeries.map((entry) => (
+                      <Cell
+                        key={entry.name}
+                        fill={
+                          entry.name === 'Collected'
+                            ? CHART_ACCENT
+                            : CHART_NEUTRAL[entry.name === 'Profit' ? 2 : 1]
+                        }
+                      />
+                    ))}
+                  </Bar>
+                </BarChart>
               </ResponsiveContainer>
             </ChartPanel>
 
@@ -205,10 +215,13 @@ export function ReportsPage() {
                       outerRadius={92}
                       paddingAngle={3}
                     >
-                      {invoiceStatusData.map((entry, index) => (
+                      {invoiceStatusData.map((entry) => (
                         <Cell
                           key={entry.name}
-                          fill={CHART_COLORS[index % CHART_COLORS.length]}
+                          fill={
+                            INVOICE_STATUS_COLORS[entry.name] ??
+                            CHART_NEUTRAL[1]
+                          }
                         />
                       ))}
                     </Pie>
@@ -216,11 +229,16 @@ export function ReportsPage() {
                   </PieChart>
                 </ResponsiveContainer>
               )}
-              <LegendList data={invoiceStatusData} />
+              <LegendList
+                data={invoiceStatusData}
+                colorFor={(name) =>
+                  INVOICE_STATUS_COLORS[name] ?? CHART_NEUTRAL[1]
+                }
+              />
             </ChartPanel>
           </section>
 
-          <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
+          <section className="grid grid-cols-1 gap-5 xl:grid-cols-[1.4fr_1fr]">
             <ChartPanel title="Appointment status" subtitle="Scheduling activity">
               <ResponsiveContainer width="100%" height={280}>
                 <BarChart data={appointmentStatusData}>
@@ -228,19 +246,30 @@ export function ReportsPage() {
                   <XAxis
                     dataKey="name"
                     stroke={CHART_AXIS_COLOR}
-                    fontSize={12}
+                    tick={CHART_TICK_STYLE}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
                     stroke={CHART_AXIS_COLOR}
-                    fontSize={12}
+                    tick={CHART_TICK_STYLE}
                     tickLine={false}
                     axisLine={false}
                   />
-                  <Tooltip />
-                  <Bar dataKey="value" fill="#2563eb" radius={[6, 6, 0, 0]} />
+                  <Tooltip cursor={{ fill: '#f8fafc' }} />
+                  <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                    {appointmentStatusData.map((entry) => (
+                      <Cell
+                        key={entry.name}
+                        fill={
+                          entry.name === 'Completed'
+                            ? CHART_ACCENT
+                            : CHART_NEUTRAL[1]
+                        }
+                      />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartPanel>
@@ -252,36 +281,55 @@ export function ReportsPage() {
                   <XAxis
                     dataKey="name"
                     stroke={CHART_AXIS_COLOR}
-                    fontSize={12}
+                    tick={CHART_TICK_STYLE}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
                     stroke={CHART_AXIS_COLOR}
-                    fontSize={12}
+                    tick={CHART_TICK_STYLE}
                     tickLine={false}
                     axisLine={false}
                   />
-                  <Tooltip />
-                  <Bar dataKey="value" fill="#059669" radius={[6, 6, 0, 0]} />
+                  <Tooltip cursor={{ fill: '#f8fafc' }} />
+                  <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                    {operationStatusData.map((entry) => (
+                      <Cell
+                        key={entry.name}
+                        fill={
+                          entry.name === 'Completed'
+                            ? CHART_ACCENT
+                            : CHART_NEUTRAL[1]
+                        }
+                      />
+                    ))}
+                  </Bar>
                 </BarChart>
               </ResponsiveContainer>
             </ChartPanel>
           </section>
 
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-[0.8fr_1.2fr]">
-            <ChartPanel title="Patient growth" subtitle="Patient records">
+            <ChartPanel
+              title="Patient growth"
+              subtitle={`${formatDate(reports.patients.startDate)} to ${formatDate(reports.patients.endDate)}`}
+            >
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <CompactMetric
                   label="New in period"
-                  value={reports.patients.newPatientsInPeriod}
+                  value={formatCount(reports.patients.newPatientsInPeriod)}
                 />
                 <CompactMetric
                   label="Active patients"
-                  value={reports.patients.totalActivePatients}
+                  value={formatCount(reports.patients.totalActivePatients)}
                 />
               </div>
+              <p className="mt-4 text-sm text-slate-500">
+                {formatCount(reports.patients.newPatientsInPeriod)} new of{' '}
+                {formatCount(reports.patients.totalActivePatients)} active in
+                this period
+              </p>
             </ChartPanel>
 
             <ChartPanel title="Top operation types" subtitle="Most common treatments">
@@ -295,13 +343,13 @@ export function ReportsPage() {
                         <span className="font-medium text-slate-700">
                           {item.name}
                         </span>
-                        <span className="font-semibold text-slate-900">
+                        <span className="font-semibold tabular-nums text-slate-900">
                           {item.value}
                         </span>
                       </div>
                       <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-emerald-500"
+                          className="h-full rounded-full bg-emerald-600"
                           style={{
                             width: `${Math.max(
                               8,
@@ -327,12 +375,12 @@ export function ReportsPage() {
             />
             <ReportStat
               label="Operations"
-              value={String(reports.operations.totalOperations)}
+              value={formatCount(reports.operations.totalOperations)}
               helper={`${reports.operations.completedOperations} completed`}
             />
             <ReportStat
               label="Cancelled invoices"
-              value={String(reports.financial.cancelledInvoices)}
+              value={formatCount(reports.financial.cancelledInvoices)}
               helper="Current period"
             />
           </section>

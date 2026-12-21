@@ -1,6 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { useDashboard } from '../../hooks/useDashboard'
-import { formatCurrency, formatDate, formatTime } from '../../utils/formatters'
+import {
+  formatCount,
+  formatCurrency,
+  formatDate,
+  formatTime,
+} from '../../utils/formatters'
 import { StatusBadge } from '../../components/common/StatusBadge'
 import { Skeleton, SkeletonCards, SkeletonPanels } from '../../components/common/Skeleton'
 import { EmptyState } from '../../components/common/EmptyState'
@@ -51,8 +56,8 @@ export function DashboardPage() {
     },
     {
       title: 'Active patients',
-      value: data.totalActivePatients,
-      hint: `${data.totalAppointmentsAllTime} all-time appointments`,
+      value: formatCount(data.totalActivePatients),
+      hint: `${formatCount(data.totalAppointmentsAllTime)} all-time appointments`,
     },
     {
       title: "Today's revenue",
@@ -82,7 +87,7 @@ export function DashboardPage() {
         {statCards.map((card) => (
           <article key={card.title} className={statSurfaceClassName}>
             <p className="text-sm text-slate-500">{card.title}</p>
-            <p className="mt-2 text-2xl font-semibold text-slate-900">
+            <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
               {card.value}
             </p>
             <p className="mt-1 text-xs text-slate-500">{card.hint}</p>
@@ -131,7 +136,7 @@ export function DashboardPage() {
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <div className="text-right">
+                    <div className="text-right tabular-nums">
                       <p className="text-sm text-slate-700">
                         {formatDate(appointment.scheduledAt)}
                       </p>

@@ -41,7 +41,9 @@ export function ReportStat({
   return (
     <div className={statSurfaceClassName}>
       <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p>
+      <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+        {value}
+      </p>
       <p className="mt-1 text-sm text-slate-500">{helper}</p>
     </div>
   )
@@ -67,19 +69,23 @@ export function ChartPanel({
   )
 }
 
-export function CompactMetric({ label, value }: { label: string; value: number }) {
+export function CompactMetric({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-3xl font-semibold text-slate-900">{value}</p>
+      <p className="mt-1 text-3xl font-semibold tabular-nums text-slate-900">
+        {value}
+      </p>
     </div>
   )
 }
 
 export function LegendList({
   data,
+  colorFor,
 }: {
   data: Array<{ name: string; value: number }>
+  colorFor?: (name: string) => string
 }) {
   if (data.length === 0) return null
 
@@ -89,13 +95,19 @@ export function LegendList({
         <div key={item.name} className="flex items-center justify-between gap-3">
           <span className="inline-flex items-center gap-2 text-slate-600">
             <span
-              className="h-2.5 w-2.5 rounded-full"
-              style={{ backgroundColor: CHART_COLORS[index % CHART_COLORS.length] }}
+              className="h-2.5 w-2.5 shrink-0 rounded-full"
+              style={{
+                backgroundColor: colorFor
+                  ? colorFor(item.name)
+                  : CHART_COLORS[index % CHART_COLORS.length],
+              }}
               aria-hidden="true"
             />
             {item.name}
           </span>
-          <span className="font-semibold text-slate-900">{item.value}</span>
+          <span className="font-semibold tabular-nums text-slate-900">
+            {item.value}
+          </span>
         </div>
       ))}
     </div>

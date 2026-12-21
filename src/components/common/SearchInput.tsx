@@ -9,7 +9,7 @@ interface SearchInputProps {
 export function SearchInput({
   value,
   onChange,
-  placeholder = 'Search...',
+  placeholder = 'Search',
 }: SearchInputProps) {
   return (
     <div className="relative">

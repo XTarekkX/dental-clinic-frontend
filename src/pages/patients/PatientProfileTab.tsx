@@ -1,5 +1,5 @@
 import type { Patient } from '../../types/patient.types'
-import { formatDate, formatFullName } from '../../utils/formatters'
+import { formatDate, formatFullName, formatGender } from '../../utils/formatters'
 
 interface PatientProfileTabProps {
   patient: Patient
@@ -29,7 +29,7 @@ export function PatientProfileTab({ patient }: PatientProfileTabProps) {
       />
       <Field label="Age" value={patient.age} />
       <Field label="Date of birth" value={formatDate(patient.dateOfBirth)} />
-      <Field label="Gender" value={patient.gender} />
+      <Field label="Gender" value={formatGender(patient.gender)} />
       <Field label="Phone" value={patient.phone} />
       <Field label="Email" value={patient.email} />
       <Field label="Address" value={patient.address} />

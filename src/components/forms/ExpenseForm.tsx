@@ -77,7 +77,7 @@ export function ExpenseForm({
                 onChange={field.onChange}
                 onBlur={field.onBlur}
                 getOptionLabel={(category) => category}
-                placeholder="Search category..."
+                placeholder="Search"
                 emptyMessage="No matching category."
                 errorMessage={fieldState.error?.message}
                 disabled={isSubmitting}
@@ -138,7 +138,7 @@ export function ExpenseForm({
             rows={4}
             {...register('description')}
             className={`${inputClassName} resize-none`}
-            placeholder="Vendor, receipt details, or internal notes..."
+            placeholder="Vendor or notes"
           />
           {errors.description && (
             <p className="mt-1 text-xs text-red-600">
