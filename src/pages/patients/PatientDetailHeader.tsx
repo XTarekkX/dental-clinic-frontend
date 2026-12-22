@@ -34,7 +34,7 @@ export function PatientDetailHeader({
     <div className="flex flex-col gap-4">
       <Link
         to={APP_ROUTES.patients}
-        className="inline-flex w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to patients

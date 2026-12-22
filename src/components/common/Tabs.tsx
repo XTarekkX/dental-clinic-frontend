@@ -68,7 +68,7 @@ export function Tabs<T extends string>({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab)}
             className={[
-              'whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition -mb-px',
+              'whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition -mb-px focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500',
               isActive
                 ? 'border-brand-600 text-brand-700'
                 : 'border-transparent text-slate-500 hover:text-slate-700',

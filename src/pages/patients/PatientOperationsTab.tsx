@@ -48,7 +48,7 @@ export function PatientOperationsTab({
               onClick={() =>
                 setExpandedId(isExpanded ? null : operation.id)
               }
-              className="flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-slate-50"
+              className="flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
             >
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
