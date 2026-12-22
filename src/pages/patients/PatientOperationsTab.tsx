@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import type { Operation } from '../../types/operation.types'
 import { EmptyState } from '../../components/common/EmptyState'
 import { formatDateTime } from '../../utils/formatters'
@@ -18,6 +20,8 @@ export function PatientOperationsTab({
   onSelectOperation,
   onCreateOperation,
 }: PatientOperationsTabProps) {
+  const [expandedId, setExpandedId] = useState<number | null>(null)
+
   if (operations.length === 0) {
     return (
       <EmptyState
@@ -30,71 +34,106 @@ export function PatientOperationsTab({
   }
 
   return (
-    <div className="space-y-3">
-      <p className="text-sm text-slate-500">
-        {operations.length} operation{operations.length !== 1 ? 's' : ''}
-      </p>
+    <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
+      {operations.map((operation) => {
+        const isExpanded = expandedId === operation.id
+        const panelId = `operation-panel-${operation.id}`
 
-      <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
-        {operations.map((operation) => (
-          <button
-            key={operation.id}
-            type="button"
-            onClick={() => onSelectOperation?.(operation.id)}
-            className="block w-full px-4 py-4 text-left transition hover:bg-slate-50"
-          >
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm font-medium text-slate-900">
-                  {operation.operationType}
-                </h3>
-                <span
-                  className={[
-                    'inline-flex rounded-md px-2 py-1 text-xs font-medium',
-                    operationStatusClasses[operation.status],
-                  ].join(' ')}
-                >
-                  {operationStatusLabels[operation.status]}
+        return (
+          <div key={operation.id}>
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              aria-controls={panelId}
+              onClick={() =>
+                setExpandedId(isExpanded ? null : operation.id)
+              }
+              className="flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-slate-50"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="flex flex-wrap items-center gap-2">
+                  <span className="text-sm font-medium text-slate-900">
+                    {operation.operationType}
+                  </span>
+                  <span
+                    className={[
+                      'inline-flex rounded-md px-2 py-1 text-xs font-medium',
+                      operationStatusClasses[operation.status],
+                    ].join(' ')}
+                  >
+                    {operationStatusLabels[operation.status]}
+                  </span>
                 </span>
-              </div>
 
-              {operation.dentalProblem && (
-                <p className="mt-1 text-sm text-slate-600">
-                  {operation.dentalProblem}
-                </p>
-              )}
+                <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                  {operation.toothNumber && (
+                    <span>Tooth: {operation.toothNumber}</span>
+                  )}
+                  <span>{formatDateTime(operation.createdAt)}</span>
+                </span>
+              </span>
 
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
-                {operation.toothNumber && <span>Tooth: {operation.toothNumber}</span>}
-                <span>{operation.doctorFullName}</span>
-                <span>{formatDateTime(operation.createdAt)}</span>
-                {operation.performedAt && (
-                  <span>Performed: {formatDateTime(operation.performedAt)}</span>
+              <ChevronDown
+                className={[
+                  'h-4 w-4 shrink-0 text-slate-400 transition-transform',
+                  isExpanded ? 'rotate-180' : '',
+                ].join(' ')}
+                aria-hidden="true"
+              />
+            </button>
+
+            <div id={panelId} hidden={!isExpanded} className="px-4 pb-4">
+              <div className="space-y-3 rounded-lg bg-slate-50 p-3">
+                {operation.dentalProblem && (
+                  <div>
+                    <p className="text-sm font-medium text-slate-900">
+                      Dental problem
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-slate-700">
+                      {operation.dentalProblem}
+                    </p>
+                  </div>
                 )}
+
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                  <span>{operation.doctorFullName}</span>
+                  {operation.performedAt && (
+                    <span>Performed: {formatDateTime(operation.performedAt)}</span>
+                  )}
+                </div>
+
+                {operation.treatmentPlan && (
+                  <div>
+                    <p className="text-sm font-medium text-slate-900">
+                      Treatment plan
+                    </p>
+                    <p className="mt-1 text-sm leading-6 text-slate-700">
+                      {operation.treatmentPlan}
+                    </p>
+                  </div>
+                )}
+
+                {operation.notes && (
+                  <div>
+                    <p className="text-sm font-medium text-slate-900">Notes</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-700">
+                      {operation.notes}
+                    </p>
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => onSelectOperation?.(operation.id)}
+                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                >
+                  Details &amp; actions
+                </button>
               </div>
             </div>
           </div>
-
-          {(operation.treatmentPlan || operation.notes) && (
-            <div className="mt-3 rounded-lg bg-slate-50 p-3 text-sm text-slate-700">
-              {operation.treatmentPlan && (
-                <div>
-                  <p className="font-medium text-slate-900">Treatment plan</p>
-                  <p className="mt-1 leading-6">{operation.treatmentPlan}</p>
-                </div>
-              )}
-              {operation.notes && (
-                <div className="mt-2">
-                  <p className="font-medium text-slate-900">Notes</p>
-                  <p className="mt-1 leading-6">{operation.notes}</p>
-                </div>
-              )}
-            </div>
-          )}
-          </button>
-        ))}
-      </div>
+        )
+      })}
     </div>
   )
 }

@@ -19,6 +19,7 @@ import { PatientAppointmentsTab } from './PatientAppointmentsTab'
 import { PatientNotesTab } from './PatientNotesTab'
 import { PatientOperationsTab } from './PatientOperationsTab'
 import { PatientDetailHeader } from './PatientDetailHeader'
+import { PatientAllergyStrip } from './PatientAllergyStrip'
 import { patientTabLabels, type PatientDetailTab } from './patientTabs'
 import { PatientDetailModals } from './PatientDetailModals'
 import type { Note } from '../../types/note.types'
@@ -175,6 +176,8 @@ export function PatientDetailPage() {
           onNewNote={() => setIsCreateNoteOpen(true)}
           onNewOperation={() => setIsCreateOperationOpen(true)}
         />
+
+        <PatientAllergyStrip allergies={patient.allergies} />
 
         <div
           role="tabpanel"
