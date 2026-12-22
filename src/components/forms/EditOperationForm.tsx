@@ -86,7 +86,7 @@ export function EditOperationForm({
       {summary && (
         <p
           role="alert"
-          className="mx-5 mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+          className="mx-5 mt-5 rounded-lg border border-clay-200 bg-clay-50 px-4 py-3 text-sm text-clay-700 sm:mx-6"
         >
           {summary}
         </p>
@@ -115,7 +115,7 @@ export function EditOperationForm({
           </select>
 
           {errors.appointmentId && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.appointmentId.message}
             </p>
           )}
@@ -161,7 +161,7 @@ export function EditOperationForm({
             placeholder="14"
           />
           {errors.toothNumber && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.toothNumber.message}
             </p>
           )}
@@ -182,7 +182,7 @@ export function EditOperationForm({
             placeholder="Dental problem"
           />
           {errors.dentalProblem && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.dentalProblem.message}
             </p>
           )}
@@ -203,7 +203,7 @@ export function EditOperationForm({
             placeholder="Treatment plan"
           />
           {errors.treatmentPlan && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.treatmentPlan.message}
             </p>
           )}
@@ -226,7 +226,7 @@ export function EditOperationForm({
             <option value="COMPLETED">COMPLETED</option>
           </select>
           {errors.status && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.status.message}
             </p>
           )}
@@ -247,7 +247,7 @@ export function EditOperationForm({
             placeholder="Notes"
           />
           {errors.notes && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.notes.message}
             </p>
           )}
@@ -258,7 +258,7 @@ export function EditOperationForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? 'Saving...' : 'Save changes'}
         </button>

@@ -219,7 +219,7 @@ export function ActionMenu({
               minWidth: PANEL_MIN_WIDTH,
               zIndex: 130,
             }}
-            className="overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-md"
+            className="overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lift"
           >
             {items.map((item, index) => (
               <div key={item.label}>
@@ -240,11 +240,11 @@ export function ActionMenu({
                     item.disabled
                       ? 'cursor-not-allowed text-slate-500'
                       : item.danger
-                        ? 'text-red-600 hover:bg-red-50'
+                        ? 'text-clay-600 hover:bg-clay-50'
                         : 'text-slate-700 hover:bg-slate-50',
                     activeIndex === index && !item.disabled
                       ? item.danger
-                        ? 'bg-red-50'
+                        ? 'bg-clay-50'
                         : 'bg-slate-50'
                       : '',
                   ].join(' ')}

@@ -1,3 +1,4 @@
+import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { usePatients } from '../../hooks/usePatients'
@@ -62,7 +63,7 @@ export function PaymentsPage() {
     <>
       <div className="space-y-6">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+          <h1 className={pageTitleClassName}>
             Payments
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -87,7 +88,7 @@ export function PaymentsPage() {
               )
             }
             disabled={isLoadingPatients}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 sm:max-w-md"
+            className="w-full rounded-lg border border-slate-400 bg-white px-3 py-3 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20 sm:max-w-md"
           >
             <option value="">
               {isLoadingPatients ? 'Loading patients' : 'Select a patient'}
@@ -106,19 +107,19 @@ export function PaymentsPage() {
           <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
               <p className="text-sm text-slate-500">Total collected</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(totalCollected)}
               </p>
             </div>
             <div>
               <p className="text-sm text-slate-500">Cash</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(cashTotal)}
               </p>
             </div>
             <div>
               <p className="text-sm text-slate-500">Card</p>
-              <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(cardTotal)}
               </p>
             </div>

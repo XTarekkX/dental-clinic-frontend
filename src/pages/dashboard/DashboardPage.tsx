@@ -12,6 +12,7 @@ import { EmptyState } from '../../components/common/EmptyState'
 import { ErrorState } from '../../components/common/ErrorState'
 import { DataFreshness } from '../../components/common/DataFreshness'
 import { statSurfaceClassName } from '../../utils/formStyles'
+import { pageTitleClassName, statValueClassName } from '../../utils/typeStyles'
 import { APP_ROUTES } from '../../utils/constants'
 
 export function DashboardPage() {
@@ -74,7 +75,7 @@ export function DashboardPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-base font-semibold text-slate-900">Overview</h2>
+        <h1 className={pageTitleClassName}>Overview</h1>
         <DataFreshness
           updatedAt={dataUpdatedAt || null}
           onRefresh={() => void refetch()}
@@ -87,10 +88,8 @@ export function DashboardPage() {
         {statCards.map((card) => (
           <article key={card.title} className={statSurfaceClassName}>
             <p className="text-sm text-slate-500">{card.title}</p>
-            <p className="mt-2 text-2xl font-semibold tabular-nums text-slate-900">
-              {card.value}
-            </p>
-            <p className="mt-1 text-xs text-slate-500">{card.hint}</p>
+            <p className={`mt-3 ${statValueClassName}`}>{card.value}</p>
+            <p className="mt-2 text-xs text-slate-500">{card.hint}</p>
           </article>
         ))}
       </section>
@@ -104,7 +103,7 @@ export function DashboardPage() {
             </h2>
             <Link
               to={APP_ROUTES.appointments}
-              className="text-sm font-medium text-emerald-600 hover:text-emerald-700"
+              className="text-sm font-medium text-brand-600 hover:text-brand-700"
             >
               View all
             </Link>
@@ -159,7 +158,7 @@ export function DashboardPage() {
             </h2>
             <Link
               to={APP_ROUTES.patients}
-              className="text-sm font-medium text-emerald-600 hover:text-emerald-700"
+              className="text-sm font-medium text-brand-600 hover:text-brand-700"
             >
               View all
             </Link>

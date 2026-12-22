@@ -5,8 +5,13 @@ import type { OperationStatus } from '../types/operation.types'
 /**
  * Single source of truth for status labels and badge colours.
  *
- * Labels use sentence case (guideline §1). Colour is always paired with a
- * text label so colour is never the only signal (guideline §2).
+ * Labels use sentence case. Colour is always paired with a text label, so
+ * colour is never the only signal.
+ *
+ * Tints are warm so badges sit on porcelain without going cold, and every
+ * text/tint pair clears 4.5:1. Hue meaning:
+ *   blue   — queued        amber — waiting      orange — under way
+ *   green  — done          clay  — cancelled    grey   — inert
  */
 
 const BADGE_BASE = 'inline-flex items-center rounded-md px-2 py-1 text-xs font-medium'
@@ -22,11 +27,11 @@ export const appointmentStatusLabels: Record<AppointmentStatus, string> = {
 }
 
 export const appointmentStatusClasses: Record<AppointmentStatus, string> = {
-  OPEN: 'bg-blue-50 text-blue-700',
-  CHECKED_IN: 'bg-amber-50 text-amber-700',
-  IN_PROGRESS: 'bg-orange-50 text-orange-700',
-  COMPLETED: 'bg-emerald-50 text-emerald-700',
-  CANCELLED: 'bg-red-50 text-red-700',
+  OPEN: 'bg-[#EDF2FB] text-[#1D4FA8]',
+  CHECKED_IN: 'bg-[#FBF1DF] text-[#8A5A0B]',
+  IN_PROGRESS: 'bg-[#FBEDE4] text-[#9A4315]',
+  COMPLETED: 'bg-[#E9F4EC] text-[#14714A]',
+  CANCELLED: 'bg-clay-50 text-clay-700',
   NO_SHOW: 'bg-slate-100 text-slate-700',
 }
 
@@ -41,10 +46,10 @@ export const invoiceStatusLabels: Record<InvoiceStatus, string> = {
 
 export const invoiceStatusClasses: Record<InvoiceStatus, string> = {
   DRAFT: 'bg-slate-100 text-slate-700',
-  ISSUED: 'bg-blue-50 text-blue-700',
-  PARTIALLY_PAID: 'bg-amber-50 text-amber-700',
-  PAID: 'bg-emerald-50 text-emerald-700',
-  CANCELLED: 'bg-red-50 text-red-700',
+  ISSUED: 'bg-[#EDF2FB] text-[#1D4FA8]',
+  PARTIALLY_PAID: 'bg-[#FBF1DF] text-[#8A5A0B]',
+  PAID: 'bg-[#E9F4EC] text-[#14714A]',
+  CANCELLED: 'bg-clay-50 text-clay-700',
 }
 
 /** Sentence-case labels for operation statuses. */
@@ -55,9 +60,9 @@ export const operationStatusLabels: Record<OperationStatus, string> = {
 }
 
 export const operationStatusClasses: Record<OperationStatus, string> = {
-  PLANNED: 'bg-blue-50 text-blue-700',
-  IN_PROGRESS: 'bg-orange-50 text-orange-700',
-  COMPLETED: 'bg-emerald-50 text-emerald-700',
+  PLANNED: 'bg-[#EDF2FB] text-[#1D4FA8]',
+  IN_PROGRESS: 'bg-[#FBEDE4] text-[#9A4315]',
+  COMPLETED: 'bg-[#E9F4EC] text-[#14714A]',
 }
 
 /**

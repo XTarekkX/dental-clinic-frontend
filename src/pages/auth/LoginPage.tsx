@@ -3,16 +3,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import toast from 'react-hot-toast'
 import { format } from 'date-fns'
-import {
-  ArrowRight,
-  CheckCircle2,
-  Eye,
-  EyeOff,
-  Loader2,
-  LockKeyhole,
-  ShieldCheck,
-  UserRound,
-} from 'lucide-react'
+import { Eye, EyeOff, Loader2, LockKeyhole, ShieldCheck, UserRound } from 'lucide-react'
 import { loginSchema, type LoginSchemaValues } from '../../validation/loginSchema'
 import { login } from '../../api/auth.api'
 import { useAuthStore } from '../../store/authStore'
@@ -22,12 +13,12 @@ import { toAppError } from '../../utils/apiErrors'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
 import { labelClassName } from '../../utils/formStyles'
 
-const CLINIC_LOGO = '/clinic-logo.png'
+const MARK = '/mark.png'
 
 /* ---------------------------------------------------------------------------
    Showcase panel (left column) — decorative only, hidden below lg.
-   Flat brand surface with the product's own day on it: today's schedule,
-   the screen a user reaches after signing in.
+   The clinic's own mark, enlarged and bled off the corner, over the deep
+   teal field; the product's day underneath it.
    --------------------------------------------------------------------------- */
 
 const SHOWCASE_SCHEDULE = [
@@ -38,11 +29,11 @@ const SHOWCASE_SCHEDULE = [
   { time: '16:30', patient: 'Karim Adel', reason: 'Filling, lower right premolar', status: 'Open' },
 ] as const
 
-const statusTone: Record<string, { dot: string; label: string }> = {
-  Completed: { dot: 'bg-emerald-400', label: 'text-emerald-300' },
-  'In progress': { dot: 'bg-orange-400', label: 'text-orange-300' },
-  'Checked in': { dot: 'bg-amber-400', label: 'text-amber-300' },
-  Open: { dot: 'bg-blue-400', label: 'text-blue-300' },
+const statusDot: Record<string, string> = {
+  Completed: 'bg-[#6EE7B7]',
+  'In progress': 'bg-[#FDBA74]',
+  'Checked in': 'bg-[#FCD34D]',
+  Open: 'bg-[#93C5FD]',
 }
 
 function ClinicShowcase() {
@@ -51,60 +42,69 @@ function ClinicShowcase() {
   return (
     <section
       aria-hidden="true"
-      className="relative hidden w-full flex-col justify-between overflow-hidden bg-brand-900 p-10 text-white lg:flex lg:w-[42%] lg:min-w-[420px]"
+      className="relative hidden w-full flex-col overflow-hidden bg-brand-950 p-10 text-white lg:flex lg:w-[42%] lg:min-w-[420px]"
       data-purpose="brand-showcase"
     >
+      {/* The mark, anchored in the empty corner, doing the work of a
+          texture — it sits below the ledger, never under the type. */}
+      <img
+        src={MARK}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-24 w-[360px] max-w-none opacity-[0.07]"
+      />
+
       <div className="relative z-10">
-        <h2 className="font-heading text-3xl font-semibold leading-snug text-white">
-          Dental Care Management
+        <h2 className="font-heading text-[2.5rem] font-medium leading-[1.1] tracking-[-0.015em] text-white">
+          Today at the clinic
         </h2>
-        <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
-          Comprehensive clinic operations — manage patient records, appointments,
-          billing, expenses, and clinical reports all in one unified platform.
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-brand-200">
+          Charts, appointments, billing and clinical reports for the practice,
+          in one place.
         </p>
       </div>
 
-      {/* The product itself: today's schedule */}
-      <div className="relative z-10 rounded-lg border border-white/10 bg-white/[0.06]">
-        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
-          <p className="text-xs font-medium text-teal-200">Today · {today}</p>
-          <p className="font-mono text-xs text-slate-400">
+      {/* The product itself: today's schedule, as a ledger — no card. */}
+      <div className="relative z-10 mt-12">
+        <div className="flex items-baseline justify-between border-b border-white/15 pb-3">
+          <p className="text-sm font-medium text-white">Today · {today}</p>
+          <p className="text-xs tabular-nums text-brand-300">
             {SHOWCASE_SCHEDULE.length} appointments
           </p>
         </div>
-        <ul className="divide-y divide-white/[0.08] px-4">
+        <ul className="[&>li:last-child]:border-b-0">
           {SHOWCASE_SCHEDULE.map((row) => (
             <li
               key={row.time}
-              className="flex items-center gap-3 py-2.5"
+              className="flex items-center gap-3 border-b border-white/[0.08] py-3.5"
             >
-              <span className="w-12 shrink-0 font-mono text-xs text-teal-200">
+              <span className="w-12 shrink-0 text-xs font-medium tabular-nums text-brand-200">
                 {row.time}
               </span>
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-white">
                 {row.patient}
               </span>
-              <span className="hidden min-w-0 flex-1 truncate text-xs text-slate-400 xl:block">
+              <span className="hidden min-w-0 flex-1 truncate text-xs text-brand-300 xl:block">
                 {row.reason}
               </span>
-              <span className="flex w-[104px] shrink-0 items-center justify-end gap-1.5 text-xs">
+              <span className="flex w-[104px] shrink-0 items-center justify-end gap-1.5 text-xs text-brand-100">
                 <span
-                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusTone[row.status].dot}`}
+                  className={`h-1.5 w-1.5 shrink-0 rounded-full ${statusDot[row.status]}`}
                 />
-                <span className={statusTone[row.status].label}>{row.status}</span>
+                <span>{row.status}</span>
               </span>
             </li>
           ))}
         </ul>
       </div>
 
-      <div className="relative z-10 flex items-center gap-3 border-t border-white/10 pt-4 text-xs text-slate-300">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full border border-brand-400/30 bg-brand-400/20 font-medium text-brand-300">
+      <div className="relative z-10 mt-auto flex items-center gap-3 border-t border-white/15 pt-4 text-xs text-brand-200">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 font-medium text-white">
           TF
         </span>
         <span>
           <span className="block font-medium text-white">Dr. Tarek Fahmy</span>
-          <span className="text-[11px] text-brand-200">
+          <span className="text-[11px] text-brand-300">
             Consultant Oral Surgeon
           </span>
         </span>
@@ -191,20 +191,15 @@ export function LoginPage() {
         {/* Header */}
         <header className="flex w-full items-center px-6 py-5 sm:px-10 lg:px-14">
           <div className="flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="flex h-12 w-12 shrink-0 items-start justify-center overflow-hidden"
-            >
-              <img
-                alt=""
-                className="-mt-1.5 h-[88px] w-[100px] max-w-none"
-                src={CLINIC_LOGO}
-              />
-            </span>
+            <img
+              alt=""
+              src={MARK}
+              className="h-11 w-auto"
+            />
             <div className="hidden sm:block">
-              <h1 className="text-sm font-semibold leading-none text-slate-900">
+              <p className="text-sm font-semibold leading-none text-slate-900">
                 Dr. Tarek Fahmy
-              </h1>
+              </p>
               <p className="mt-1 text-xs text-brand-600">Dental Clinic</p>
             </div>
           </div>
@@ -212,15 +207,12 @@ export function LoginPage() {
 
         <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-8 sm:px-10">
           <div className="mb-8">
-            <h2 className="font-heading text-2xl font-semibold leading-tight text-slate-900">
+            <h1 className="font-heading text-[2rem] font-medium leading-[1.15] tracking-[-0.01em] text-slate-900">
               Sign in
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Dr. Tarek Fahmy Dental Clinic
-            </p>
-            <p className="mt-4 max-w-md text-sm text-slate-500">
-              Sign in to access patient charts, schedules, digital billing, and
-              clinical laboratory orders.
+            </h1>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600">
+              Patient charts, schedules, digital billing and clinical
+              laboratory orders.
             </p>
           </div>
 
@@ -241,7 +233,7 @@ export function LoginPage() {
                   aria-describedby={usernameError ? 'username-error' : undefined}
                   aria-invalid={usernameError ? true : undefined}
                   autoComplete="username"
-                  className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="block w-full rounded-lg border border-slate-400 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   id="username"
                   placeholder="Username"
                   type="text"
@@ -250,7 +242,7 @@ export function LoginPage() {
               </div>
               {usernameError && (
                 <p
-                  className="mt-2 text-xs text-red-600"
+                  className="mt-2 text-xs text-clay-700"
                   id="username-error"
                   role="alert"
                 >
@@ -275,7 +267,7 @@ export function LoginPage() {
                   aria-describedby={passwordError ? 'password-error' : undefined}
                   aria-invalid={passwordError ? true : undefined}
                   autoComplete="current-password"
-                  className="block w-full rounded-lg border border-slate-300 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                  className="block w-full rounded-lg border border-slate-400 bg-white py-3 pl-10 pr-10 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
                   id="password"
                   placeholder="Password"
                   type={showPassword ? 'text' : 'password'}
@@ -285,7 +277,7 @@ export function LoginPage() {
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                   aria-pressed={showPassword}
                   title={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 transition hover:text-slate-600"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3 text-slate-500 transition hover:text-slate-700"
                   id="togglePasswordBtn"
                   onClick={() => setShowPassword((visible) => !visible)}
                   type="button"
@@ -299,7 +291,7 @@ export function LoginPage() {
               </div>
               {passwordError && (
                 <p
-                  className="mt-2 text-xs text-red-600"
+                  className="mt-2 text-xs text-clay-700"
                   id="password-error"
                   role="alert"
                 >
@@ -315,7 +307,7 @@ export function LoginPage() {
                 htmlFor="remember_me"
               >
                 <input
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
+                  className="h-4 w-4 rounded border-slate-400 text-brand-600 focus:ring-brand-500"
                   id="remember_me"
                   type="checkbox"
                   {...register('rememberMe')}
@@ -326,36 +318,27 @@ export function LoginPage() {
 
             {/* Submit */}
             <button
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
               disabled={isSubmitting}
               id="submitLoginBtn"
               type="submit"
             >
               {isSubmitting ? (
                 <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Signing in...</span>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <span>Signing in…</span>
                 </>
               ) : (
-                <>
-                  <span>Sign in</span>
-                  <ArrowRight className="h-4 w-4" />
-                </>
+                <span>Sign in</span>
               )}
             </button>
           </form>
 
-          {/* Security assurance */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-6 text-xs text-slate-500">
-            <span className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-              256-bit encrypted
-            </span>
-            <span className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-brand-600" aria-hidden="true" />
-              Authorized staff only
-            </span>
-          </div>
+          {/* Access note */}
+          <p className="mt-8 flex items-center gap-2 border-t border-slate-200 pt-6 text-xs text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-brand-600" aria-hidden="true" />
+            Authorized clinic staff only
+          </p>
         </main>
 
         {/* Footer */}

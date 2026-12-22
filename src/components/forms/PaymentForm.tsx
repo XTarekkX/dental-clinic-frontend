@@ -47,7 +47,7 @@ export function PaymentForm({
   return (
     <form onSubmit={handleSubmit(submitHandler)}>
       <div className="grid grid-cols-1 gap-5 p-5 sm:grid-cols-2 sm:p-6">
-        <div className="sm:col-span-2 rounded-lg border border-slate-200 bg-emerald-50/60 p-4">
+        <div className="sm:col-span-2 rounded-lg border border-slate-200 bg-brand-50/60 p-4">
           <p className="text-sm font-semibold text-slate-900">
             {invoice.invoiceNumber} · {invoice.patientFullName}
           </p>
@@ -73,7 +73,7 @@ export function PaymentForm({
             className={inputClassName}
           />
           {errors.amount && (
-            <p className="mt-1 text-xs text-red-600">{errors.amount.message}</p>
+            <p className="mt-1 text-xs text-clay-600">{errors.amount.message}</p>
           )}
         </div>
 
@@ -108,7 +108,7 @@ export function PaymentForm({
             placeholder="Card transaction ID"
           />
           {errors.referenceNumber && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.referenceNumber.message}
             </p>
           )}
@@ -144,7 +144,7 @@ export function PaymentForm({
             placeholder="Notes"
           />
           {errors.notes && (
-            <p className="mt-1 text-xs text-red-600">{errors.notes.message}</p>
+            <p className="mt-1 text-xs text-clay-600">{errors.notes.message}</p>
           )}
         </div>
       </div>
@@ -153,7 +153,7 @@ export function PaymentForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? 'Recording...' : 'Record payment'}
         </button>

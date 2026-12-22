@@ -62,7 +62,7 @@ export function NoteForm({
           />
 
           {errors.appointmentId && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-clay-600">
               {errors.appointmentId.message}
             </p>
           )}
@@ -80,7 +80,7 @@ export function NoteForm({
             placeholder="Clinical note"
           />
           {errors.content && (
-            <p className="mt-1 text-xs text-red-600">{errors.content.message}</p>
+            <p className="mt-1 text-xs text-clay-600">{errors.content.message}</p>
           )}
         </div>
       </div>
@@ -89,7 +89,7 @@ export function NoteForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
         >
           {isSubmitting ? 'Saving...' : 'Add note'}
         </button>

@@ -70,7 +70,7 @@ export function Tabs<T extends string>({
             className={[
               'whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition -mb-px',
               isActive
-                ? 'border-emerald-600 text-emerald-700'
+                ? 'border-brand-600 text-brand-700'
                 : 'border-transparent text-slate-500 hover:text-slate-700',
             ].join(' ')}
           >

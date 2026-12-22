@@ -108,7 +108,7 @@ export function InvoiceForm({
       {summary && (
         <p
           role="alert"
-          className="mx-5 mt-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 sm:mx-6"
+          className="mx-5 mt-5 rounded-lg border border-clay-200 bg-clay-50 px-4 py-3 text-sm text-clay-700 sm:mx-6"
         >
           {summary}
         </p>
@@ -214,7 +214,7 @@ export function InvoiceForm({
             <button
               type="button"
               onClick={() => append({ description: '', quantity: 1, unitPrice: 0 })}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 transition hover:bg-brand-50"
             >
               <Plus className="h-4 w-4" />
               Add item
@@ -310,7 +310,7 @@ export function InvoiceForm({
                     }
                     onClick={() => remove(index)}
                     disabled={fields.length === 1}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-clay-50 hover:text-clay-600 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -391,7 +391,7 @@ export function InvoiceForm({
             </div>
             <div>
               <p className="text-xs font-semibold text-slate-500">Net amount</p>
-              <p className="mt-1 font-semibold text-emerald-700">
+              <p className="mt-1 font-semibold text-brand-700">
                 {formatCurrency(netAmount)}
               </p>
             </div>

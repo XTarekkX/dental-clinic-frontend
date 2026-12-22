@@ -2,27 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ---------------------------------------------------------------------------
+   Palette roles (see tailwind.config.js):
+     teal — the clinic     clay — consequence     green — completion
+   `white` is porcelain and `slate` is the warm greige neutral scale.
+   --------------------------------------------------------------------------- */
+
 :root {
   font-family:
-    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    Archivo, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
   line-height: 1.5;
   font-weight: 400;
-  color: #0f172a;
-  background: #f8fafc;
+  color: #232119; /* ink */
+  background: #f5f3ef; /* page ground */
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --color-primary: #0f766e;
-  --color-primary-dark: #115e59;
-  --color-bg: #f8fafc;
-  --color-surface: #ffffff;
-  --color-border: #e2e8f0;
-  --color-text: #0f172a;
-  --color-muted: #64748b;
-  --color-danger: #dc2626;
+  --color-primary: #008372;
+  --color-primary-dark: #00675a;
+  --color-bg: #f5f3ef;
+  --color-surface: #fdfcf9;
+  --color-border: #e4e1db;
+  --color-text: #232119;
+  --color-muted: #79746b;
+  --color-danger: #a44c38;
 }
 
 * {
@@ -42,6 +48,11 @@ body {
   color: var(--color-text);
 }
 
+::selection {
+  background: #c6ede8;
+  color: #04302b;
+}
+
 button,
 input,
 select,
@@ -59,6 +70,14 @@ img {
   max-width: 100%;
 }
 
+/* Display face. Used only for page titles, the sign-in headline and KPI
+   figures — everything else stays in Archivo. */
+.font-heading {
+  font-optical-sizing: auto;
+}
+
+/* --- FullCalendar ------------------------------------------------------- */
+
 .fc {
   font-family: inherit;
 }
@@ -71,31 +90,31 @@ img {
 .fc .fc-toolbar-title {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #0f172a;
+  color: #232119;
 }
 
-/* Calendar toolbar buttons are chrome, not the one action — neutral slate,
-   with the active view marked by weight and surface, not a saturated fill. */
+/* Calendar toolbar buttons are chrome, not the one action — porcelain,
+   with the active view marked by brand fill, not by weight alone. */
 .fc .fc-button {
-  background: #ffffff !important;
-  border-color: #e2e8f0 !important;
+  background: #fdfcf9 !important;
+  border-color: #e4e1db !important;
   box-shadow: none !important;
   border-radius: 8px !important;
   padding: 0.5rem 0.85rem !important;
-  color: #334155 !important;
+  color: #4a473f !important;
   font-size: 0.8125rem;
   font-weight: 500;
 }
 
 .fc .fc-button:hover,
 .fc .fc-button:focus {
-  background: #f8fafc !important;
-  border-color: #cbd5e1 !important;
+  background: #f7f6f3 !important;
+  border-color: #d0ccc4 !important;
 }
 
 .fc .fc-button-primary:not(:disabled).fc-button-active {
-  background: #0f172a !important;
-  border-color: #0f172a !important;
+  background: #008372 !important;
+  border-color: #008372 !important;
   color: #ffffff !important;
 }
 
@@ -103,18 +122,32 @@ img {
 .fc .fc-daygrid-day-number,
 .fc .fc-timegrid-slot-label-cushion,
 .fc .fc-timegrid-axis-cushion {
-  color: #334155;
+  color: #4a473f;
   text-decoration: none;
 }
 
 .fc .fc-scrollgrid,
 .fc .fc-theme-standard td,
 .fc .fc-theme-standard th {
-  border-color: #e2e8f0;
+  border-color: #e4e1db;
 }
 
+/* Today is information, so it gets the faintest brand tint. */
 .fc .fc-day-today {
-  background: #f8fafc !important;
+  background: #e6f6f4 !important;
+}
+
+.fc .fc-highlight {
+  background: #c6ede8;
+}
+
+/* The "now" line: consequence colour, so it reads as an interruption. */
+.fc .fc-timegrid-now-indicator-line {
+  border-color: #a44c38;
+}
+
+.fc .fc-timegrid-now-indicator-arrow {
+  border-color: #a44c38;
 }
 
 .fc .fc-daygrid-event {
@@ -136,7 +169,7 @@ img {
   min-width: 0;
   overflow: hidden;
   border-radius: 8px;
-  background: #f8fafc;
+  background: #f7f6f3;
   padding: 6px 8px;
 }
 
@@ -146,7 +179,7 @@ img {
   white-space: nowrap;
   font-size: 11px;
   font-weight: 500;
-  color: #0f172a;
+  color: #232119;
   line-height: 1.25;
 }
 
@@ -157,7 +190,7 @@ img {
   margin-top: 2px;
   font-size: 10px;
   font-weight: 500;
-  color: #475569;
+  color: #615d55;
   line-height: 1.2;
 }
 
@@ -225,6 +258,9 @@ img {
     font-size: 9px;
   }
 }
+
+/* --- Accessibility ------------------------------------------------------ */
+
 /* Global keyboard focus indicator (WCAG 2.4.7).
    Inputs keep their own ring styles; this covers links, tabs, icon
    buttons, rows, pagination and any control without a custom focus style. */
@@ -239,7 +275,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid #009b86;
   outline-offset: 2px;
 }
 

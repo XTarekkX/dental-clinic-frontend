@@ -207,7 +207,7 @@ export function Modal({
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
         tabIndex={-1}
-        className="relative z-[101] w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lg outline-none"
+        className="relative z-[101] w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-raise outline-none"
       >
         <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
           <h2
@@ -241,7 +241,7 @@ export function Modal({
           className="absolute inset-0 z-[110] flex items-center justify-center p-4"
         >
           <div className="absolute inset-0 bg-slate-950/40" aria-hidden="true" />
-          <div className="relative w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 shadow-lg">
+          <div className="relative w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 shadow-raise">
             <h3
               id={discardTitleId}
               className="text-base font-medium text-slate-900"
