@@ -7,7 +7,7 @@ export function showActionToast(
   onClick: () => void,
 ) {
   return toast.custom((toastInstance) => (
-    <div className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 border border-slate-200">
+    <div className="flex items-center gap-3 rounded-lg bg-white px-4 py-3 border border-slate-200 shadow-raise">
       <span className="text-sm font-medium text-slate-800">{message}</span>
       <button
         type="button"
@@ -15,7 +15,7 @@ export function showActionToast(
           toast.dismiss(toastInstance.id)
           onClick()
         }}
-        className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-emerald-700"
+        className="inline-flex min-h-[40px] items-center rounded-lg bg-brand-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-brand-700"
       >
         {label}
       </button>

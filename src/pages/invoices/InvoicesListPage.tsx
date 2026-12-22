@@ -1,3 +1,4 @@
+import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Plus } from 'lucide-react'
@@ -195,7 +196,7 @@ export function InvoicesListPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+            <h1 className={pageTitleClassName}>
               Invoices
             </h1>
             <p className="mt-1 text-sm text-slate-500">
@@ -206,7 +207,7 @@ export function InvoicesListPage() {
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             New invoice
@@ -216,21 +217,21 @@ export function InvoicesListPage() {
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <p className="text-sm text-slate-500">Total invoices</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+            <p className={`mt-1 ${figureClassName}`}>
               {formatCount(data?.totalElements ?? 0)}
             </p>
           </div>
 
           <div>
             <p className="text-sm text-slate-500">Open balance</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+            <p className={`mt-1 ${figureClassName}`}>
               {formatCurrency(totalOpenBalance)}
             </p>
           </div>
 
           <div>
             <p className="text-sm text-slate-500">Paid</p>
-            <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+            <p className={`mt-1 ${figureClassName}`}>
               {formatCurrency(totalPaid)}
             </p>
           </div>
@@ -248,7 +249,7 @@ export function InvoicesListPage() {
                   className={[
                     'rounded-lg px-3 py-2 text-xs font-medium transition',
                     status === option
-                      ? 'bg-emerald-600 text-white'
+                      ? 'bg-brand-600 text-white'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200',
                   ].join(' ')}
                 >
@@ -319,7 +320,7 @@ export function InvoicesListPage() {
                               <p
                                 className={`mt-1 text-xs ${
                                   isInvoiceOverdue(invoice)
-                                    ? 'font-medium text-red-600'
+                                    ? 'font-medium text-clay-600'
                                     : 'text-slate-500'
                                 }`}
                               >
@@ -379,7 +380,7 @@ export function InvoicesListPage() {
                           <p
                             className={`mt-1 text-xs ${
                               isInvoiceOverdue(invoice)
-                                ? 'font-medium text-red-600'
+                                ? 'font-medium text-clay-600'
                                 : 'text-slate-500'
                             }`}
                           >

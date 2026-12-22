@@ -1,3 +1,4 @@
+import { figureClassName, statValueClassName } from '../../utils/typeStyles'
 import type { ReactNode } from 'react'
 import { labelClassName, statSurfaceClassName } from '../../utils/formStyles'
 import { CHART_COLORS } from '../../utils/chartColors'
@@ -23,7 +24,7 @@ export function DateInput({
         type="date"
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="w-full rounded-lg border border-slate-300 bg-white px-3 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+        className="w-full rounded-lg border border-slate-400 bg-white px-3 py-3 text-sm text-slate-900 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20"
       />
     </div>
   )
@@ -41,7 +42,7 @@ export function ReportStat({
   return (
     <div className={statSurfaceClassName}>
       <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-2xl font-semibold tabular-nums text-slate-900">
+      <p className={`mt-1 ${figureClassName}`}>
         {value}
       </p>
       <p className="mt-1 text-sm text-slate-500">{helper}</p>
@@ -73,7 +74,7 @@ export function CompactMetric({ label, value }: { label: string; value: string }
   return (
     <div>
       <p className="text-sm text-slate-500">{label}</p>
-      <p className="mt-1 text-3xl font-semibold tabular-nums text-slate-900">
+      <p className={`mt-1 ${statValueClassName}`}>
         {value}
       </p>
     </div>

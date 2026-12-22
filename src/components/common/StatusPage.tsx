@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { APP_ROUTES } from '../../utils/constants'
+import { pageTitleClassName } from '../../utils/typeStyles'
 
 interface StatusPageProps {
   code: string
@@ -28,10 +29,10 @@ export function StatusPage({
           </div>
         ) : null}
 
-        <p className="text-sm font-medium text-emerald-600">
+        <p className="text-sm font-medium text-slate-500">
           {code}
         </p>
-        <h1 className="mt-2 text-xl font-semibold text-slate-900">
+        <h1 className={`mt-2 ${pageTitleClassName}`}>
           {title}
         </h1>
         <p className="mt-2 text-sm leading-6 text-slate-600">
@@ -40,7 +41,7 @@ export function StatusPage({
 
         <Link
           to={primaryTo}
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+          className="mt-6 inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
         >
           {primaryLabel}
         </Link>

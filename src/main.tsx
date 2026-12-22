@@ -23,7 +23,22 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <QueryClientProvider client={queryClient}>
       <App />
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: '#FDFCF9',
+            color: '#232119',
+            border: '1px solid #E4E1DB',
+            borderRadius: '8px',
+            boxShadow: '0 12px 32px -12px rgba(35, 33, 25, 0.28)',
+            fontSize: '14px',
+            fontFamily: 'Archivo, ui-sans-serif, system-ui, sans-serif',
+          },
+          success: { iconTheme: { primary: '#008372', secondary: '#FDFCF9' } },
+          error: { iconTheme: { primary: '#A44C38', secondary: '#FDFCF9' } },
+        }}
+      />
     </QueryClientProvider>
   </React.StrictMode>,
 )

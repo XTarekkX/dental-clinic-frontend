@@ -1,3 +1,4 @@
+import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Edit3, Plus, Trash2 } from 'lucide-react'
@@ -135,7 +136,7 @@ export function ExpensesPage() {
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+            <h1 className={pageTitleClassName}>
               Expenses
             </h1>
             <p className="mt-1 text-sm text-slate-500">
@@ -146,7 +147,7 @@ export function ExpensesPage() {
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             Add expense
@@ -157,19 +158,19 @@ export function ExpensesPage() {
         <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
           <div>
             <p className="text-sm text-slate-500">Total in range</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
+            <p className={`mt-1 ${figureClassName}`}>
               {formatCurrency(totalExpenses)}
             </p>
           </div>
           <div>
             <p className="text-sm text-slate-500">Largest item</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
+            <p className={`mt-1 ${figureClassName}`}>
               {formatCurrency(largestExpense)}
             </p>
           </div>
           <div>
             <p className="text-sm text-slate-500">Categories</p>
-            <p className="mt-1 text-2xl font-semibold text-slate-900">
+            <p className={`mt-1 ${figureClassName}`}>
               {categoryCount}
             </p>
           </div>

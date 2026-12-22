@@ -1,3 +1,4 @@
+import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
 import { useMemo, useState } from 'react'
 import {
   Area,
@@ -40,7 +41,7 @@ export function ClinicReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+          <h1 className={pageTitleClassName}>
             Clinic reports
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -91,7 +92,7 @@ export function ClinicReportsPage() {
           <section className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
             <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Collected</p>
-              <p className="mt-1 text-2xl font-semibold text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(report.totalCollected)}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -100,7 +101,7 @@ export function ClinicReportsPage() {
             </div>
             <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Expenses</p>
-              <p className="mt-1 text-2xl font-semibold text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(report.totalExpenses)}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -109,7 +110,7 @@ export function ClinicReportsPage() {
             </div>
             <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Net profit</p>
-              <p className="mt-1 text-2xl font-semibold text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(report.netProfit)}
               </p>
               <p className="mt-1 text-xs text-slate-500">
@@ -118,7 +119,7 @@ export function ClinicReportsPage() {
             </div>
             <div className={statSurfaceClassName}>
               <p className="text-sm text-slate-500">Appointments</p>
-              <p className="mt-1 text-2xl font-semibold text-slate-900">
+              <p className={`mt-1 ${figureClassName}`}>
                 {report.totalAppointments}
               </p>
               <p className="mt-1 text-xs text-slate-500">

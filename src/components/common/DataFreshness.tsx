@@ -39,7 +39,7 @@ export function DataFreshness({
         onClick={onRefresh}
         disabled={isRefreshing}
         title={isRefreshing ? 'Refreshing data...' : 'Refresh data'}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-400 bg-white px-3 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
       >
         <RefreshCw
           aria-hidden="true"

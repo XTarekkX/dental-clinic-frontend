@@ -9,7 +9,7 @@ const PANEL_MAX_HEIGHT = 268
 const MIN_PANEL_HEIGHT = 160
 
 const defaultInputClassName =
-  'w-full rounded-lg border border-slate-300 bg-white pl-3 pr-10 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500'
+  'w-full rounded-lg border border-slate-400 bg-white pl-3 pr-10 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20'
 
 export interface SearchableSelectProps<T> {
   options: readonly T[]
@@ -256,7 +256,7 @@ export function SearchableSelect<T>({
               : undefined
           }
           className={`${inputClassName}${
-            errorMessage ? ' border-red-300 focus:border-red-400 focus:ring-red-50' : ''
+            errorMessage ? ' border-clay-300 focus:border-clay-400 focus:ring-clay-50' : ''
           }`}
           onFocus={() => openList()}
           onClick={() => openList()}
@@ -275,7 +275,7 @@ export function SearchableSelect<T>({
       </div>
 
       {errorMessage && (
-        <p className="mt-2 text-xs text-red-600">{errorMessage}</p>
+        <p className="mt-2 text-xs text-clay-600">{errorMessage}</p>
       )}
 
       {open &&
@@ -284,7 +284,7 @@ export function SearchableSelect<T>({
         createPortal(
           <div
             ref={panelRef}
-            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-md"
+            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lift"
             style={{
               position: 'fixed',
               left: position.left,
@@ -333,7 +333,7 @@ export function SearchableSelect<T>({
                           {getOptionLabel(option)}
                         </span>
                         {selected && (
-                          <span className="shrink-0 text-xs font-semibold text-emerald-600">
+                          <span className="shrink-0 text-xs font-semibold text-brand-600">
                             Selected
                           </span>
                         )}

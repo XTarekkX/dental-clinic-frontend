@@ -1,3 +1,4 @@
+import { pageTitleClassName } from '../../utils/typeStyles'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Plus } from 'lucide-react'
 import { Tabs } from '../../components/common/Tabs'
@@ -7,7 +8,7 @@ import { PATIENT_TABS, patientTabLabels, type PatientDetailTab } from './patient
 import type { Patient } from '../../types/patient.types'
 
 const primaryButtonClass =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2'
+  'inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2'
 
 interface PatientDetailHeaderProps {
   patient: Patient
@@ -41,7 +42,7 @@ export function PatientDetailHeader({
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+          <h1 className={pageTitleClassName}>
             {formatFullName(patient.firstName, patient.lastName)}
           </h1>
           <p className="mt-1 text-sm text-slate-500">

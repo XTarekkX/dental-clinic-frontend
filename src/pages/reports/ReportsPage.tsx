@@ -1,3 +1,4 @@
+import { pageTitleClassName } from '../../utils/typeStyles'
 import { useMemo, useState } from 'react'
 import {
   Bar,
@@ -95,7 +96,7 @@ export function ReportsPage() {
     <div className="space-y-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">
+          <h1 className={pageTitleClassName}>
             Reports
           </h1>
           <p className="mt-1 text-sm text-slate-500">
@@ -349,7 +350,7 @@ export function ReportsPage() {
                       </div>
                       <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                         <div
-                          className="h-full rounded-full bg-emerald-600"
+                          className="h-full rounded-full bg-brand-600"
                           style={{
                             width: `${Math.max(
                               8,
