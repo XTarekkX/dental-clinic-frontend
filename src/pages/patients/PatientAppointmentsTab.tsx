@@ -34,7 +34,7 @@ export function PatientAppointmentsTab({
             key={appointment.id}
             type="button"
             onClick={() => onSelectAppointment?.(appointment.id)}
-            className="block w-full px-4 py-4 text-left transition hover:bg-slate-50"
+            className="block w-full px-4 py-4 text-left transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="min-w-0">

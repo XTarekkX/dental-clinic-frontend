@@ -182,6 +182,7 @@ export function PatientDetailPage() {
         <div
           role="tabpanel"
           aria-label={patientTabLabels[activeTab]}
+          tabIndex={0}
           className="space-y-4"
         >
           {activeTab === 'profile' && <PatientProfileTab patient={patient} />}
