@@ -28,10 +28,6 @@ export function PatientAppointmentsTab({
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-slate-500">
-        {appointments.length} appointment{appointments.length !== 1 ? 's' : ''}
-      </p>
-
       <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
         {appointments.map((appointment) => (
           <button

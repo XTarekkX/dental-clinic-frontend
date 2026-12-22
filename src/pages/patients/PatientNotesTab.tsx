@@ -35,10 +35,6 @@ export function PatientNotesTab({
 
   return (
     <div className="space-y-3">
-      <p className="text-sm text-slate-500">
-        {notes.length} note{notes.length !== 1 ? 's' : ''}
-      </p>
-
       <div className="divide-y divide-slate-100 overflow-hidden rounded-lg border border-slate-200 bg-white">
         {notes.map((note) => {
           const canManageNote = canManageDoctorOwnedRecord(user, note)
