@@ -5,6 +5,7 @@ import { ActionMenu } from '../../components/common/ActionMenu'
 import { formatDateTime } from '../../utils/formatters'
 import { useAuthStore } from '../../store/authStore'
 import { canManageDoctorOwnedRecord } from '../../utils/ownership'
+import { ghostCompactButtonClassName } from '../../utils/formStyles'
 
 interface PatientNotesTabProps {
   notes: Note[]
@@ -46,11 +47,11 @@ export function PatientNotesTab({
                   <h3 className="text-sm font-medium text-slate-900">
                     {note.doctorFullName}
                   </h3>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="mt-1 text-xs text-slate-600">
                     Added {formatDateTime(note.createdAt)}
                   </p>
                   {note.appointmentDate && (
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-600">
                       Appointment: {formatDateTime(note.appointmentDate)}
                     </p>
                   )}
@@ -61,7 +62,7 @@ export function PatientNotesTab({
                     <button
                       type="button"
                       onClick={() => onEdit(note)}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-50"
+                      className={`min-h-[40px] ${ghostCompactButtonClassName}`}
                     >
                       <Pencil className="h-4 w-4" aria-hidden="true" />
                       Edit

@@ -6,6 +6,7 @@ import {
   operationStatusClasses,
   operationStatusLabels,
 } from '../../utils/status'
+import { primaryCompactButtonClassName } from '../../utils/formStyles'
 
 interface AppointmentOperationsSectionProps {
   operations: Operation[]
@@ -29,7 +30,7 @@ export function AppointmentOperationsSection({
           <button
             type="button"
             onClick={onAddOperation}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700"
+            className={primaryCompactButtonClassName}
           >
             <Plus className="h-4 w-4" />
             Add operation
@@ -73,7 +74,7 @@ export function AppointmentOperationsSection({
                 </p>
               )}
 
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
                 {operation.toothNumber && <span>Tooth: {operation.toothNumber}</span>}
                 <span>{operation.doctorFullName}</span>
                 <span>{formatDateTime(operation.createdAt)}</span>

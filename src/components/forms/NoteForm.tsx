@@ -2,7 +2,7 @@ import { useForm, Controller } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { noteSchema, type NoteFormValues } from '../../validation/noteSchema'
 import type { Appointment } from '../../types/appointment.types'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 
 interface NoteFormProps {
   appointments: Appointment[]
@@ -89,7 +89,7 @@ export function NoteForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : 'Add note'}
         </button>

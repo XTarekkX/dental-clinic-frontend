@@ -12,7 +12,11 @@ import { EmptyState } from '../../components/common/EmptyState'
 import { ErrorState } from '../../components/common/ErrorState'
 import { DataFreshness } from '../../components/common/DataFreshness'
 import { statSurfaceClassName } from '../../utils/formStyles'
-import { pageTitleClassName, statValueClassName } from '../../utils/typeStyles'
+import {
+  pageTitleClassName,
+  sectionTitleClassName,
+  statValueClassName,
+} from '../../utils/typeStyles'
 import { APP_ROUTES } from '../../utils/constants'
 
 export function DashboardPage() {
@@ -89,7 +93,7 @@ export function DashboardPage() {
           <article key={card.title} className={statSurfaceClassName}>
             <p className="text-sm text-slate-500">{card.title}</p>
             <p className={`mt-3 ${statValueClassName}`}>{card.value}</p>
-            <p className="mt-2 text-xs text-slate-500">{card.hint}</p>
+            <p className="mt-2 text-xs text-slate-600">{card.hint}</p>
           </article>
         ))}
       </section>
@@ -98,7 +102,7 @@ export function DashboardPage() {
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[1.5fr_1fr]">
         <div className="rounded-lg border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className={sectionTitleClassName}>
               Upcoming appointments
             </h2>
             <Link
@@ -153,7 +157,7 @@ export function DashboardPage() {
 
         <div className="rounded-lg border border-slate-200 bg-white">
           <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className={sectionTitleClassName}>
               Recent patients
             </h2>
             <Link
@@ -187,7 +191,7 @@ export function DashboardPage() {
                     <p className="truncate text-sm text-slate-500">
                       {patient.phone || patient.email || 'No contact info'}
                     </p>
-                    <p className="mt-1 text-xs text-slate-500">
+                    <p className="mt-1 text-xs text-slate-600">
                       Added {formatDate(patient.createdAt)}
                     </p>
                   </div>

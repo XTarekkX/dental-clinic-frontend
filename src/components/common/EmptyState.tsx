@@ -1,4 +1,6 @@
 import type { ReactNode } from 'react'
+import { primaryCompactButtonClassName } from '../../utils/formStyles'
+import { cardTitleClassName } from '../../utils/typeStyles'
 
 interface EmptyStateProps {
   title: string
@@ -23,14 +25,14 @@ export function EmptyState({
         </div>
       )}
 
-      <h3 className="text-sm font-medium text-slate-900">{title}</h3>
+      <h3 className={cardTitleClassName}>{title}</h3>
       <p className="mt-1 text-sm text-slate-500">{description}</p>
 
       {actionLabel && onAction && (
         <button
           type="button"
           onClick={onAction}
-          className="mt-4 inline-flex min-h-[40px] items-center justify-center rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+          className={`mt-4 min-h-[40px] ${primaryCompactButtonClassName}`}
         >
           {actionLabel}
         </button>

@@ -46,7 +46,7 @@ export function AppointmentsMonthList({
           key={appointment.id}
           type="button"
           onClick={() => onOpenAppointment(appointment.id)}
-          className="flex w-full flex-col gap-3 px-5 py-4 text-left transition hover:bg-slate-50 lg:flex-row lg:items-center lg:justify-between"
+          className="flex w-full flex-col gap-3 px-5 py-4 text-left transition-colors duration-fast ease-fluid hover:bg-slate-50 active:bg-slate-100 lg:flex-row lg:items-center lg:justify-between"
         >
           <div className="min-w-0 flex-1">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">

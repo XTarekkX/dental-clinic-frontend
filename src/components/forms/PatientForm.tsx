@@ -6,7 +6,7 @@ import {
 } from '../../validation/patientSchema'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import type { PatientRequest } from '../../types/patient.types'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 
 interface PatientFormProps {
   onSubmit: (values: PatientRequest) => void
@@ -245,7 +245,7 @@ export function PatientForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : 'Create patient'}
         </button>

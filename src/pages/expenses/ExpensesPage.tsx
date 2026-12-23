@@ -1,4 +1,4 @@
-import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
+import { figureClassName, pageTitleClassName, sectionTitleClassName } from '../../utils/typeStyles'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { Edit3, Plus, Trash2 } from 'lucide-react'
@@ -22,7 +22,12 @@ import {
   setPageParam,
 } from '../../utils/urlParams'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import {
+  iconButtonClassName,
+  inputClassName,
+  labelClassName,
+  primaryButtonClassName,
+} from '../../utils/formStyles'
 import { getMonthStart, getToday } from '../../utils/dates'
 
 const PAGE_SIZE = 10
@@ -147,7 +152,7 @@ export function ExpensesPage() {
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+            className={primaryButtonClassName}
           >
             <Plus className="h-4 w-4" />
             Add expense
@@ -218,7 +223,7 @@ export function ExpensesPage() {
         {/* Expense list */}
         <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
           <div className="border-b border-slate-200 px-4 py-4 sm:px-5">
-            <h2 className="text-base font-medium text-slate-900">
+            <h2 className={sectionTitleClassName}>
               Expense records
             </h2>
             <p className="mt-1 text-sm text-slate-500">
@@ -274,7 +279,7 @@ export function ExpensesPage() {
                   <div role="rowgroup">
                     <div
                       role="row"
-                      className="grid grid-cols-[1.1fr_1fr_1fr_1.7fr_104px] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
+                      className="grid grid-cols-[1.1fr_1fr_1fr_1.7fr_104px] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-600"
                     >
                       <div role="columnheader">Date</div>
                       <div role="columnheader">Category</div>
@@ -295,7 +300,7 @@ export function ExpensesPage() {
                           <p className="text-sm text-slate-900">
                             {formatDate(expense.expenseDate)}
                           </p>
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-slate-600">
                             Added {formatTime(expense.createdAt)}
                           </p>
                         </div>
@@ -331,7 +336,7 @@ export function ExpensesPage() {
                         <p className="text-sm font-medium text-slate-900">
                           {expense.category}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                           {formatDate(expense.expenseDate)}
                         </p>
                       </div>
@@ -427,7 +432,7 @@ function ExpenseActions({
         aria-label="Edit expense"
         title="Edit expense"
         onClick={onEdit}
-        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700"
+        className={iconButtonClassName}
       >
         <Edit3 className="h-4 w-4" aria-hidden="true" />
       </button>

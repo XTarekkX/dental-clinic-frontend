@@ -18,6 +18,7 @@ import {
   formatGender,
 } from '../../utils/formatters'
 import { parsePageParam, setPageParam } from '../../utils/urlParams'
+import { primaryButtonClassName } from '../../utils/formStyles'
 import type { PatientRequest } from '../../types/patient.types'
 
 const PAGE_SIZE = 10
@@ -28,7 +29,7 @@ export function PatientsListPage() {
   const page = parsePageParam(searchParams.get('page'))
   const [isCreateOpen, setIsCreateOpen] = useState(false)
 
-  const debouncedSearch = useDebounce(search, 400)
+  const debouncedSearch = useDebounce(search, 200)
 
   const { data, isLoading, isError, error, isFetching, refetch } = usePatients({
     page,
@@ -108,7 +109,7 @@ export function PatientsListPage() {
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+            className={primaryButtonClassName}
           >
             <Plus className="h-4 w-4" />
             Add patient
@@ -125,7 +126,7 @@ export function PatientsListPage() {
           </div>
 
           {isFetching && !isLoading && (
-            <div className="border-b border-slate-200 bg-slate-50 px-5 py-2 text-xs text-slate-500">
+            <div className="border-b border-slate-200 bg-slate-50 px-5 py-2 text-xs text-slate-600">
               Updating results...
             </div>
           )}
@@ -159,7 +160,7 @@ export function PatientsListPage() {
                   <div role="rowgroup">
                     <div
                       role="row"
-                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
+                      className="grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-600"
                     >
                       <div role="columnheader">Name</div>
                       <div role="columnheader">Date of birth</div>
@@ -174,7 +175,7 @@ export function PatientsListPage() {
                       <div
                         key={patient.id}
                         role="row"
-                        className="relative grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 px-5 py-4 transition hover:bg-slate-50"
+                        className="relative grid grid-cols-[2fr_1.1fr_1fr_1.2fr_1.5fr] items-center gap-4 px-5 py-4 transition-colors duration-fast ease-fluid hover:bg-slate-50 active:bg-slate-100"
                       >
                         <div role="cell" className="min-w-0">
                           <Link
@@ -182,7 +183,7 @@ export function PatientsListPage() {
                             className="block truncate text-sm font-medium text-slate-900 after:absolute after:inset-0 after:content-['']"
                           >
                             {formatFullName(patient.firstName, patient.lastName)}
-                            <span className="block text-xs font-normal text-slate-500">
+                            <span className="block text-xs font-normal text-slate-600">
                               Age {patient.age}
                             </span>
                           </Link>
@@ -215,16 +216,16 @@ export function PatientsListPage() {
                   <Link
                     key={patient.id}
                     to={`/patients/${patient.id}`}
-                    className="block px-4 py-4 transition hover:bg-slate-50"
+                    className="block px-4 py-4 transition-colors duration-fast ease-fluid hover:bg-slate-50 active:bg-slate-100"
                   >
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-slate-900">
                         {formatFullName(patient.firstName, patient.lastName)}
                       </p>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-600">
                         {formatGender(patient.gender)} · Age {patient.age}
                       </p>
-                      <p className="mt-1 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-slate-600">
                         Born {formatDate(patient.dateOfBirth)}
                       </p>
                     </div>

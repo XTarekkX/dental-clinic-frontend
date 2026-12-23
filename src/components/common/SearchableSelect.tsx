@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronDown } from 'lucide-react'
 import { filterRanked } from '../../utils/optionSearch'
 import { labelClassName } from '../../utils/formStyles'
@@ -9,7 +10,7 @@ const PANEL_MAX_HEIGHT = 268
 const MIN_PANEL_HEIGHT = 160
 
 const defaultInputClassName =
-  'w-full rounded-lg border border-slate-400 bg-white pl-3 pr-10 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20'
+  'w-full rounded-lg border border-slate-400 bg-white pl-3 pr-10 py-3 text-sm text-slate-900 placeholder:text-slate-600 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/20'
 
 export interface SearchableSelectProps<T> {
   options: readonly T[]
@@ -64,11 +65,13 @@ export function SearchableSelect<T>({
   const [activeIndex, setActiveIndex] = useState(0)
   const [position, setPosition] = useState<{
     left: number
-    top: number
+    top?: number
+    bottom?: number
     width: number
     listMaxHeight: number
     above: boolean
   } | null>(null)
+  const reduceMotion = useReducedMotion()
 
   const filtered = useMemo(
     () => filterRanked(options, query, getOptionLabel),
@@ -90,7 +93,10 @@ export function SearchableSelect<T>({
 
     setPosition({
       left: rect.left,
-      top: above ? rect.top - 6 : rect.bottom + 6,
+      // When the list flips above the field, anchor it by its bottom edge —
+      // no transform trick, so the panel's transform stays free for motion.
+      top: above ? undefined : rect.bottom + 6,
+      bottom: above ? window.innerHeight - (rect.top - 6) : undefined,
       width: rect.width,
       listMaxHeight: above
         ? Math.max(MIN_PANEL_HEIGHT, Math.min(PANEL_MAX_HEIGHT, rect.top - 20))
@@ -278,77 +284,97 @@ export function SearchableSelect<T>({
         <p className="mt-2 text-xs text-clay-600">{errorMessage}</p>
       )}
 
-      {open &&
+      {position &&
         !disabled &&
-        position &&
         createPortal(
-          <div
-            ref={panelRef}
-            className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lift"
-            style={{
-              position: 'fixed',
-              left: position.left,
-              top: position.top,
-              width: Math.max(position.width, 240),
-              zIndex: 130,
-              transform: position.above ? 'translateY(-100%)' : undefined,
-            }}
-          >
-            <ul
-              id={panelId}
-              role="listbox"
-              aria-label={
-                typeof label === 'string' ? label : 'Searchable select'
-              }
-              className="overflow-y-auto py-1"
-              style={{ maxHeight: position.listMaxHeight }}
-            >
-              {filtered.length === 0 ? (
-                <li className="px-4 py-3 text-sm text-slate-500" role="presentation">
-                  {emptyMessage}
-                </li>
-              ) : (
-                filtered.map((option, index) => {
-                  const active = index === activeIndexClamped
-                  const selected =
-                    value !== null && isOptionEqual(option, value)
-                  return (
-                    <li
-                      key={`${index}-${getOptionLabel(option)}`}
-                      id={`${panelId}-option-${index}`}
-                      data-active-index={index}
-                      role="option"
-                      aria-selected={selected}
-                      className={`flex min-h-[40px] cursor-pointer items-center px-4 py-2 text-sm transition ${
-                        active
-                          ? 'bg-slate-100 text-slate-900'
-                          : 'text-slate-700'
-                      }`}
-                      onMouseDown={(event) => event.preventDefault()}
-                      onMouseEnter={() => setActiveIndex(index)}
-                      onClick={() => selectOption(option)}
-                    >
-                      <span className="flex items-center justify-between gap-3">
-                        <span className="break-words">
-                          {getOptionLabel(option)}
-                        </span>
-                        {selected && (
-                          <span className="shrink-0 text-xs font-semibold text-brand-600">
-                            Selected
-                          </span>
-                        )}
-                      </span>
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                ref={panelRef}
+                className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-lift"
+                style={{
+                  position: 'fixed',
+                  left: position.left,
+                  top: position.top,
+                  bottom: position.bottom,
+                  width: Math.max(position.width, 240),
+                  zIndex: 130,
+                  transformOrigin: position.above ? 'bottom left' : 'top left',
+                }}
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.97, y: position.above ? 4 : -4 }
+                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.97, y: position.above ? 4 : -4 }
+                }
+                transition={
+                  reduceMotion
+                    ? { duration: 0.12 }
+                    : { type: 'spring', bounce: 0, duration: 0.2 }
+                }
+              >
+                <ul
+                  id={panelId}
+                  role="listbox"
+                  aria-label={
+                    typeof label === 'string' ? label : 'Searchable select'
+                  }
+                  className="overflow-y-auto py-1"
+                  style={{ maxHeight: position.listMaxHeight }}
+                >
+                  {filtered.length === 0 ? (
+                    <li className="px-4 py-3 text-sm text-slate-600" role="presentation">
+                      {emptyMessage}
                     </li>
-                  )
-                })
-              )}
-            </ul>
-            <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-500">
-              {filtered.length === options.length
-                ? `${options.length} options`
-                : `${filtered.length} of ${options.length} options`}
-            </div>
-          </div>,
+                  ) : (
+                    filtered.map((option, index) => {
+                      const active = index === activeIndexClamped
+                      const selected =
+                        value !== null && isOptionEqual(option, value)
+                      return (
+                        <li
+                          key={`${index}-${getOptionLabel(option)}`}
+                          id={`${panelId}-option-${index}`}
+                          data-active-index={index}
+                          role="option"
+                          aria-selected={selected}
+                          className={`flex min-h-[40px] cursor-pointer items-center px-4 py-2 text-sm transition-colors duration-fast ease-fluid active:bg-slate-200 ${
+                            active
+                              ? 'bg-slate-100 text-slate-900'
+                              : 'text-slate-700'
+                          }`}
+                          onMouseDown={(event) => event.preventDefault()}
+                          onMouseEnter={() => setActiveIndex(index)}
+                          onClick={() => selectOption(option)}
+                        >
+                          <span className="flex items-center justify-between gap-3">
+                            <span className="break-words">
+                              {getOptionLabel(option)}
+                            </span>
+                            {selected && (
+                              <span className="shrink-0 text-xs font-semibold text-brand-600">
+                                Selected
+                              </span>
+                            )}
+                          </span>
+                        </li>
+                      )
+                    })
+                  )}
+                </ul>
+                <div className="border-t border-slate-200 bg-slate-50 px-4 py-2 text-xs text-slate-600">
+                  {filtered.length === options.length
+                    ? `${options.length} options`
+                    : `${filtered.length} of ${options.length} options`}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
           document.body,
         )}
     </div>

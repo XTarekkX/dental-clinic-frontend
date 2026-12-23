@@ -8,7 +8,7 @@ import { expenseCategoryOptions } from '../../utils/expenseCategories'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
 import type { Expense, ExpenseRequest } from '../../types/expense.types'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 import { getToday } from '../../utils/dates'
 
 interface ExpenseFormProps {
@@ -152,7 +152,7 @@ export function ExpenseForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : expense ? 'Update expense' : 'Add expense'}
         </button>

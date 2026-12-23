@@ -15,6 +15,7 @@ import { appointmentStatusLabels } from '../../utils/status'
 import {
   errorTextClassName,
   formFooterClassName,
+  ghostCompactButtonClassName,
   inputClassName,
   labelClassName,
   submitButtonClassName,
@@ -182,7 +183,7 @@ export function InvoiceForm({
           {selectedPatientId > 0 &&
             !appointmentsQuery.isLoading &&
             (appointmentsQuery.data ?? []).length === 0 && (
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-600">
                 This patient has no appointments yet.
               </p>
             )}
@@ -214,7 +215,7 @@ export function InvoiceForm({
             <button
               type="button"
               onClick={() => append({ description: '', quantity: 1, unitPrice: 0 })}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-brand-700 transition hover:bg-brand-50"
+              className={ghostCompactButtonClassName}
             >
               <Plus className="h-4 w-4" />
               Add item
@@ -310,7 +311,7 @@ export function InvoiceForm({
                     }
                     onClick={() => remove(index)}
                     disabled={fields.length === 1}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition hover:bg-clay-50 hover:text-clay-600 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-slate-500 transition-[background-color,color,transform] duration-fast ease-fluid hover:bg-clay-50 hover:text-clay-600 active:scale-[0.97] active:bg-clay-100 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -376,13 +377,13 @@ export function InvoiceForm({
         <div className="sm:col-span-2">
           <div className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm sm:grid-cols-3">
             <div>
-              <p className="text-xs font-semibold text-slate-500">Subtotal</p>
+              <p className="text-xs font-semibold text-slate-600">Subtotal</p>
               <p className="mt-1 font-semibold text-slate-900">
                 {formatCurrency(subtotal)}
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500">
+              <p className="text-xs font-semibold text-slate-600">
                 Adjustments
               </p>
               <p className="mt-1 font-semibold text-slate-900">
@@ -390,7 +391,7 @@ export function InvoiceForm({
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold text-slate-500">Net amount</p>
+              <p className="text-xs font-semibold text-slate-600">Net amount</p>
               <p className="mt-1 font-semibold text-brand-700">
                 {formatCurrency(netAmount)}
               </p>

@@ -1,6 +1,10 @@
 import { useId } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, Loader2 } from 'lucide-react'
 import { Modal } from './Modal'
+import {
+  dangerButtonClassName,
+  secondaryButtonClassName,
+} from '../../utils/formStyles'
 
 interface ConfirmDialogProps {
   isOpen: boolean
@@ -28,6 +32,7 @@ export function ConfirmDialog({
       isOpen={isOpen}
       title={title}
       onClose={onClose}
+      isBusy={isConfirming}
       variant="alertdialog"
       descriptionId={descriptionId}
     >
@@ -50,7 +55,7 @@ export function ConfirmDialog({
           type="button"
           onClick={onClose}
           disabled={isConfirming}
-          className="rounded-lg border border-slate-400 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:opacity-70"
+          className={secondaryButtonClassName}
         >
           Cancel
         </button>
@@ -58,8 +63,14 @@ export function ConfirmDialog({
           type="button"
           onClick={onConfirm}
           disabled={isConfirming}
-          className="rounded-lg bg-clay-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-clay-700 disabled:opacity-70"
+          className={dangerButtonClassName}
         >
+          {isConfirming && (
+            <Loader2
+              className="h-4 w-4 animate-spin"
+              aria-hidden="true"
+            />
+          )}
           {isConfirming ? 'Working...' : confirmLabel}
         </button>
       </div>

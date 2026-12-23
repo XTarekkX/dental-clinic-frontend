@@ -2,6 +2,7 @@ import { Plus } from 'lucide-react'
 import type { Note } from '../../types/note.types'
 import { EmptyState } from './EmptyState'
 import { formatDateTime } from '../../utils/formatters'
+import { primaryCompactButtonClassName } from '../../utils/formStyles'
 
 interface AppointmentNotesSectionProps {
   notes: Note[]
@@ -25,7 +26,7 @@ export function AppointmentNotesSection({
           <button
             type="button"
             onClick={onAddNote}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700"
+            className={primaryCompactButtonClassName}
           >
             <Plus className="h-4 w-4" />
             Add note
@@ -54,7 +55,7 @@ export function AppointmentNotesSection({
                   <h3 className="text-sm font-medium text-slate-900">
                     {note.doctorFullName}
                   </h3>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-600">
                     Added {formatDateTime(note.createdAt)}
                   </p>
                 </div>
