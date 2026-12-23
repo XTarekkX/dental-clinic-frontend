@@ -3,6 +3,7 @@ import { ChevronDown } from 'lucide-react'
 import type { Operation } from '../../types/operation.types'
 import { EmptyState } from '../../components/common/EmptyState'
 import { formatDateTime } from '../../utils/formatters'
+import { ghostCompactButtonClassName } from '../../utils/formStyles'
 import {
   operationStatusClasses,
   operationStatusLabels,
@@ -48,7 +49,7 @@ export function PatientOperationsTab({
               onClick={() =>
                 setExpandedId(isExpanded ? null : operation.id)
               }
-              className="flex w-full items-center gap-3 px-4 py-4 text-left transition hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
+              className="flex w-full items-center gap-3 px-4 py-4 text-left transition-colors duration-fast ease-fluid hover:bg-slate-50 active:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500"
             >
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
@@ -65,7 +66,7 @@ export function PatientOperationsTab({
                   </span>
                 </span>
 
-                <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                <span className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
                   {operation.toothNumber && (
                     <span>Tooth: {operation.toothNumber}</span>
                   )}
@@ -75,7 +76,7 @@ export function PatientOperationsTab({
 
               <ChevronDown
                 className={[
-                  'h-4 w-4 shrink-0 text-slate-400 transition-transform',
+                  'h-4 w-4 shrink-0 text-slate-400 transition-transform duration-fast ease-fluid',
                   isExpanded ? 'rotate-180' : '',
                 ].join(' ')}
                 aria-hidden="true"
@@ -95,7 +96,7 @@ export function PatientOperationsTab({
                   </div>
                 )}
 
-                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
                   <span>{operation.doctorFullName}</span>
                   {operation.performedAt && (
                     <span>Performed: {formatDateTime(operation.performedAt)}</span>
@@ -125,7 +126,7 @@ export function PatientOperationsTab({
                 <button
                   type="button"
                   onClick={() => onSelectOperation?.(operation.id)}
-                  className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                  className={`min-h-[40px] ${ghostCompactButtonClassName}`}
                 >
                   Details &amp; actions
                 </button>

@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom'
 import { AlertTriangle, Check, Copy, RefreshCw } from 'lucide-react'
 import { toAppError } from '../../utils/apiErrors'
 import { getErrorAction, getErrorNote } from '../../utils/errorActions'
+import { primaryCompactButtonClassName, secondaryCompactButtonClassName } from '../../utils/formStyles'
+import { cardTitleClassName } from '../../utils/typeStyles'
 
 interface ErrorStateProps {
   error: unknown
@@ -46,7 +48,7 @@ export function ErrorState({
         <AlertTriangle className="h-5 w-5" />
       </div>
 
-      <h3 className="text-sm font-medium text-slate-900">{title}</h3>
+      <h3 className={cardTitleClassName}>{title}</h3>
       <p className="mx-auto mt-1 max-w-md text-sm text-slate-600">
         {appError.message}
       </p>
@@ -57,7 +59,7 @@ export function ErrorState({
             <button
               type="button"
               onClick={onRetry}
-              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+              className={primaryCompactButtonClassName}
             >
               <RefreshCw className="h-4 w-4" />
               Try again
@@ -67,7 +69,7 @@ export function ErrorState({
           {action?.to && (
             <Link
               to={action.to}
-              className="inline-flex items-center rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className={secondaryCompactButtonClassName}
             >
               {action.label}
             </Link>
@@ -76,24 +78,24 @@ export function ErrorState({
       )}
 
       {noteText && (
-        <p className="mx-auto mt-3 max-w-md text-xs text-slate-500">
+        <p className="mx-auto mt-3 max-w-md text-xs text-slate-600">
           {noteText}
         </p>
       )}
 
       <details className="mx-auto mt-4 max-w-md text-left">
-        <summary className="cursor-pointer text-xs text-slate-500 hover:text-slate-700">
+        <summary className="cursor-pointer text-xs text-slate-600 hover:text-slate-900">
           Technical details
         </summary>
 
         <div className="mt-2 rounded-lg border border-slate-200 bg-white p-3">
-          <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed text-slate-600">
+          <pre className="whitespace-pre-wrap break-words font-mono text-xs leading-relaxed text-slate-600">
             {details}
           </pre>
           <button
             type="button"
             onClick={copyDetails}
-            className="mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-brand-700 transition hover:bg-brand-50"
+            className="mt-2 inline-flex min-h-[40px] items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-brand-700 transition-[background-color,transform] duration-fast ease-fluid hover:bg-brand-50 active:scale-[0.97] active:bg-brand-100"
           >
             {copied ? (
               <Check className="h-3.5 w-3.5" />

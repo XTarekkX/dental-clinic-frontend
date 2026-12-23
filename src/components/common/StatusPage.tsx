@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { APP_ROUTES } from '../../utils/constants'
 import { pageTitleClassName } from '../../utils/typeStyles'
+import { primaryButtonClassName } from '../../utils/formStyles'
 
 interface StatusPageProps {
   code: string
@@ -41,7 +42,7 @@ export function StatusPage({
 
         <Link
           to={primaryTo}
-          className="mt-6 inline-flex items-center justify-center rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+          className={`mt-6 ${primaryButtonClassName}`}
         >
           {primaryLabel}
         </Link>

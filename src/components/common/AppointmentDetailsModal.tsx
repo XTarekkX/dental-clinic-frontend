@@ -7,6 +7,7 @@ import { Tabs } from './Tabs'
 import { AppointmentNotesSection } from './AppointmentNotesSection'
 import { AppointmentOperationsSection } from './AppointmentOperationsSection.tsx'
 import { formatDate, formatTime } from '../../utils/formatters'
+import { entityTitleClassName } from '../../utils/typeStyles'
 import {
   formatAppointmentStatusLabel,
   getNextAppointmentStatuses,
@@ -24,6 +25,10 @@ import { useAppointmentOperations } from '../../hooks/useAppointmentOperations.t
 import { useAuthStore } from '../../store/authStore'
 import { canManageDoctorOwnedRecord } from '../../utils/ownership'
 import type { Appointment } from '../../types/appointment.types'
+import {
+  ghostCompactButtonClassName,
+  primaryCompactButtonClassName,
+} from '../../utils/formStyles'
 
 interface AppointmentDetailsModalProps {
   isOpen: boolean
@@ -47,7 +52,7 @@ const Field = ({
   value: string | number | null | undefined
 }) => (
   <div>
-    <p className="text-xs text-slate-500">{label}</p>
+    <p className="text-xs text-slate-600">{label}</p>
     <p className="mt-1 text-sm text-slate-900">{value || '—'}</p>
   </div>
 )
@@ -127,7 +132,7 @@ export function AppointmentDetailsModal({
         <div className="space-y-6 p-5 sm:p-6">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h3 className="text-lg font-medium text-slate-900">
+              <h3 className={entityTitleClassName}>
                 {appointment.patientFullName}
               </h3>
               <p className="mt-1 text-sm text-slate-500">
@@ -141,7 +146,7 @@ export function AppointmentDetailsModal({
                 <button
                   type="button"
                   onClick={onEdit}
-                  className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+                  className={ghostCompactButtonClassName}
                 >
                   <Pencil className="h-4 w-4" />
                   Edit
@@ -212,7 +217,7 @@ export function AppointmentDetailsModal({
                         type="button"
                         disabled={isSubmitting}
                         onClick={() => onChangeStatus(status)}
-                        className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+                        className={primaryCompactButtonClassName}
                       >
                         {formatAppointmentStatusLabel(status)}
                       </button>

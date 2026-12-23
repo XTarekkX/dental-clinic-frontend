@@ -2,6 +2,7 @@ import { Banknote, Edit3, ReceiptText, Send, Trash2, XCircle } from 'lucide-reac
 import { ActionMenu, type ActionMenuItem } from '../../components/common/ActionMenu'
 import { invoiceStatusLabels } from '../../utils/status'
 import { canRecordPayment } from '../../utils/invoiceUtils'
+import { iconButtonClassName } from '../../utils/formStyles'
 import type { Invoice } from '../../types/invoice.types'
 
 interface InvoiceRowActionsProps {
@@ -14,9 +15,6 @@ interface InvoiceRowActionsProps {
   onCancel: () => void
   onDelete: () => void
 }
-
-const iconButtonClass =
-  'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50'
 
 /**
  * Two direct actions (view, record payment) plus an overflow menu for the
@@ -91,7 +89,7 @@ export function InvoiceRowActions({
         aria-label={`View ${invoice.invoiceNumber}`}
         title={`View ${invoice.invoiceNumber}`}
         onClick={onView}
-        className={iconButtonClass}
+        className={iconButtonClassName}
       >
         <ReceiptText className="h-4 w-4" aria-hidden="true" />
       </button>
@@ -102,7 +100,7 @@ export function InvoiceRowActions({
         title={payReason ?? `Record payment for ${invoice.invoiceNumber}`}
         onClick={onPay}
         disabled={!canRecordPayment(invoice)}
-        className={iconButtonClass}
+        className={iconButtonClassName}
       >
         <Banknote className="h-4 w-4" aria-hidden="true" />
       </button>

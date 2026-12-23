@@ -1,4 +1,5 @@
 import toast from 'react-hot-toast'
+import { primaryCompactButtonClassName } from './formStyles'
 
 /** Success toast with a single next-step link. */
 export function showActionToast(
@@ -15,7 +16,7 @@ export function showActionToast(
           toast.dismiss(toastInstance.id)
           onClick()
         }}
-        className="inline-flex min-h-[40px] items-center rounded-lg bg-brand-600 px-3 py-2 text-xs font-medium text-white transition hover:bg-brand-700"
+        className={`min-h-[40px] text-xs ${primaryCompactButtonClassName}`}
       >
         {label}
       </button>

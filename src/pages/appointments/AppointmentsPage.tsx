@@ -1,4 +1,5 @@
-import { pageTitleClassName } from '../../utils/typeStyles'
+import { pageTitleClassName, sectionTitleClassName } from '../../utils/typeStyles'
+import { primaryButtonClassName } from '../../utils/formStyles'
 import { useMemo, useState } from 'react'
 import FullCalendar from '@fullcalendar/react'
 import dayGridPlugin from '@fullcalendar/daygrid'
@@ -180,7 +181,7 @@ export function AppointmentsPage() {
               setSelectedDateTime('')
               setIsCreateOpen(true)
             }}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+            className={primaryButtonClassName}
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             New appointment
@@ -190,7 +191,7 @@ export function AppointmentsPage() {
         <section className="rounded-lg border border-slate-200 bg-white p-4 sm:p-5">
           <div className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div>
-              <h2 className="text-base font-medium text-slate-900">
+              <h2 className={sectionTitleClassName}>
                 Appointment calendar
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -234,7 +235,7 @@ export function AppointmentsPage() {
           </div>
 
           {appointmentsQuery.isFetching && (
-            <div className="mt-3 text-xs text-slate-500">
+            <div className="mt-3 text-xs text-slate-600">
               Updating calendar...
             </div>
           )}
@@ -242,7 +243,7 @@ export function AppointmentsPage() {
 
         <section className="rounded-lg border border-slate-200 bg-white">
           <div className="border-b border-slate-200 px-5 py-4">
-            <h2 className="text-base font-medium text-slate-900">
+            <h2 className={sectionTitleClassName}>
               All appointments this month
             </h2>
           </div>

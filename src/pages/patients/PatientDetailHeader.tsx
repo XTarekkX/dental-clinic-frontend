@@ -1,4 +1,8 @@
 import { pageTitleClassName } from '../../utils/typeStyles'
+import {
+  ghostCompactButtonClassName,
+  primaryButtonClassName,
+} from '../../utils/formStyles'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Plus } from 'lucide-react'
 import { Tabs } from '../../components/common/Tabs'
@@ -6,9 +10,6 @@ import { APP_ROUTES } from '../../utils/constants'
 import { formatFullName } from '../../utils/formatters'
 import { PATIENT_TABS, patientTabLabels, type PatientDetailTab } from './patientTabs'
 import type { Patient } from '../../types/patient.types'
-
-const primaryButtonClass =
-  'inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2'
 
 interface PatientDetailHeaderProps {
   patient: Patient
@@ -34,7 +35,7 @@ export function PatientDetailHeader({
     <div className="flex flex-col gap-4">
       <Link
         to={APP_ROUTES.patients}
-        className="inline-flex min-h-[40px] w-fit items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        className={`min-h-[40px] w-fit ${ghostCompactButtonClassName}`}
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
         Back to patients
@@ -86,7 +87,7 @@ export function PatientDetailHeader({
             <button
               type="button"
               onClick={onNewAppointment}
-              className={primaryButtonClass}
+              className={primaryButtonClassName}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               New appointment
@@ -97,7 +98,7 @@ export function PatientDetailHeader({
             <button
               type="button"
               onClick={onNewNote}
-              className={primaryButtonClass}
+              className={primaryButtonClassName}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               New note
@@ -108,7 +109,7 @@ export function PatientDetailHeader({
             <button
               type="button"
               onClick={onNewOperation}
-              className={primaryButtonClass}
+              className={primaryButtonClassName}
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               New operation

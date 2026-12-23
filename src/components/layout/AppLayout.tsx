@@ -24,9 +24,16 @@ export function AppLayout() {
           onOpenMobileMenu={() => setMobileOpen(true)}
         />
 
-        <main className="min-h-[calc(100vh-80px)] px-4 py-4 sm:px-6 sm:py-6">
-          <div className="mx-auto max-w-7xl">
+        {/* Connection status stays pinned under the bar — it must never be
+            something you have to scroll back up to find. */}
+        <div className="sticky top-16 z-20">
+          <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
             <OfflineBanner />
+          </div>
+        </div>
+
+        <main className="min-h-[calc(100vh-4rem)] px-4 py-4 sm:px-6 sm:py-6">
+          <div className="mx-auto max-w-7xl">
             <Outlet />
           </div>
         </main>

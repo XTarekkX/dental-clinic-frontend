@@ -7,7 +7,7 @@ import {
 import type { Appointment } from '../../types/appointment.types'
 import { appointmentReasons } from '../../utils/appointmentReasons'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 
 interface EditAppointmentFormProps {
   appointment: Appointment
@@ -150,7 +150,7 @@ export function EditAppointmentForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : 'Save changes'}
         </button>

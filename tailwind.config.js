@@ -89,6 +89,19 @@ export default {
         raise: '0 12px 32px -12px rgba(35, 33, 25, 0.28)',
         lift: '0 2px 8px -2px rgba(35, 33, 25, 0.10)',
       },
+
+      /* Motion tokens. Feedback starts on pointer-down, so colour/press
+         changes are fast (120ms); surfaces that arrive (menus, banners)
+         use the slower base. `fluid` is the iOS ease-out curve — quick
+         start, soft settle. Springs for overlays live in the components
+         (motion/react), not here. */
+      transitionDuration: {
+        fast: '120ms',
+        base: '200ms',
+      },
+      transitionTimingFunction: {
+        fluid: 'cubic-bezier(0.2, 0, 0, 1)',
+      },
     },
   },
   plugins: [],

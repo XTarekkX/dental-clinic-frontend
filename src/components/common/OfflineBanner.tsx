@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { RefreshCw, WifiOff } from 'lucide-react'
 import { toAppError } from '../../utils/apiErrors'
 
@@ -8,6 +9,7 @@ export function OfflineBanner() {
   const [isOffline, setIsOffline] = useState(() => !navigator.onLine)
   const [networkFailure, setNetworkFailure] = useState(false)
   const [isRetrying, setIsRetrying] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     const goOffline = () => setIsOffline(true)
@@ -33,7 +35,7 @@ export function OfflineBanner() {
     })
   }, [queryClient])
 
-  if (!isOffline && !networkFailure) return null
+  const visible = isOffline || networkFailure
 
   const retry = async () => {
     setIsRetrying(true)
@@ -43,28 +45,40 @@ export function OfflineBanner() {
   }
 
   return (
-    <div
-      role="status"
-      className="mx-auto mb-4 flex max-w-7xl items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900"
-    >
-      <div className="flex items-center gap-2">
-        <WifiOff className="h-4 w-4 shrink-0" />
-        <span>
-          {isOffline
-            ? 'You are offline. Saved work stays here until the connection returns.'
-            : 'The server could not be reached. Check the connection and try again.'}
-        </span>
-      </div>
+    <AnimatePresence initial={false}>
+      {visible && (
+        <motion.div
+          role="status"
+          initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+          transition={
+            reduceMotion
+              ? { duration: 0.15 }
+              : { type: 'spring', bounce: 0, duration: 0.25 }
+          }
+          className="flex items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-lift"
+        >
+          <div className="flex items-center gap-2">
+            <WifiOff className="h-4 w-4 shrink-0" />
+            <span>
+              {isOffline
+                ? 'You are offline. Saved work stays here until the connection returns.'
+                : 'The server could not be reached. Check the connection and try again.'}
+            </span>
+          </div>
 
-      <button
-        type="button"
-        onClick={() => void retry()}
-        disabled={isRetrying || isOffline}
-        className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-amber-700 disabled:opacity-60"
-      >
-        <RefreshCw aria-hidden="true" className={`h-4 w-4 ${isRetrying ? 'animate-spin' : ''}`} />
-        {isRetrying ? 'Retrying...' : 'Retry'}
-      </button>
-    </div>
+          <button
+            type="button"
+            onClick={() => void retry()}
+            disabled={isRetrying || isOffline}
+            className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-lg bg-amber-600 px-4 py-2 text-xs font-medium text-white transition-[background-color,transform] duration-fast ease-fluid hover:bg-amber-700 active:scale-[0.97] active:bg-amber-800 disabled:opacity-60"
+          >
+            <RefreshCw aria-hidden="true" className={`h-4 w-4 ${isRetrying ? 'animate-spin' : ''}`} />
+            {isRetrying ? 'Retrying...' : 'Retry'}
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
   )
 }

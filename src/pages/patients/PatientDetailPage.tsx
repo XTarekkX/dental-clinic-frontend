@@ -21,6 +21,7 @@ import { PatientOperationsTab } from './PatientOperationsTab'
 import { PatientDetailHeader } from './PatientDetailHeader'
 import { PatientAllergyStrip } from './PatientAllergyStrip'
 import { patientTabLabels, type PatientDetailTab } from './patientTabs'
+import { entityTitleClassName } from '../../utils/typeStyles'
 import { PatientDetailModals } from './PatientDetailModals'
 import type { Note } from '../../types/note.types'
 
@@ -127,7 +128,7 @@ export function PatientDetailPage() {
   if (!Number.isFinite(patientId)) {
     return (
       <div className="rounded-lg border border-slate-200 bg-white p-6">
-        <h2 className="text-lg font-medium text-slate-900">
+        <h2 className={entityTitleClassName}>
           Invalid patient
         </h2>
         <p className="mt-1 text-sm text-slate-600">

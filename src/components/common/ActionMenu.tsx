@@ -7,7 +7,9 @@ import {
   type KeyboardEvent,
 } from 'react'
 import { createPortal } from 'react-dom'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { MoreHorizontal, type LucideIcon } from 'lucide-react'
+import { iconButtonClassName } from '../../utils/formStyles'
 
 export interface ActionMenuItem {
   label: string
@@ -53,6 +55,7 @@ export function ActionMenu({
   const triggerRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
+  const reduceMotion = useReducedMotion()
 
   const enabledIndexes = items
     .map((item, index) => (item.disabled ? -1 : index))
@@ -184,8 +187,7 @@ export function ActionMenu({
     }
   }
 
-  const defaultTriggerClassName =
-    'inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:bg-slate-50 hover:text-slate-700'
+  const defaultTriggerClassName = iconButtonClassName
 
   return (
     <div className="relative">
@@ -203,58 +205,80 @@ export function ActionMenu({
         <MoreHorizontal className="h-4 w-4" />
       </button>
 
-      {open &&
-        position &&
+      {position &&
         createPortal(
-          <div
-            ref={panelRef}
-            role="menu"
-            aria-label={label}
-            tabIndex={-1}
-            onKeyDown={handlePanelKeyDown}
-            style={{
-              position: 'fixed',
-              left: Math.max(8, Math.min(position.left, window.innerWidth - PANEL_MIN_WIDTH - 8)),
-              top: position.top,
-              minWidth: PANEL_MIN_WIDTH,
-              zIndex: 130,
-            }}
-            className="overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lift"
-          >
-            {items.map((item, index) => (
-              <div key={item.label}>
-                {item.separator && (
-                  <div className="my-1 border-t border-slate-100" role="separator" />
-                )}
-                <button
-                  type="button"
-                  role="menuitem"
-                  data-menu-index={index}
-                  tabIndex={-1}
-                  disabled={item.disabled}
-                  title={item.disabled ? item.disabledReason ?? item.label : item.label}
-                  onClick={() => activate(item)}
-                  onMouseEnter={() => !item.disabled && setActiveIndex(index)}
-                  className={[
-                    'flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition',
-                    item.disabled
-                      ? 'cursor-not-allowed text-slate-500'
-                      : item.danger
-                        ? 'text-clay-600 hover:bg-clay-50'
-                        : 'text-slate-700 hover:bg-slate-50',
-                    activeIndex === index && !item.disabled
-                      ? item.danger
-                        ? 'bg-clay-50'
-                        : 'bg-slate-50'
-                      : '',
-                  ].join(' ')}
-                >
-                  <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span className="min-w-0 flex-1">{item.label}</span>
-                </button>
-              </div>
-            ))}
-          </div>,
+          <AnimatePresence>
+            {open && (
+              <motion.div
+                ref={panelRef}
+                role="menu"
+                aria-label={label}
+                tabIndex={-1}
+                onKeyDown={handlePanelKeyDown}
+                style={{
+                  position: 'fixed',
+                  left: Math.max(8, Math.min(position.left, window.innerWidth - PANEL_MIN_WIDTH - 8)),
+                  top: position.top,
+                  minWidth: PANEL_MIN_WIDTH,
+                  zIndex: 130,
+                  /* Scale from the trigger, not the panel's own center, so the
+                     menu reads as growing out of the button that opened it. */
+                  transformOrigin: position.above ? 'right bottom' : 'right top',
+                }}
+                initial={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.97, y: position.above ? 4 : -4 }
+                }
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={
+                  reduceMotion
+                    ? { opacity: 0 }
+                    : { opacity: 0, scale: 0.97, y: position.above ? 4 : -4 }
+                }
+                transition={
+                  reduceMotion
+                    ? { duration: 0.12 }
+                    : { type: 'spring', bounce: 0, duration: 0.2 }
+                }
+                className="overflow-hidden rounded-lg border border-slate-200 bg-white py-1 shadow-lift"
+              >
+                {items.map((item, index) => (
+                  <div key={item.label}>
+                    {item.separator && (
+                      <div className="my-1 border-t border-slate-100" role="separator" />
+                    )}
+                    <button
+                      type="button"
+                      role="menuitem"
+                      data-menu-index={index}
+                      tabIndex={-1}
+                      disabled={item.disabled}
+                      title={item.disabled ? item.disabledReason ?? item.label : item.label}
+                      onClick={() => activate(item)}
+                      onMouseEnter={() => !item.disabled && setActiveIndex(index)}
+                      className={[
+                        'flex w-full items-center gap-3 px-4 py-3 text-left text-sm transition-colors duration-fast ease-fluid active:bg-slate-100',
+                        item.disabled
+                          ? 'cursor-not-allowed text-slate-600'
+                          : item.danger
+                            ? 'text-clay-600 hover:bg-clay-50 active:bg-clay-100'
+                            : 'text-slate-700 hover:bg-slate-50',
+                        activeIndex === index && !item.disabled
+                          ? item.danger
+                            ? 'bg-clay-50'
+                            : 'bg-slate-50'
+                          : '',
+                      ].join(' ')}
+                    >
+                      <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span className="min-w-0 flex-1">{item.label}</span>
+                    </button>
+                  </div>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>,
           document.body,
         )}
     </div>

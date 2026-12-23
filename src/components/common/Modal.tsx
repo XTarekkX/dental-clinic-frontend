@@ -6,9 +6,11 @@ import {
   useState,
   type ReactNode,
 } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { X } from 'lucide-react'
 import {
   dangerButtonClassName,
+  iconBareButtonClassName,
   secondaryButtonClassName,
 } from '../../utils/formStyles'
 
@@ -19,6 +21,9 @@ interface ModalProps {
   children: ReactNode
   /** Warn before discarding unsaved form edits. */
   isDirty?: boolean
+  /** True while a mutation is running: blocks overlay/close/Escape so a
+   *  pending save can never be dismissed out from under the user. */
+  isBusy?: boolean
   variant?: 'dialog' | 'alertdialog'
   descriptionId?: string
 }
@@ -40,6 +45,7 @@ export function Modal({
   onClose,
   children,
   isDirty = false,
+  isBusy = false,
   variant = 'dialog',
   descriptionId,
 }: ModalProps) {
@@ -50,14 +56,17 @@ export function Modal({
   const discardDescriptionId = useId()
   const onCloseRef = useRef(onClose)
   const isDirtyRef = useRef(isDirty)
+  const isBusyRef = useRef(isBusy)
   const [isDiscardConfirmOpen, setIsDiscardConfirmOpen] = useState(false)
   const isDiscardConfirmOpenRef = useRef(false)
   const initialFieldsRef = useRef<Map<Element, FieldSnapshot>>(new Map())
+  const reduceMotion = useReducedMotion()
 
   useEffect(() => {
     onCloseRef.current = onClose
     isDirtyRef.current = isDirty
-  }, [onClose, isDirty])
+    isBusyRef.current = isBusy
+  }, [onClose, isDirty, isBusy])
 
   useEffect(() => {
     isDiscardConfirmOpenRef.current = isDiscardConfirmOpen
@@ -70,6 +79,7 @@ export function Modal({
 
   const requestClose = useCallback(() => {
     if (isDiscardConfirmOpenRef.current) return
+    if (isBusyRef.current) return
 
     const changed = Array.from(initialFieldsRef.current).some(
       ([element, initial]) => {
@@ -189,91 +199,128 @@ export function Modal({
     }
   }, [isOpen, requestClose, cancelDiscard])
 
-  if (!isOpen) return null
+  /* Motion: the panel materializes (scale + rise), the scrim only dims —
+     and the exit retraces the exact entry path. Reduced motion swaps the
+     spring for a plain cross-fade (§14). */
+  const panelTransition = reduceMotion
+    ? { duration: 0.15 }
+    : ({ type: 'spring', bounce: 0, duration: 0.3 } as const)
+  const panelState = reduceMotion
+    ? { initial: { opacity: 0 }, animate: { opacity: 1 }, exit: { opacity: 0 } }
+    : {
+        initial: { opacity: 0, scale: 0.96, y: 12 },
+        animate: { opacity: 1, scale: 1, y: 0 },
+        exit: { opacity: 0, scale: 0.96, y: 12 },
+      }
+  const scrimTransition = { duration: reduceMotion ? 0.15 : 0.2 }
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-      <button
-        type="button"
-        aria-label="Close modal overlay"
-        onClick={() => (isDiscardConfirmOpen ? cancelDiscard() : requestClose())}
-        className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm"
-      />
-
-      <div
-        ref={panelRef}
-        role={variant}
-        aria-modal="true"
-        aria-labelledby={titleId}
-        aria-describedby={descriptionId}
-        tabIndex={-1}
-        className="relative z-[101] w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-raise outline-none"
-      >
-        <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
-          <h2
-            id={titleId}
-            className="text-base font-medium text-slate-900"
-          >
-            {title}
-          </h2>
-
-          <button
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
+          <motion.button
             type="button"
-            aria-label="Close dialog"
-            title="Close dialog"
-            onClick={requestClose}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-700"
+            aria-label="Close modal overlay"
+            onClick={() => (isDiscardConfirmOpen ? cancelDiscard() : requestClose())}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={scrimTransition}
+            className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm"
+          />
+
+          <motion.div
+            ref={panelRef}
+            role={variant}
+            aria-modal="true"
+            aria-busy={isBusy || undefined}
+            aria-labelledby={titleId}
+            aria-describedby={descriptionId}
+            tabIndex={-1}
+            {...panelState}
+            transition={panelTransition}
+            className="relative z-[101] w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200 bg-white shadow-raise outline-none"
           >
-            <X className="h-4 w-4" aria-hidden="true" />
-          </button>
-        </div>
+            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4 sm:px-6">
+              <h2
+                id={titleId}
+                className="text-base font-semibold text-slate-900"
+              >
+                {title}
+              </h2>
 
-        <div className="max-h-[85vh] overflow-y-auto">{children}</div>
-      </div>
-
-      {isDiscardConfirmOpen && (
-        <div
-          ref={discardPanelRef}
-          role="alertdialog"
-          aria-modal="true"
-          aria-labelledby={discardTitleId}
-          aria-describedby={discardDescriptionId}
-          className="absolute inset-0 z-[110] flex items-center justify-center p-4"
-        >
-          <div className="absolute inset-0 bg-slate-950/40" aria-hidden="true" />
-          <div className="relative w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 shadow-raise">
-            <h3
-              id={discardTitleId}
-              className="text-base font-medium text-slate-900"
-            >
-              Discard changes?
-            </h3>
-            <p
-              id={discardDescriptionId}
-              className="mt-2 text-sm leading-6 text-slate-600"
-            >
-              This form has unsaved changes. If you discard them, your edits
-              will be lost.
-            </p>
-            <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <button
                 type="button"
-                onClick={cancelDiscard}
-                className={secondaryButtonClassName}
+                aria-label="Close dialog"
+                title="Close dialog"
+                onClick={requestClose}
+                disabled={isBusy}
+                className={iconBareButtonClassName}
               >
-                Keep editing
-              </button>
-              <button
-                type="button"
-                onClick={confirmDiscard}
-                className={dangerButtonClassName}
-              >
-                Discard changes
+                <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-          </div>
+
+            <div className="max-h-[85vh] overflow-y-auto">{children}</div>
+          </motion.div>
+
+          <AnimatePresence>
+            {isDiscardConfirmOpen && (
+              <motion.div
+                ref={discardPanelRef}
+                role="alertdialog"
+                aria-modal="true"
+                aria-labelledby={discardTitleId}
+                aria-describedby={discardDescriptionId}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={scrimTransition}
+                className="absolute inset-0 z-[110] flex items-center justify-center p-4"
+              >
+                <div className="absolute inset-0 bg-slate-950/40" aria-hidden="true" />
+                <motion.div
+                  {...panelState}
+                  transition={
+                    reduceMotion ? { duration: 0.15 } : { type: 'spring', bounce: 0, duration: 0.2 }
+                  }
+                  className="relative w-full max-w-md rounded-lg border border-slate-200 bg-white p-5 shadow-raise"
+                >
+                  <h3
+                    id={discardTitleId}
+                    className="text-base font-semibold text-slate-900"
+                  >
+                    Discard changes?
+                  </h3>
+                  <p
+                    id={discardDescriptionId}
+                    className="mt-2 text-sm leading-6 text-slate-600"
+                  >
+                    This form has unsaved changes. If you discard them, your edits
+                    will be lost.
+                  </p>
+                  <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+                    <button
+                      type="button"
+                      onClick={cancelDiscard}
+                      className={secondaryButtonClassName}
+                    >
+                      Keep editing
+                    </button>
+                    <button
+                      type="button"
+                      onClick={confirmDiscard}
+                      className={dangerButtonClassName}
+                    >
+                      Discard changes
+                    </button>
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
       )}
-    </div>
+    </AnimatePresence>
   )
 }

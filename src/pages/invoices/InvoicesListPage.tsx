@@ -33,6 +33,7 @@ import {
 import { invoiceStatusLabel } from '../../utils/status'
 import { isInvoiceOverdue } from '../../utils/invoiceUtils'
 import { parsePageParam, setPageParam } from '../../utils/urlParams'
+import { primaryButtonClassName } from '../../utils/formStyles'
 import type {
   Invoice,
   InvoiceRequest,
@@ -207,7 +208,7 @@ export function InvoicesListPage() {
           <button
             type="button"
             onClick={() => setIsCreateOpen(true)}
-            className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+            className={primaryButtonClassName}
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             New invoice
@@ -259,7 +260,7 @@ export function InvoicesListPage() {
             </div>
 
             {isFetching && !isLoading && (
-              <p className="text-xs text-slate-500">Updating...</p>
+              <p className="text-xs text-slate-600">Updating...</p>
             )}
           </div>
 
@@ -290,7 +291,7 @@ export function InvoicesListPage() {
                   className="text-left"
                 >
                   <div role="rowgroup">
-                    <div role="row" className={`${GRID_COLUMNS} border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500`}>
+                    <div role="row" className={`${GRID_COLUMNS} border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-600`}>
                       <div role="columnheader">Invoice</div>
                       <div role="columnheader">Patient</div>
                       <div role="columnheader">Status</div>
@@ -321,7 +322,7 @@ export function InvoicesListPage() {
                                 className={`mt-1 text-xs ${
                                   isInvoiceOverdue(invoice)
                                     ? 'font-medium text-clay-600'
-                                    : 'text-slate-500'
+                                    : 'text-slate-600 hover:text-slate-900'
                                 }`}
                               >
                                 {dueDateLabel(invoice)}
@@ -334,7 +335,7 @@ export function InvoicesListPage() {
                           <p className="truncate text-sm text-slate-900">
                             {invoice.patientFullName}
                           </p>
-                          <p className="mt-1 truncate text-xs text-slate-500">
+                          <p className="mt-1 truncate text-xs text-slate-600">
                             Dr. {invoice.doctorFullName}
                           </p>
                         </div>
@@ -381,7 +382,7 @@ export function InvoicesListPage() {
                             className={`mt-1 text-xs ${
                               isInvoiceOverdue(invoice)
                                 ? 'font-medium text-clay-600'
-                                : 'text-slate-500'
+                                : 'text-slate-600 hover:text-slate-900'
                             }`}
                           >
                             {dueDateLabel(invoice)}
@@ -393,13 +394,13 @@ export function InvoicesListPage() {
 
                     <div className="grid grid-cols-2 gap-4 rounded-lg bg-slate-50 p-3 text-sm">
                       <div>
-                        <p className="text-xs text-slate-500">Net</p>
+                        <p className="text-xs text-slate-600">Net</p>
                         <p className="mt-1 font-medium text-slate-900">
                           {formatCurrency(invoice.netAmount)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-500">Balance</p>
+                        <p className="text-xs text-slate-600">Balance</p>
                         <p className="mt-1 font-medium text-slate-900">
                           {formatCurrency(invoice.balanceDue)}
                         </p>

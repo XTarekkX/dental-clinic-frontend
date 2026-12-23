@@ -10,7 +10,7 @@ import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypes } from '../../utils/operationTypes'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 
 interface OperationFormProps {
   patientId: number
@@ -99,7 +99,7 @@ export function OperationForm({
               ))}
             </select>
             {appointments.length === 0 && (
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 This patient has no appointments yet.
               </p>
             )}
@@ -239,7 +239,7 @@ export function OperationForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : 'Create operation'}
         </button>

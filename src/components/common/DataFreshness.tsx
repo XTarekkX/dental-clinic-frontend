@@ -32,14 +32,14 @@ export function DataFreshness({
   }, [updatedAt])
 
   return (
-    <div className="inline-flex items-center gap-2 text-xs text-slate-500">
+    <div className="inline-flex items-center gap-2 text-xs text-slate-600">
       <span>{describeAge(updatedAt)}</span>
       <button
         type="button"
         onClick={onRefresh}
         disabled={isRefreshing}
         title={isRefreshing ? 'Refreshing data...' : 'Refresh data'}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-400 bg-white px-3 text-xs font-medium text-slate-600 transition hover:bg-slate-50 disabled:opacity-60"
+        className="inline-flex h-10 items-center gap-1.5 rounded-lg border border-slate-400 bg-white px-3 text-xs font-medium text-slate-600 transition-[background-color,transform] duration-fast ease-fluid hover:bg-slate-50 active:scale-[0.97] active:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <RefreshCw
           aria-hidden="true"

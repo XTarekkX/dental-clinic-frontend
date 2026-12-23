@@ -1,4 +1,4 @@
-import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
+import { figureClassName, pageTitleClassName, sectionTitleClassName } from '../../utils/typeStyles'
 import { useMemo, useState } from 'react'
 import {
   Area,
@@ -95,7 +95,7 @@ export function ClinicReportsPage() {
               <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(report.totalCollected)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 {report.payments.length} payments
               </p>
             </div>
@@ -104,7 +104,7 @@ export function ClinicReportsPage() {
               <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(report.totalExpenses)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 {report.expenses.length} records
               </p>
             </div>
@@ -113,7 +113,7 @@ export function ClinicReportsPage() {
               <p className={`mt-1 ${figureClassName}`}>
                 {formatCurrency(report.netProfit)}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 Collected minus expenses
               </p>
             </div>
@@ -122,7 +122,7 @@ export function ClinicReportsPage() {
               <p className={`mt-1 ${figureClassName}`}>
                 {report.totalAppointments}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-slate-600">
                 {formatDate(report.startDate)} to {formatDate(report.endDate)}
               </p>
             </div>
@@ -131,7 +131,7 @@ export function ClinicReportsPage() {
           {/* Financial chart */}
           <section className="rounded-lg border border-slate-200 bg-white p-5">
             <div className="mb-4">
-              <h2 className="text-base font-medium text-slate-900">
+              <h2 className={sectionTitleClassName}>
                 Financial summary
               </h2>
               <p className="mt-1 text-sm text-slate-500">
@@ -169,7 +169,7 @@ export function ClinicReportsPage() {
           <section className="grid grid-cols-1 gap-5 xl:grid-cols-2">
             <section className="rounded-lg border border-slate-200 bg-white p-5">
               <div className="mb-3">
-                <h2 className="text-base font-medium text-slate-900">
+                <h2 className={sectionTitleClassName}>
                   Collected payments
                 </h2>
               </div>
@@ -193,7 +193,7 @@ export function ClinicReportsPage() {
                             <p className="text-sm font-medium text-slate-900">
                               {payment.doctorFullName}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-600">
                               {payment.patientFullName} · {payment.invoiceNumber}
                             </p>
                           </div>
@@ -201,7 +201,7 @@ export function ClinicReportsPage() {
                             {formatCurrency(payment.amount)}
                           </p>
                         </div>
-                        <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-500">
+                        <div className="mt-1 flex flex-wrap gap-x-3 text-xs text-slate-600">
                           <span>{paymentMethodLabels[payment.paymentMethod] ?? payment.paymentMethod}</span>
                           <span>{formatDateTime(payment.paidAt)}</span>
                           {payment.referenceNumber && (
@@ -217,7 +217,7 @@ export function ClinicReportsPage() {
 
             <section className="rounded-lg border border-slate-200 bg-white p-5">
               <div className="mb-3">
-                <h2 className="text-base font-medium text-slate-900">
+                <h2 className={sectionTitleClassName}>
                   Expenses
                 </h2>
               </div>
@@ -241,7 +241,7 @@ export function ClinicReportsPage() {
                             <p className="text-sm font-medium text-slate-900">
                               {expense.doctorFullName}
                             </p>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-600">
                               {expense.category} · {formatDate(expense.expenseDate)}
                             </p>
                           </div>
@@ -250,7 +250,7 @@ export function ClinicReportsPage() {
                           </p>
                         </div>
                         {expense.description && (
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-slate-600">
                             {expense.description}
                           </p>
                         )}

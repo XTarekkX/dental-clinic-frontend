@@ -1,4 +1,4 @@
-import { figureClassName, statValueClassName } from '../../utils/typeStyles'
+import { figureClassName, sectionTitleClassName, statValueClassName } from '../../utils/typeStyles'
 import type { ReactNode } from 'react'
 import { labelClassName, statSurfaceClassName } from '../../utils/formStyles'
 import { CHART_COLORS } from '../../utils/chartColors'
@@ -62,7 +62,7 @@ export function ChartPanel({
   return (
     <section className="rounded-lg border border-slate-200 bg-white p-5">
       <div className="mb-4">
-        <h2 className="text-base font-medium text-slate-900">{title}</h2>
+        <h2 className={sectionTitleClassName}>{title}</h2>
         <p className="mt-1 text-sm text-slate-500">{subtitle}</p>
       </div>
       {children}

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ChevronDown, LogOut, X } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
@@ -23,6 +24,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
     : 'Doctor'
 
   const [collapsedGroups, setCollapsedGroups] = useState<Record<string, boolean>>({})
+  const reduceMotion = useReducedMotion()
   const visibleItems = (items: NavigationItem[]) =>
     items.filter((item) => {
       if (!item.roles) return true
@@ -52,19 +54,33 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
 
   return (
     <>
-      {mobileOpen && (
-        <button
-          type="button"
-          aria-label="Close menu overlay"
-          onClick={onCloseMobile}
-          className="fixed inset-0 z-40 bg-slate-950/50 lg:hidden"
-        />
-      )}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.button
+            type="button"
+            aria-label="Close menu overlay"
+            onClick={onCloseMobile}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0.15 : 0.2 }}
+            className="fixed inset-0 z-40 bg-slate-950/50 backdrop-blur-sm lg:hidden"
+          />
+        )}
+      </AnimatePresence>
 
-      <aside
+      <motion.aside
+        initial={false}
+        animate={{ x: mobileOpen ? 0 : '-100%' }}
+        transition={
+          reduceMotion
+            ? { duration: 0 }
+            : { type: 'spring', bounce: 0.25, duration: 0.3 }
+        }
         className={[
-          'fixed left-0 top-0 z-50 flex h-screen w-[290px] flex-col border-r border-white/10 bg-brand-950 transition-transform duration-300 lg:translate-x-0',
-          mobileOpen ? 'translate-x-0' : '-translate-x-full',
+          /* `lg:!translate-x-0` keeps the desktop rail pinned even while the
+             drawer's inline transform (driven by motion) says otherwise. */
+          'fixed left-0 top-0 z-50 flex h-screen w-[290px] flex-col border-r border-white/10 bg-brand-950 lg:!translate-x-0',
         ].join(' ')}
       >
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-5">
@@ -90,7 +106,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
             onClick={onCloseMobile}
             aria-label="Close menu"
             title="Close menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-brand-200 transition hover:bg-white/10 hover:text-white lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-brand-200 transition-[background-color,color,transform] duration-fast ease-fluid hover:bg-white/10 hover:text-white active:scale-[0.97] active:bg-white/[0.16] lg:hidden"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -119,13 +135,13 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                       aria-controls={`nav-group-${group.id}`}
                       aria-label={`${expanded ? 'Collapse' : 'Expand'} ${group.label}`}
                       title={`${expanded ? 'Collapse' : 'Expand'} ${group.label}`}
-                      className="flex w-full items-center justify-between rounded-md px-4 pb-2 text-left transition hover:bg-white/[0.06]"
+                      className="flex min-h-10 w-full items-center justify-between rounded-md px-4 py-2 text-left transition-colors duration-fast ease-fluid hover:bg-white/[0.06] active:bg-white/[0.12]"
                     >
                       {groupTitle}
                       <ChevronDown
                         aria-hidden="true"
                         className={[
-                          'h-3.5 w-3.5 text-brand-300 transition',
+                          'h-3.5 w-3.5 text-brand-300 transition-transform duration-fast ease-fluid',
                           expanded ? 'rotate-0' : '-rotate-90',
                         ].join(' ')}
                       />
@@ -149,7 +165,7 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
                           onClick={onCloseMobile}
                           className={({ isActive }) =>
                             [
-                              'group flex items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition',
+                              'group flex min-h-11 items-center gap-3 rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-fast ease-fluid active:bg-white/[0.12]',
                               isActive
                                 ? 'bg-white text-brand-900'
                                 : 'text-brand-200 hover:bg-white/[0.06] hover:text-white',
@@ -198,13 +214,13 @@ export function Sidebar({ mobileOpen, onCloseMobile }: SidebarProps) {
           <button
             type="button"
             onClick={handleLogout}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-transparent px-4 py-3 text-sm font-medium text-brand-100 transition hover:bg-white/10 hover:text-white"
+            className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/15 bg-transparent px-4 py-3 text-sm font-medium text-brand-100 transition-[background-color,color,transform] duration-fast ease-fluid hover:bg-white/10 hover:text-white active:scale-[0.97] active:bg-white/[0.16]"
           >
             <LogOut className="h-4 w-4" aria-hidden="true" />
             Sign out
           </button>
         </div>
-      </aside>
+      </motion.aside>
     </>
   )
 }

@@ -15,3 +15,15 @@ export const statValueClassName =
 /** A summary figure inside a panel — the same voice, one step down. */
 export const figureClassName =
   'font-heading text-2xl font-medium tabular-nums text-slate-900'
+
+/** Section heading inside a panel, modal or tab — the one step below the
+ *  page title. Weight carries the hierarchy, not a new size. */
+export const sectionTitleClassName = 'text-base font-semibold text-slate-900'
+
+/** Sub-heading inside a section (cards, empty states, error states). */
+export const cardTitleClassName = 'text-sm font-semibold text-slate-900'
+
+/** The name of the thing you are looking at — a patient in a detail page
+ *  or a details modal. One step below the page title, same voice. */
+export const entityTitleClassName =
+  'text-lg font-medium tracking-[-0.005em] text-slate-900'

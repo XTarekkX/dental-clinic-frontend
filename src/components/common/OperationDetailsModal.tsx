@@ -3,6 +3,7 @@ import { Edit3, Trash2 } from 'lucide-react'
 import type { Appointment } from '../../types/appointment.types'
 import type { Operation } from '../../types/operation.types'
 import { formatDateTime } from '../../utils/formatters'
+import { entityTitleClassName } from '../../utils/typeStyles'
 import { operationStatusClasses } from '../../utils/status'
 import {
   getNextOperationStatuses,
@@ -18,6 +19,10 @@ import { useUpdateOperationStatus } from '../../hooks/useUpdateOperationStatus'
 import { useDeleteOperation } from '../../hooks/useDeleteOperation'
 import { useAuthStore } from '../../store/authStore'
 import { canManageDoctorOwnedRecord } from '../../utils/ownership'
+import {
+  primaryButtonClassName,
+  secondaryCompactButtonClassName,
+} from '../../utils/formStyles'
 
 interface OperationDetailsModalProps {
   isOpen: boolean
@@ -129,7 +134,7 @@ export function OperationDetailsModal({
           <div className="space-y-5 p-5 sm:p-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
-                <h3 className="text-lg font-medium text-slate-900">
+                <h3 className={entityTitleClassName}>
                   {operation.operationType}
                 </h3>
                 <p className="mt-1 text-sm leading-6 text-slate-600">
@@ -153,28 +158,28 @@ export function OperationDetailsModal({
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <p className="text-xs text-slate-500">Doctor</p>
+                <p className="text-xs text-slate-600">Doctor</p>
                 <p className="mt-1 text-sm text-slate-900">
                   {operation.doctorFullName}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Tooth</p>
+                <p className="text-xs text-slate-600">Tooth</p>
                 <p className="mt-1 text-sm text-slate-900">
                   {operation.toothNumber || '—'}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Created</p>
+                <p className="text-xs text-slate-600">Created</p>
                 <p className="mt-1 text-sm text-slate-900">
                   {formatDateTime(operation.createdAt)}
                 </p>
               </div>
 
               <div>
-                <p className="text-xs text-slate-500">Linked appointment</p>
+                <p className="text-xs text-slate-600">Linked appointment</p>
                 {linkedAppointment ? (
                   <p className="mt-1 text-sm leading-6 text-slate-900">
                     #{linkedAppointment.id} —{' '}
@@ -239,7 +244,7 @@ export function OperationDetailsModal({
                               status,
                             })
                           }}
-                          className="inline-flex items-center justify-center rounded-lg border border-slate-400 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-70"
+                          className={secondaryCompactButtonClassName}
                         >
                           Mark as {operationStatusLabels[status]}
                         </button>
@@ -252,7 +257,7 @@ export function OperationDetailsModal({
                   <button
                     type="button"
                     onClick={() => setIsDeleteOpen(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-clay-200 bg-white px-4 py-3 text-sm font-medium text-clay-600 transition hover:bg-clay-50"
+                    className="inline-flex items-center justify-center gap-2 rounded-lg border border-clay-200 bg-white px-4 py-3 text-sm font-medium text-clay-600 transition-[background-color,transform] duration-fast ease-fluid hover:bg-clay-50 active:scale-[0.97] active:bg-clay-100"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Delete operation
@@ -261,7 +266,7 @@ export function OperationDetailsModal({
                   <button
                     type="button"
                     onClick={() => setIsEditing(true)}
-                    className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-brand-700"
+                    className={primaryButtonClassName}
                   >
                     <Edit3 className="h-4 w-4" aria-hidden="true" />
                     Edit operation

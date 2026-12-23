@@ -9,7 +9,7 @@ import { formatDate, formatTime } from '../../utils/formatters'
 import { operationTypeOptions } from '../../utils/operationTypes'
 import { useApplyServerErrors } from '../../hooks/serverErrorsStore'
 import { SearchableSelect } from '../common/SearchableSelect'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 
 const editOperationSchema = operationSchema.extend({
   appointmentId: z.string().optional(),
@@ -120,7 +120,7 @@ export function EditOperationForm({
             </p>
           )}
 
-          <p className="mt-2 text-xs leading-5 text-slate-500">
+          <p className="mt-2 text-xs leading-5 text-slate-600">
             Use this to link a standalone treatment plan to the actual visit
             where treatment happens. You can also remove the link by choosing
             “No linked appointment”.
@@ -258,7 +258,7 @@ export function EditOperationForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : 'Save changes'}
         </button>

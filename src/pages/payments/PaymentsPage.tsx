@@ -1,4 +1,4 @@
-import { figureClassName, pageTitleClassName } from '../../utils/typeStyles'
+import { figureClassName, pageTitleClassName, sectionTitleClassName } from '../../utils/typeStyles'
 import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { usePatients } from '../../hooks/usePatients'
@@ -129,7 +129,7 @@ export function PaymentsPage() {
         {/* Payment history */}
         <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
           <div className="border-b border-slate-200 px-4 py-4 sm:px-5">
-            <h2 className="text-base font-medium text-slate-900">
+            <h2 className={sectionTitleClassName}>
               {selectedPatient
                 ? `${selectedPatient.firstName} ${selectedPatient.lastName}`
                 : 'Payment history'}
@@ -181,7 +181,7 @@ export function PaymentsPage() {
                   <div role="rowgroup">
                     <div
                       role="row"
-                      className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-500"
+                      className="grid grid-cols-[1.1fr_1fr_1fr_1.2fr_1.4fr] items-center gap-4 border-b border-slate-200 bg-slate-50 px-5 py-3 text-xs font-medium text-slate-600"
                     >
                       <div role="columnheader">Invoice</div>
                       <div role="columnheader" className="text-right">Amount</div>
@@ -202,7 +202,7 @@ export function PaymentsPage() {
                           <p className="text-sm font-medium text-slate-900">
                             {payment.invoiceNumber}
                           </p>
-                          <p className="mt-1 text-xs text-slate-500">
+                          <p className="mt-1 text-xs text-slate-600">
                             Payment #{payment.id}
                           </p>
                         </div>
@@ -220,7 +220,7 @@ export function PaymentsPage() {
                             {payment.referenceNumber || '—'}
                           </p>
                           {payment.notes && (
-                            <p className="mt-1 truncate text-xs text-slate-500">
+                            <p className="mt-1 truncate text-xs text-slate-600">
                               {payment.notes}
                             </p>
                           )}
@@ -240,7 +240,7 @@ export function PaymentsPage() {
                         <p className="text-sm font-medium text-slate-900">
                           {payment.invoiceNumber}
                         </p>
-                        <p className="mt-1 text-xs text-slate-500">
+                        <p className="mt-1 text-xs text-slate-600">
                           {formatDateTime(payment.paidAt)}
                         </p>
                       </div>
@@ -249,13 +249,13 @@ export function PaymentsPage() {
 
                     <div className="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-sm">
                       <div>
-                        <p className="text-xs text-slate-500">Amount</p>
+                        <p className="text-xs text-slate-600">Amount</p>
                         <p className="mt-1 font-medium text-slate-900">
                           {formatCurrency(payment.amount)}
                         </p>
                       </div>
                       <div>
-                        <p className="text-xs text-slate-500">Reference</p>
+                        <p className="text-xs text-slate-600">Reference</p>
                         <p className="mt-1 break-all font-medium text-slate-900">
                           {payment.referenceNumber || '—'}
                         </p>

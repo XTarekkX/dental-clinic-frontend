@@ -4,7 +4,7 @@ import {
   editNoteSchema,
   type EditNoteFormValues,
 } from '../../validation/editNoteSchema'
-import { inputClassName, labelClassName } from '../../utils/formStyles'
+import { inputClassName, labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 
 interface AppointmentNoteFormProps {
   onSubmit: (content: string) => void
@@ -54,7 +54,7 @@ export function AppointmentNoteForm({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center justify-center rounded-lg bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-70"
+          className={primaryButtonClassName}
         >
           {isSubmitting ? 'Saving...' : 'Add note'}
         </button>

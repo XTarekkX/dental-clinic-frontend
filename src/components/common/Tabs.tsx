@@ -1,4 +1,5 @@
 import { useId, useRef, type KeyboardEvent } from 'react'
+import { motion } from 'motion/react'
 
 interface TabsProps<T extends string> {
   tabs: readonly T[]
@@ -68,13 +69,20 @@ export function Tabs<T extends string>({
             tabIndex={isActive ? 0 : -1}
             onClick={() => onChange(tab)}
             className={[
-              'whitespace-nowrap border-b-2 px-4 py-3 text-sm font-medium transition -mb-px focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-500',
-              isActive
-                ? 'border-brand-600 text-brand-700'
-                : 'border-transparent text-slate-500 hover:text-slate-700',
+              'relative whitespace-nowrap border-b-2 border-transparent px-4 py-3 text-sm font-medium transition-colors duration-fast ease-fluid -mb-px active:bg-slate-50',
+              isActive ? 'text-brand-700' : 'text-slate-600 hover:text-slate-900',
             ].join(' ')}
           >
             {label}
+            {/* The indicator slides to the tab you picked — it telegraphs
+                where the change happened instead of only recolouring. */}
+            {isActive && (
+              <motion.span
+                layoutId={`${idPrefix}-tab-indicator`}
+                className="absolute inset-x-0 bottom-0 h-0.5 bg-brand-600"
+                transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
+              />
+            )}
           </button>
         )
       })}
