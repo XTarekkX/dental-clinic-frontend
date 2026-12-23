@@ -15,15 +15,15 @@ import { labelClassName, primaryButtonClassName } from '../../utils/formStyles'
 const MARK = '/mark.png'
 
 /* ---------------------------------------------------------------------------
-   Showcase panel (left column) — decorative only, hidden below lg.
-   The clinic's own mark, enlarged and bled off the corner, over the deep
-   teal field; identity at the foot of the panel.
+   Showcase panel (left column) — hidden below lg.
+   The one sentence no other product could ship, spent as display type over
+   the deep teal field; the clinic's own mark sits behind everything as a
+   texture, identity at the foot of the panel.
    --------------------------------------------------------------------------- */
 
 function ClinicShowcase() {
   return (
     <section
-      aria-hidden="true"
       className="relative hidden w-full flex-col overflow-hidden bg-brand-950 p-10 text-white lg:flex lg:w-[42%] lg:min-w-[420px]"
       data-purpose="brand-showcase"
     >
@@ -36,7 +36,14 @@ function ClinicShowcase() {
         className="pointer-events-none absolute -bottom-24 -right-24 w-[360px] max-w-none opacity-[0.07]"
       />
 
-      <div className="relative z-10 mt-auto flex items-center gap-3 border-t border-white/15 pt-4 text-xs text-brand-200">
+      {/* Product truth, set in the display face the tokens reserve for
+          exactly this kind of moment. */}
+      <p className="relative z-10 mt-auto max-w-[26rem] font-heading text-4xl font-medium leading-[1.15] tracking-[-0.015em] text-white">
+        Patient charts, schedules, digital billing and clinical laboratory
+        orders
+      </p>
+
+      <div className="relative z-10 mt-10 flex items-center gap-3 border-t border-white/15 pt-4 text-xs text-brand-200">
         <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 font-medium text-white">
           TF
         </span>
@@ -148,10 +155,6 @@ export function LoginPage() {
             <h1 className="font-heading text-[2rem] font-medium leading-[1.15] tracking-[-0.01em] text-slate-900">
               Sign in
             </h1>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600">
-              Patient charts, schedules, digital billing and clinical
-              laboratory orders.
-            </p>
           </div>
 
           <form className="space-y-4" method="POST" onSubmit={handleSubmit(onSubmit)}>

@@ -102,7 +102,7 @@ export function PaymentsPage() {
         </div>
 
         {/* Summary stats — only once a patient is chosen, so the page never
-            opens with three rows of $0.00 */}
+            opens with three rows of EGP 0.00 */}
         {selectedPatientId && (
           <section className="grid grid-cols-1 gap-4 md:grid-cols-3">
             <div>
